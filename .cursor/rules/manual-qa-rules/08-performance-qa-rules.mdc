@@ -1,0 +1,97 @@
+---
+description: >-
+  Performance manual QA rules — response time, throughput, payload size,
+  timeout handling. Apply when the spec or PROJECT_CONTEXT defines any
+  explicit non-functional requirement (SLA, p95 / p99 latency, concurrency,
+  throughput, payload limit, timeout).
+alwaysApply: false
+---
+
+Apply these rules only when performance is **explicitly** in scope (documented SLAs, NFRs, latency targets, throughput targets, payload size limits, pagination limits, timeout budgets).
+
+1. Performance Source-Bound Rule
+Generate performance cases only from documented targets:
+- endpoint latency (e.g. p95 < 500 ms, max 3 s)
+- page-load / Core Web Vitals targets when the spec defines them
+- throughput (requests / second, jobs / minute)
+- concurrency (simultaneous users, connections)
+- payload size limits (request and response)
+- pagination / list-size caps
+- timeout budgets (client, server, gateway)
+- caching / stale-while-revalidate behavior when documented
+
+Do **not** invent targets such as "under 3 seconds" if the spec does not state them — flag as a spec gap.
+
+2. Response-Time Coverage Rule
+For each endpoint / page with a documented latency target:
+- single-request case under the target — assert measured time < target
+- single-request case under load conditions **only when** the spec defines the load profile (e.g. "p95 under 100 rps")
+- record the **measurement boundary**: client-side (end-to-end) vs server-side (response received) — match what the spec measures
+
+3. Payload / Pagination Boundary Rule
+When a size or count limit exists:
+- request / response just below the limit → success
+- request / response at the limit → success
+- request / response just above the limit → documented rejection (413 / 400 / truncated list)
+- empty list / 0-row page → documented empty-state behavior
+- last page (partial) → correct count returned
+
+Each case states the exact byte / row count used.
+
+4. Timeout Behavior Rule
+When a timeout budget is defined:
+- operation completing before the budget → success
+- operation exceeding the budget → documented timeout response (504 / retry / user message)
+- client-side timeout vs server-side timeout clearly labeled
+
+Do not test timeouts the spec does not define.
+
+5. Concurrency / Throughput Rule
+Generate cases only when the spec defines a concurrency or throughput target:
+- N concurrent users / requests → documented behavior (all succeed, queue, reject with 429)
+- state the **tool** the case assumes (k6, Locust, JMeter, Playwright parallel, pytest-xdist) so the automation engineer can pick up the case
+
+Do not generate "system should handle many users" cases without a number.
+
+6. Caching / Freshness Rule
+When caching is documented:
+- first request populates the cache (response headers match the spec)
+- subsequent request hits the cache within TTL
+- request after TTL refreshes the cache
+- cache-busting parameter or header bypasses the cache when documented
+
+Do not assume caching exists.
+
+7. Data-Volume Rule
+For flows whose performance depends on data size:
+- define the seeded data volume in **Preconditions** (e.g. 10 000 rows)
+- assert the documented behavior still meets the target at that volume
+- do not invent volumes the spec does not reference
+
+8. Measurement Rule
+Every performance case must state:
+- **metric** measured (wall-clock, server-side, TTFB, FCP, LCP, TTI, throughput, error rate)
+- **target** (exact number and unit)
+- **sample size** or **aggregation** (single, average of N, p95 of N)
+- **tool / layer** (browser timing API, HTTP client timer, APM, load tool)
+
+Vague timing ("fast", "quickly") is not allowed.
+
+9. Performance Isolation Rule
+- Keep pure performance cases separate from functional cases; don't bury a latency assertion inside a functional test unless the functional case explicitly targets a latency NFR.
+- Long-running load profiles belong in a dedicated performance suite, referenced from the TC file but executed with a load tool.
+
+10. Environment Rule
+Performance numbers are environment-dependent.
+- state the target **environment** (dev, staging, perf, prod-like) in **Preconditions**
+- mark cases that **cannot** run in shared / noisy environments as `Environment: perf-only`
+- do not compare numbers across mismatched environments
+
+11. Automation Readiness Rule
+Every performance case must include:
+- concrete **endpoint / page / flow**
+- concrete **target** (number + unit)
+- concrete **measurement tool / layer**
+- concrete **data volume / concurrency** precondition when relevant
+
+If the measurement requires a load-testing tool the core automation stack does not include, mark `ToBeAutomated: Partial` (functional assertion automated, load profile manual / separate suite) with the reason.

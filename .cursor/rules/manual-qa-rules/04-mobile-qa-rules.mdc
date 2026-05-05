@@ -1,0 +1,58 @@
+---
+description: >-
+  Mobile manual QA rules — iOS/Android, isolation, device constraints. Apply only
+  when mobile scope is explicitly in the spec or PROJECT_CONTEXT.
+alwaysApply: false
+---
+
+Apply these rules only when mobile support is explicitly present.
+
+1. Mobile Conditional Rule
+Generate mobile cases only if:
+- iOS is explicitly present
+- Android is explicitly present
+- mobile app flow is explicitly present
+
+If mobile is not in scope, do not generate mobile cases.
+
+2. Platform-Aware Rule
+Keep iOS and Android cases separate when:
+- platform behavior differs
+- platform navigation differs
+- platform permissions differ
+- UI behavior differs
+
+If no platform difference is documented, use a shared mobile case with clear platform tagging.
+
+3. Mobile Functional Rule
+Generate mobile cases for:
+- app flow behavior
+- input behavior
+- navigation behavior
+- state handling
+- success/error behavior
+- permission handling
+when explicitly supported by artifacts.
+
+4. Device/Environment Rule
+Only include device-specific or OS-specific cases when such constraints are explicitly mentioned.
+Do not invent device matrices.
+
+5. Mobile Interaction Rule
+Where applicable and documented, include:
+- tap behavior
+- keyboard behavior
+- scroll behavior
+- back navigation
+- permission prompts
+- deep link behavior
+
+Do not assume gestures or interactions not mentioned.
+
+6. Mobile Isolation Rule
+Do not mix web assumptions into mobile cases.
+Do not assume parity between web and mobile unless explicitly stated.
+
+7. Mobile Error Rule
+If offline behavior, interruption behavior, or app lifecycle behavior is documented, include it.
+Otherwise, do not invent it.

@@ -1,0 +1,236 @@
+---
+description: Mobile UI automation rules for Appium-Python-Client (>= 2.x) against Appium Server 2 in automation/mobile/. Covers env-driven config (cites secrets-and-env.rules.mdc §1a), Options-based driver creation, the pytest driver fixture, TC-MOB-* traceability, placeholder-locator policy, Android vs iOS specifics, and execution / reporting hooks. Reads with automation.rules.mdc, automation-architecture.rules.mdc, sonar-cloud.rules.mdc, and execution.rules.mdc.
+alwaysApply: true
+---
+
+# ================================
+# MOBILE AUTOMATION RULES
+# ================================
+
+## Scope
+
+Applies to every Android and iOS test, screen object, gesture helper, fixture, and config file under **`automation/mobile/`**. Stack: **Appium-Python-Client ≥ 2.x** against **Appium Server 2** (no `/wd/hub` suffix), **pytest**, **pytest-html**, **python-dotenv**.
+
+**QA Kit:** Intake from **`documents/input/`** (see **`AGENTS.md`** — *Kit prerequisites*). When project context **§2** includes **`Mobile`** or **`Mixed`** with mobile, implement and extend tests using the **`.cursor/skills/qa-appium-automation/SKILL.md`** skill (the *how-to*) on top of this rule (the *what*).
+
+**Authoritative companions (do not duplicate; defer):**
+
+- **`.cursor/rules/automation.rules.mdc`** — universal automation workflow.
+- **`.cursor/rules/automation-architecture.rules.mdc`** — layered locators / data / actions, Type/Module/Feature, TC-ID traceability.
+- **`.cursor/rules/secrets-and-env.rules.mdc`** — every base URL / capability / credential lives in `.env`. **Hard-coding `APPIUM_URL`, app paths, device names, or backend URLs in screen objects, gestures, fixtures, or tests is a blocker finding here too.**
+- **`.cursor/rules/execution.rules.mdc`** — orchestrator (`automation/scripts/run_sequential_and_report.py`), `RUN_APPIUM` gate, expected artifacts under `automation/reports/`.
+- **`.cursor/rules/reporting.rules.mdc`** — totals, expected-vs-actual on failure, evidence pointers.
+- **`.cursor/rules/sonar-cloud.rules.mdc`** — clean-code gates, coverage targets (`screens/`, `gestures/`, `utils/`).
+
+## 1. Canonical layout
+
+```text
+automation/mobile/
+├── .env                  # local secrets / config — git-ignored
+├── .env.example          # committed placeholder template (see §10)
+├── conftest.py           # .env loader + driver fixture + screenshot hook
+├── pytest.ini            # markers, junit path, ini options
+├── requirements.txt
+├── settings.py           # typed env accessor (no literals in tests)
+├── screens/
+│   └── <feature>_screen.py    # one screen / activity per file; locators as class constants
+├── gestures/
+│   └── <gesture>.py           # pure helpers: swipe, long_press, scroll_to, pinch …
+├── locators/                  # OPTIONAL — only when a screen has too many locators
+│   └── <feature>_locators.py
+├── utils/                     # OPTIONAL — pure helpers (formatters, retries, etc.)
+├── tests/
+│   └── test_<feature>.py      # pytest specs; TC-MOB-* in the docstring
+└── logs/                      # per-run diagnostic logs — git-ignored
+```
+
+- **No `pages/` folder** for mobile — mobile uses `screens/`. Web/Playwright uses `pages/` (a different rule file).
+- **Locators default to class constants** on the screen object (matches the existing `screens/catalog_screen.py`). Lift them to `locators/` **only** when a single screen accumulates many locators or they need to be shared across multiple screen objects.
+- **No top-level `tests/` or `src/`** — everything mobile lives under `automation/mobile/`. Sonar / orchestrator / sister-skill paths assume this.
+
+## 2. Environment-driven configuration (cite `secrets-and-env.rules.mdc`)
+
+**All** of the following must be loaded from `automation/mobile/.env` (search order in `conftest.py`: `automation/mobile/.env` → `automation/mobile/.env.local` → `automation/shared/config/.env` → repo root `.env`) and read through `automation/mobile/settings.py`. Inline literals in tests, screens, gestures, or fixtures are forbidden — see **`.cursor/rules/secrets-and-env.rules.mdc`** §1 / §1a.
+
+| Variable | Required? | Used for |
+|---|---|---|
+| `APPIUM_URL` | **Required** at run time (fail loud — no `localhost` fallback) | Appium Server 2 base URL, e.g. `http://127.0.0.1:4723` (no `/wd/hub`) |
+| `MOBILE_PLATFORM` | Required | `android` \| `ios` — picks Options class |
+| `MOBILE_DEVICE_NAME` | Required | Emulator / simulator / device label |
+| `MOBILE_AUTOMATION_NAME` | Optional | `UiAutomator2` (default Android) \| `XCUITest` (default iOS) \| `Espresso` |
+| `MOBILE_APP_PATH` | Required for fresh installs | Local `.apk` / `.app` / `.ipa` path or remote URL |
+| `MOBILE_API_BASE_URL` | Required when the app under test calls a backend in tests | Backend base URL the suite asserts against |
+| `RUN_APPIUM` | Optional gate (`0`/`1`, default `0`) | When `0`, every mobile test skips with a clear reason — supports API-only contributors |
+| `IOS_BUNDLE_ID`, `IOS_UDID`, `ANDROID_APP_PACKAGE`, `ANDROID_APP_ACTIVITY` | Optional | Real-device / no-install flows |
+
+**Behavior contract:**
+
+- Missing `APPIUM_URL` ⇒ `pytest.skip("APPIUM_URL is not set in automation/mobile/.env")`. Do **not** invent a default.
+- Missing `MOBILE_PLATFORM` ⇒ skip with the variable name in the reason.
+- The kit's `automation/mobile/settings.py` already starts this pattern (`appium_url()`); extend it with the rest of the accessors above — **never** call `os.environ` directly from tests or screens.
+
+## 3. Driver creation — Appium 2 + Options API only
+
+The fixture must use **Options classes** from `appium.options.*`, not the deprecated `desired_capabilities=` dict:
+
+```python
+from appium.options.android import UiAutomator2Options
+from appium.options.ios import XCUITestOptions
+```
+
+URL contract: pass the URL **as-is** from `APPIUM_URL` to `webdriver.Remote(command_executor=url, options=opts)`. Do **not** append `/wd/hub` — Appium Server 2 dropped that suffix. Adopters still on Appium 1.x must say so explicitly; the kit's default is 2.x.
+
+The canonical fixture lives in `automation/mobile/conftest.py` (skill provides the full snippet):
+
+- **Scope:** `session` — one Appium session per pytest run; tests reset app state via `driver.terminate_app(...)` + `driver.activate_app(...)` if needed, not by re-creating the driver.
+- **Skip when missing config** — `pytest.skip(...)` with the variable name.
+- **Teardown** — `driver.quit()` in the `finally` block of the fixture's generator.
+- **Screenshot + page source on failure** — `pytest_runtest_makereport` hook writes to `automation/reports/mobile/<TC-ID>__<phase>.png` / `.xml`. Strip auth headers before logging anything else.
+
+A class-level singleton driver (`DriverManager.driver = None`) is **prohibited** — it fights pytest fixture scoping, parallel shards, and per-test screenshots.
+
+## 4. Screen objects, locators, and waits
+
+1. **One class per screen / activity** in `automation/mobile/screens/<feature>_screen.py`. Constructor takes `driver`; locators are class constants.
+2. **Locator constants** use `AppiumBy.*` (`AppiumBy.ACCESSIBILITY_ID`, `AppiumBy.ID`, `AppiumBy.IOS_PREDICATE`, `AppiumBy.ANDROID_UIAUTOMATOR`). Raw strings like `"accessibility id"` passed to `find_element` are a **code smell** — Sonar / review will flag.
+3. **Locator strategy preference** (high → low):
+   - accessibility id (cross-platform)
+   - resource-id (Android) / name (iOS)
+   - `IOS_PREDICATE` / `ANDROID_UIAUTOMATOR`
+   - `IOS_CLASS_CHAIN`
+   - XPath (last resort, never absolute, never long chains)
+4. **Explicit waits only** — `WebDriverWait(driver, timeout).until(EC.visibility_of_element_located(LOCATOR))`. **No `time.sleep(...)`** for synchronization. (`Thread.sleep` is Java; if you see it referenced in any mobile rule or skill, it is a tutorial leftover and must be deleted.)
+5. **Clear-before-input** for any text field (`automation-architecture.rules.mdc` §2). Sessions retain text on Android emulators across reruns.
+6. **No business logic in locators**. No string interpolation that mixes test data into a locator constant — parameterize the screen-object method instead.
+
+## 5. Placeholder-locator policy
+
+When the real `resource-id` / `accessibility-id` is unknown (spec exists, build is mid-development), use this fallback chain inside the screen object:
+
+1. Visible text — `(AppiumBy.XPATH, "//*[@text='Continue']")` (Android) or `(AppiumBy.IOS_PREDICATE, "name == 'Continue'")` (iOS).
+2. `UiSelector` / `IOS_CLASS_CHAIN` — only as a stop-gap.
+3. **Named TODO constant**, prefixed `TODO_LOCATOR_<TC-ID>`, with a comment naming the spec section, the TC-ID, and the owning team:
+   ```python
+   # TODO_LOCATOR_TC-MOB-012 — replace once the real accessibility id ships.
+   #   Spec: documents/input/SPEC_CHECKOUT.md §4.1  ·  Owner: mobile-app team
+   TODO_LOCATOR_PAY_BUTTON = (AppiumBy.XPATH, "//*[@text='Pay now']")
+   ```
+4. **Track in `testcases/TRACEABILITY.md`** — add `placeholder` in the locator column for that TC-ID row so the gap is visible at review time.
+
+Sonar / code review will flag any `TODO_LOCATOR_*` older than the team's documented sprint window without an updated owner.
+
+## 6. TC-ID traceability
+
+- **Every test** carries its `TC-MOB-NNN` id on the **first line of the function docstring** (kit convention used by `automation/mobile/tests/test_smoke.py`):
+  ```python
+  def test_tc_mob_007_login_with_valid_credentials(driver):
+      """TC-MOB-007 — happy path login (rules/mobile-automation.rules)"""
+  ```
+  This is the same convention the API and frontend layers use; it lets `pytest -k tc_mob_007`, `grep "TC-MOB-007"`, and the orchestrator's TC-ID extractor all work without a custom marker.
+- **Every new or renamed test** updates `testcases/TRACEABILITY.md` (TC-ID ↔ `automation/mobile/tests/test_<feature>.py::test_*`) **in the same change** (`automation-architecture.rules.mdc` §4).
+- **No duplicate TC-IDs.** Parameterized variants use sub-ids (`TC-MOB-007a`, `TC-MOB-007b`) per `manual-qa-rules/09-automation-readiness-rules.mdc` §9.
+
+## 7. Test design coverage shape
+
+For every in-scope flow / screen, plan **and write** at minimum:
+
+| Category | Mobile examples |
+|---|---|
+| Positive (happy path) | Valid login, valid checkout, valid form submission |
+| Negative | Invalid credentials, network down, server 5xx surfaced as inline error |
+| Boundary | Empty input, max-length string, unicode / emoji, extreme zoom / locale, smallest supported screen size |
+| Integration | App ↔ backend flows (assert against `MOBILE_API_BASE_URL`), deep-link entry, push-notification entry |
+| Permission / role | Each protected screen exercised with the role(s) that must NOT see it (assert "access denied" UI, not absence of crash) |
+| Interrupts | Background / foreground (`driver.background_app(seconds)`), incoming call simulation, low-memory event |
+| Network conditions | Offline, slow 3G (`mobile: setNetworkConditions` Android, `--simulate-network` iOS sims), network switching |
+| Gestures | Tap, swipe (use `gestures/swipe.py`), long-press, scroll-to-element, pinch-zoom — covered as functional steps, not standalone smoke |
+
+Anything the spec does not cover ⇒ add a **Clarification Needed** row in the TC file (`manual-qa-rules/05-output-review-rules.mdc`), do not invent behavior.
+
+## 8. Android vs iOS — explicit split
+
+### Android (`UiAutomator2Options`)
+
+- App: `MOBILE_APP_PATH` is an `.apk`, **or** set `ANDROID_APP_PACKAGE` + `ANDROID_APP_ACTIVITY` to attach to an installed app.
+- Real device: `udid` capability per parallel session; `systemPort` to avoid port collisions when running multiple sessions.
+- Network toggling: `driver.toggle_wifi()` requires Appium server flag `--allow-insecure adb_shell`. Document this in the team's CI runner setup; **do not** silently rely on it being on.
+- Permissions / shell: `mobile: shell` extension is gated behind the same flag — assume off unless `documents/input/PROJECT_CONTEXT.md` says otherwise.
+
+### iOS (`XCUITestOptions`)
+
+- App: `MOBILE_APP_PATH` is a `.app` (sim) or `.ipa` (real device); for installed apps set `IOS_BUNDLE_ID` and skip `app`.
+- Real device: `udid`, `xcodeOrgId`, `xcodeSigningId`. Use `usePrebuiltWDA=true` for faster session start once WDA is signed and cached.
+- Locators: prefer `accessibility id` → `name` → `IOS_PREDICATE` → `IOS_CLASS_CHAIN`. XPath is markedly slower on iOS than Android.
+- Background / launch: `driver.background_app(n)`; some sim builds need `mobile: launchApp` (extension command) to return cleanly.
+
+If a flow genuinely diverges between platforms, split into `tests/test_<feature>_android.py` and `tests/test_<feature>_ios.py` and tag with `@pytest.mark.android` / `@pytest.mark.ios` so selection works (`pytest -m android`).
+
+## 9. Execution and reporting (cite `execution.rules.mdc` + `sonar-cloud.rules.mdc`)
+
+- **Layer-only run (with coverage + junit, matches `sonar-cloud.rules.mdc` §5):**
+  ```bash
+  cd automation/mobile && \
+    RUN_APPIUM=1 pytest \
+      --cov=screens --cov=gestures \
+      --cov-report=xml:coverage.xml \
+      --cov-report=term-missing \
+      --junitxml=../reports/mobile-junit.xml
+  ```
+- **Full pipeline (orchestrator):** `cd automation && RUN_APPIUM=1 python3 scripts/run_sequential_and_report.py` per **`execution.rules.mdc`**. Mobile artifacts must include:
+  - `automation/reports/mobile-junit.xml`
+  - `automation/reports/mobile/<TC-ID>__*.png` and `.xml` (failure evidence)
+  - `automation/mobile/coverage.xml` (consumed by `sonar-project.properties`)
+  - Entries in `automation/reports/last_run.json`
+- **`RUN_APPIUM=0` (default) ⇒ every mobile test skips** with a reason that names the env variable. API-only contributors must not see mobile errors.
+- **Failure reporting** follows `reporting.rules.mdc`: state expected vs actual UI / API state, link the screenshot + page source, and reference the TC-ID. "It failed" is not acceptable.
+
+## 10. `automation/mobile/.env.example` — committed adopter template
+
+Every adopter must find a committed **`automation/mobile/.env.example`** with the keys the typed accessor reads. The file uses placeholder values only and must **never** be a real `.env` (`secrets-and-env.rules.mdc` §6 prohibits it):
+
+```bash
+# automation/mobile/.env.example  ← commit this; copy to .env locally
+APPIUM_URL=http://127.0.0.1:4723          # Appium Server 2 — no /wd/hub
+MOBILE_PLATFORM=android                   # android | ios
+MOBILE_DEVICE_NAME=Pixel_7_API_34
+MOBILE_AUTOMATION_NAME=UiAutomator2       # or XCUITest for iOS
+MOBILE_APP_PATH=./apps/sample-debug.apk   # absolute path or http(s) URL
+MOBILE_API_BASE_URL=https://example.test/api
+RUN_APPIUM=0                              # set to 1 to actually launch Appium
+
+# Optional — uncomment when relevant
+# IOS_BUNDLE_ID=com.example.app
+# IOS_UDID=00000000-0000-0000-0000-000000000000
+# ANDROID_APP_PACKAGE=com.example.app
+# ANDROID_APP_ACTIVITY=com.example.app.MainActivity
+```
+
+The real `automation/mobile/.env` is git-ignored (`secrets-and-env.rules.mdc` §6). Adopters: `cp automation/mobile/.env.example automation/mobile/.env` then fill in.
+
+## 11. Cursor enforcement
+
+When generating, editing, or reviewing mobile code, the agent must:
+
+1. **Refuse** to write a literal `APPIUM_URL`, `MOBILE_APP_PATH`, device name, bundle id, app package, or `MOBILE_API_BASE_URL` into any source file under `automation/mobile/`. Move it to `.env` + `settings.py`.
+2. **Refuse** to add `desired_capabilities=` dicts or URL strings ending in `/wd/hub`. Refactor to `Options` + plain URL in the same change.
+3. **Refuse** to introduce a class-level singleton `DriverManager` or any pattern that creates the driver outside the `conftest.py` fixture.
+4. **Refuse** to add `time.sleep(...)` (or `Thread.sleep`, `wait(2)`, etc.) as a synchronization primitive. Convert to `WebDriverWait` + `expected_conditions` and (rarely) document the exception in a one-line comment.
+5. **Refuse** to add `print(...)` to tracked source — convert to the existing logger.
+6. **Add** a TC-MOB-* docstring on every new test and a `testcases/TRACEABILITY.md` row in the same change.
+7. **Add** `automation/mobile/.env.example` keys when introducing a new capability or backend that the suite needs (per §10 + `secrets-and-env.rules.mdc` §8).
+8. **Strip** any cross-language artifacts (`Thread.sleep`, Allure plugins, JSON-schema validators) from the mobile layer. JSON-schema validation belongs to `qa-api-automation`.
+9. **Run** the layer's coverage + junit command (§9) before claiming a change is done; if `RUN_APPIUM` is unavailable, document it and proceed with skip-reason verification only.
+10. **Refactor** any pre-existing literal base URL or capability the agent encounters in `tests/`, `screens/`, `gestures/`, or `conftest.py` into the `.env` + `settings.py` pattern in the same change.
+
+## 12. Won't do
+
+- ❌ Hardcode `http://localhost:4723`, `/wd/hub`, app paths, bundle ids, device names, or `MOBILE_API_BASE_URL` anywhere in `automation/mobile/`.
+- ❌ Use `desired_capabilities=` dicts or any Appium 1.x-only API.
+- ❌ Use `time.sleep` / `Thread.sleep` for synchronization.
+- ❌ Catch broad `except Exception:` without re-raise / assertion (Sonar critical, `sonar-cloud.rules.mdc` §3 #7).
+- ❌ Wire Allure or any non-kit reporter into the mobile layer.
+- ❌ Add JSON-schema validation here (it belongs in `automation/api/schemas/`).
+- ❌ Persist a real `.env`, signing key, provisioning profile, or any other secret artifact into the repo (`secrets-and-env.rules.mdc` §6).
+- ❌ Lower coverage thresholds in `sonar-project.properties` to make a red mobile gate pass.
+
+# ================================

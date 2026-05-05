@@ -1,0 +1,95 @@
+# ================================
+# TEST REPORTING RULES
+# ================================
+
+Normative rules for **execution summaries**, **HTML/Markdown reports**, **CI artifacts**, and **any narrative the agent produces after a test run**. Complements **`rules/execution.rules`** (how runs are orchestrated) and **`rules/bug-reporting.rules`** (when a defect is filed from a failure). For the **QA Lead Kit** end-to-end flow, use **`.cursor/skills/qa-test-plan-and-reporting/SKILL.md`** with this file after automation runs (**`AGENTS.md`** — *Kit prerequisites*).
+
+---
+
+## 0. Flush before every execution (mandatory)
+
+- **Do not** publish or review a “latest run” that mixes files from **different** executions. Before each run that produces kit reports, **delete** the prior **Playwright HTML** output directory (**`automation/reports/playwright-html/`**), prior **pytest-html** file (**`automation/reports/pytest-api-report.html`** when applicable), prior orchestrator **Markdown** / **`last_run.json`**, and stale **`automation/frontend/reports/last-run.json`** — then let the tools **recreate** them in full.
+- **Implemented by:** **`automation/scripts/run_sequential_and_report.py`** at run **start**, and **`npm test`** / **`npm run test:headed`** (which run **`npm run clean:reports`**) under **`automation/frontend/package.json`** (see **`rules/execution.rules`**).
+- **Agents / CI** that call **`playwright test`** without **`npm test`** must perform the **same deletes** (or an equivalent `rm -rf`) **before** the command.
+
+---
+
+## 1. Mandatory summary counts
+
+Every execution report (Markdown summary, HTML dashboard, CI comment, or chat reply that claims a “run result”) **must** include, in plain numbers:
+
+- **Total** — tests or cases executed in that scope (single suite or full orchestrator row set).
+- **Passed** — count (and optional percentage of total).
+- **Failed** — count.
+- **Skipped** — count (or explicit **N/A** with reason if the runner does not expose skips).
+
+Do not report only “all green” or “failed” without counts.
+
+---
+
+## 2. Failed cases: expected vs actual (mandatory)
+
+For **each failed** test case, node, or suite row, the report **must** include:
+
+| Element | Requirement |
+|--------|--------------|
+| **Identifier** | Test Case ID (**TC-***) and/or automated test name / node id (e.g. `file.spec.ts::title`, `tests/foo.py::test_bar`). |
+| **Expected result** | What the testcase or spec said should happen (one or two concrete sentences, or a quoted expected from **`testcases/TC-*.md`** / spec). **Do not** replace with generic “should pass.” |
+| **Actual result** | What happened instead: assertion text, HTTP status/body snippet, URL, visible error, stack trace **summary** (first relevant lines), or **log excerpt** path + key line. |
+| **Evidence** | Pointer to artifact: **`automation/reports/`** file, **`automation/api/logs/`**, **`automation/frontend/logs/`**, Playwright trace/video path, screenshot path — at least one concrete reference per failure when artifacts exist. |
+
+If expected/actual cannot be determined because the manual case is missing, **state that** under **Blocked / missing traceability** instead of inventing text.
+
+---
+
+## 3. Skipped vs failed (clarity)
+
+- **Skipped** (environment not available, `xfail`, intentional skip) must **not** be counted or presented as **Failed** without explanation.
+- If the runner collapses “skipped inside suite” into one row, the report must **say so** (see orchestrator notes in **`rules/execution.rules`**).
+
+---
+
+## 4. Environment and run metadata
+
+Whenever results are published outside a throwaway chat message, include:
+
+- **When** — timestamp (prefer UTC) and duration if available.
+- **Where** — OS/CI job name or `local`, branch/commit if known, **`BASE_URL`** / **`API_URL`** / **`E2E_BASE_URL`** (redact secrets).
+- **What ran** — command or entrypoint (e.g. `run_sequential_and_report.py`, `pytest …`, `playwright test`).
+
+---
+
+## 5. Orchestrator Markdown vs layered HTML
+
+- **`automation/reports/EXECUTION_SUMMARY.md`**, **`DETAILED_REPORT.md`**, and **`last_run.json`** must stay **consistent** with each other for the same orchestrator run (same pass/fail/skip totals per scope). **§0 flush** guarantees those files and HTML folders belong to **one** execution only.
+- **Layered HTML** (**Playwright** `playwright-html/`, **pytest-html** `pytest-api-report.html**) holds per-test detail; human summaries should **cite** those paths when triaging failures (see **`rules/execution.rules`**).
+
+---
+
+## 6. Human-readable and machine-readable
+
+- **Markdown** summaries are for humans: use tables for per-failure rows (**ID | Expected | Actual | Evidence**).
+- **JSON** or structured logs are for tooling: preserve stable keys; do not strip failure **detail** fields to shrink size if that removes expected/actual.
+
+---
+
+## 7. No suppression or vague failure reporting
+
+- Do not omit failed rows from the summary.
+- Do not replace **Actual** with “error” or “failed” without the underlying message or data.
+- Do not mark a run “success” in narrative if the exit code or summary counts show failures.
+
+---
+
+## 8. From run failure to defect (optional handoff)
+
+When a failure is triaged as a product bug, follow **`rules/bug-reporting.rules`** and carry over **Expected** and **Actual** plus **Evidence** into the bug ticket.
+
+---
+
+## 9. Cursor enforcement
+
+- When the agent **reports** test outcomes (after **`run_sequential_and_report.py`**, `pytest`, `playwright test`, or partial runs), apply this file.
+- Flag responses that lack **counts** or **expected vs actual** for any claimed failure.
+
+# ================================

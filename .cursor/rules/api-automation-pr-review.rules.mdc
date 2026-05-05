@@ -1,0 +1,140 @@
+---
+description: >-
+  Rules for reviewing API automation pull requests against this kit's
+  standards. Source-bounded (no invented requirements, no guessed coverage),
+  cites api-automation.rules + secrets-and-env.rules + automation-architecture
+  + sonar-cloud + manual-qa-rules/05 for traceability and gaps/questions
+  discipline. Produces a single Markdown deliverable under
+  documents/output/PR Review/<PR-ID>_API_PR_REVIEW.md with Critical Issues,
+  Major Improvements, Best Practice Suggestions, and an Approval
+  Recommendation. Use with the qa-api-automation-pr-review skill and
+  prompts/10-api-automation-pr-review.md.
+---
+
+# ================================
+# API AUTOMATION PR REVIEW RULES
+# ================================
+
+## Scope
+
+Applies whenever the agent is asked to **review a pull request that adds or modifies API automation code under `automation/api/`** (pytest + `requests` + `responses` per this kit). Output is a single Markdown deliverable per PR under **`documents/output/PR Review/<PR-ID>_API_PR_REVIEW.md`**.
+
+This rule is the **review** counterpart to the **authoring** rules. It does **not** redefine what an API test should look like — it enforces those existing rules against an incoming diff and reports violations.
+
+**Authoritative companions (do not duplicate; defer):**
+
+- **`AGENTS.md`** — kit prerequisites, intake from `documents/input/`, output to `documents/output/`, TC-ID traceability.
+- **`.cursor/rules/api-automation.rules.mdc`** — *what* API tests must do (assertions, schema validation, coverage shape, auth handling). The reviewer enforces this end-to-end.
+- **`.cursor/skills/qa-api-automation/SKILL.md`** — the *how-to* the PR is supposed to follow (Constitution: status + body + schema + headers; happy + negative + boundary; secrets via `settings.py`; payloads in `payloads/`; `responses` for mocks; clean run before handoff).
+- **`.cursor/rules/automation-architecture.rules.mdc`** — layered **clients / payloads / schemas / utils / tests**, **Type/Module/Feature** layout, **TC-API-* traceability**.
+- **`.cursor/rules/secrets-and-env.rules.mdc`** — every credential, token, API key, **base URL** lives in `.env`, read through the typed accessor in `automation/api/settings.py`. The reviewer treats violations as **Critical**.
+- **`.cursor/rules/sonar-cloud.rules.mdc`** — clean-code, coverage targets (`clients/`, `utils/`, `payloads/`, `schemas/` ≥ 80% on new code), duplication < 3%, no broad `except`, no bare `print`.
+- **`.cursor/rules/reporting.rules.mdc`** — the deliverable's tone for the *Approval Recommendation* and any cited failures (totals + expected vs actual + evidence).
+- **`.cursor/rules/manual-qa-rules/05-output-review-rules.mdc`** — mandatory **Gaps / Clarification Needed** closing section.
+- **`testcases/TRACEABILITY.md`** — every new or renamed test in the diff must show up here, in the same PR.
+
+## 1. Inputs the agent must collect before starting
+
+The review is invalid without **all four**:
+
+| # | Input | How it gets supplied | Behavior if missing |
+|---|---|---|---|
+| 1 | **PR identity** | PR number / URL (e.g. `gh pr view 123`), branch name, author, target branch | **Ask once, list missing, stop.** Do not guess which PR. |
+| 2 | **Diff scope** | `git diff <base>...<head>` for the PR, or the GitHub diff URL, or pasted diff. Must include every file touched, not just tests. | Stop and ask. Reviewing only tests when fixtures or clients also changed produces a false-clean result. |
+| 3 | **Linked spec / TC-IDs** | `documents/input/SPEC-<FEATURE>.md`, `testcases/TC-API-*.md` rows referenced by the PR description, or the user pointing at them | If missing, the reviewer can still grade structure / secrets / duplication, but **must** flag *coverage* findings as `Confidence: Low` and ask for the spec in the **Clarification Needed** section. |
+| 4 | **Active project context** | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `AGENTS.md`) | If missing, proceed but record in the deliverable that *role × endpoint* matrices and per-environment base-URL switching could not be cross-checked. |
+
+The agent **must** read the diff itself (not summaries) and **must** open the touched files at HEAD to see them in context. Reviewing a one-line patch in isolation is forbidden — assertions, fixtures, and the `settings.py` accessor live in different files and must be cross-referenced.
+
+## 2. Output deliverable
+
+**Path:** `documents/output/PR Review/<PR-ID>_API_PR_REVIEW.md`
+
+`<PR-ID>` is the PR number padded to at least three digits (e.g. `PR-0123_API_PR_REVIEW.md`) — stable across re-reviews of the same PR. If a prior review file exists, **rename it** to `<PR-ID>_API_PR_REVIEW_<YYYY-MM-DD>.md` before writing the new one (no silent overwrites).
+
+**Required sections, in order:**
+
+1. **Header** — PR number + URL, branch (head → base), author, reviewer (`agent` + model), date, commit SHA reviewed, files changed (count + grouped by layer: `tests/` / `clients/` / `payloads/` / `schemas/` / `utils/` / `conftest` / other), linked TC-API-* IDs, linked SPEC files.
+2. **Critical Issues** — table + bullet expansion. Each row: **Issue ID** `APR-<PR>-NNN`, **Category** (Assertions / Hardcoded Data / Env / Reusability / Payload / Structure / Error Handling / Logging / Naming / Duplication / Coverage / Security / Traceability), **Severity** = `Critical`, **Confidence** (High / Medium / Low), **File::line(s)**, **Cited rule** (e.g. `secrets-and-env.rules §1a`), **Expected vs Actual** (one sentence each — mandatory), **Suggested fix** (concrete, addressed to the PR author).
+3. **Major Improvements** — same row shape as section 2, with **Severity** = `Major`. Issues that don't block merge but materially weaken the suite (missing schema validation when a schema exists, missing negative case for a new endpoint, broad `except`, deep duplication).
+4. **Best Practice Suggestions** — same row shape, **Severity** = `Minor`. Polish (clearer test names, parametrize a 3-case copy, move a helper into `utils/`, add a typed `TypedDict` for a response).
+5. **Coverage Map** — table of every endpoint touched in the PR × the categories from `qa-api-automation/SKILL.md` *Approach* §2 (Happy / Validation / Authorization / Business logic / Error handling). Mark each cell `Covered (test_…::test_…)`, `Missing`, or `N/A — reason`. A PR that adds an endpoint test without at least one negative + one auth-failure case **must** appear here.
+6. **Traceability Check** — list each TC-API-* id touched and whether `testcases/TRACEABILITY.md` was updated in the same PR (`Yes` / `No — Critical`).
+7. **Run / Sonar Evidence** — what the reviewer was able to confirm: pytest output (`pytest-api-report.html` / orchestrator JSON / junit), Sonar gate status (if available), or a `Could not verify — reason` line. Per `reporting.rules`: totals (passed / failed / skipped), and for each failure the **expected vs actual** + the artifact path.
+8. **Clarification Needed** — mandatory closing section per `manual-qa-rules/05-output-review-rules.mdc` §5: **Missing Information / Ambiguities / Blocked or Untestable / Assumptions Avoided / Clarification Questions**. Sub-sections may legitimately be empty (`None`), but the section itself must exist.
+9. **Approval Recommendation** — exactly one of:
+   - **Approve** — zero Critical, zero Major, no missing TRACEABILITY rows, run evidence is green.
+   - **Approve with comments** — zero Critical, ≤ 3 Major *and* every Major has a clear suggested fix, run evidence is green.
+   - **Request changes** — any Critical, **or** > 3 Major, **or** missing TRACEABILITY rows, **or** run evidence missing for changed test files, **or** Sonar quality-gate red on changed files.
+   - **Block** — any Critical in **Hardcoded Data**, **Env**, or **Security** categories (these are zero-tolerance per `secrets-and-env.rules`); or destructive call against a shared environment without an opt-in flag + cleanup fixture; or a test that catches and silently passes on a real failure.
+
+   The recommendation line must be one sentence followed by a one-paragraph rationale citing the issue IDs that drove it.
+
+A review without sections 1, 2, 8, 9 is **not** done.
+
+## 3. Source-bound rules (cite `manual-qa-rules/01`)
+
+1. **Every finding must cite a file::line and a rule.** `"this looks bad"` is not a finding — it must point to **`api-automation.rules`**, **`secrets-and-env.rules`**, **`automation-architecture.rules`**, **`sonar-cloud.rules`**, or `qa-api-automation/SKILL.md` *Constitution*.
+2. **Never invent missing requirements.** If the spec is silent on whether `409` should be returned for a duplicate, log a *Clarification Question*, do not raise a Major for "missing 409 case".
+3. **Never approve coverage gaps inferred from the spec.** If the spec lists `400 / 401 / 403 / 404` for an endpoint and the PR only asserts `200`, that is `Critical: Missing negative coverage` (cite `api-automation.rules` *Functional Coverage* + skill *Constitution* MUST DO 2).
+4. **Never grade tests the agent did not read.** If the diff is large and only part was reviewed, say so in *Clarification Needed* and lower the recommendation by one tier.
+5. **Never accept a "demo / placeholder" credential as a fallback.** Inline literal credential or base URL → automatic **Critical** (cite `secrets-and-env.rules` §1 / §1a). The fix must be `.env` + `settings.py`.
+
+## 4. The 12 review dimensions (every PR is graded against these)
+
+These mirror the user-supplied review checklist and are mapped to this kit's authoritative rules so each finding is enforceable and citable.
+
+| # | Dimension | What to check (file pointers) | If violated |
+|---|---|---|---|
+| 1 | **Assertions** | Every test asserts (a) status code, (b) at least one body invariant, (c) JSON-schema compliance when a `automation/api/schemas/<name>.schema.json` exists, (d) headers when the spec specifies any (`Content-Type`, `Location`, `ETag`, pagination), (e) response time when an SLA is documented, (f) negative-path body shape (`code` / `message` / `details`). Cite `api-automation.rules` *Response Validation* + `qa-api-automation` Constitution MUST DO 1. | Status-only assertion → **Major**. No body or schema check at all → **Critical**. |
+| 2 | **Hardcoded Data** | No literal credentials, tokens, API keys, base URLs (`https?://…`), test-account passwords, or environment-specific IDs in any tracked file. No static payloads where the spec demands uniqueness (e.g. email, sku) — must use a factory / Faker. Cite `secrets-and-env.rules` §1 / §1a + `sonar-cloud.rules` §3. | Any literal secret or base URL → **Critical** (zero-tolerance, drives **Block** recommendation). Static unique-field payloads → **Major**. |
+| 3 | **Environment Variables** | Credentials, API keys, base URLs are read **only** through `automation/api/settings.py` accessors loaded from `automation/api/.env` (via `automation/api/conftest.py` + `python-dotenv`). No inline `os.environ.get(...)` in tests / clients / payloads. Missing required values must `pytest.skip(...)` (secrets) or **fail loud** (base URLs) — never silently default to `localhost`. Cite `secrets-and-env.rules` §1 / §3 + `qa-api-automation` Constitution MUST DO 3. | Inline `os.environ` → **Major**. Missing typed accessor for a new variable → **Major**. Silent `localhost` fallback for a base URL → **Critical**. |
+| 4 | **Utility Reusability** | Auth token plumbing in `automation/api/utils/auth.py` (or the relevant client), shared headers in a header builder, payload builders in `payloads/<surface>_payloads.py`, response validators in `utils/assertions.py`, retry logic for **infrastructure only** (never to mask flaky assertions), structured logger in `automation/shared/utils/logger.py`. Cite `automation-architecture.rules` §1 + `qa-api-automation` *Approach* §3. | Reimplemented auth / header logic per test → **Major**. Retry loop that masks an assertion failure → **Critical**. |
+| 5 | **Payload Design** | Dynamic generation (Faker / factories / parameterize) for fields the spec marks unique or variable. No duplicated payload blocks across tests — extract to `payloads/`. Boundary tables use `@pytest.mark.parametrize` with named ids. Cite `automation-architecture.rules` §1 + `sonar-cloud.rules` §3 #3. | Duplicated payload literal across ≥ 2 tests → **Major**. Hardcoded unique field (email / sku / order-id) → **Major** (or **Critical** if the test relies on it being unique to pass). |
+| 6 | **Code Structure** | One file per endpoint or cohesive feature under `automation/api/tests/test_<surface>_<slice>.py`. Clients in `clients/`, payloads in `payloads/`, schemas in `schemas/`, utils in `utils/`. Tests do orchestration + assertions only — no HTTP plumbing inline. Cite `automation-architecture.rules` §3 (Type/Module/Feature). | Mixed concerns (HTTP + assertion + payload generation in a `test_*` body) → **Major**. New top-level folder that breaks the layout → **Major**. |
+| 7 | **Error Handling** | API-failure tests assert the **structured error body** (`code` / `message` / `details`) when the spec defines one. No bare `except:` / `except Exception:` without re-raise or assertion (Sonar critical). Retry only for documented infrastructure faults; with bounded attempts and a final assertion. Idempotency-key replays asserted explicitly. Cite `sonar-cloud.rules` §3 #7 + `qa-api-automation` *Approach* §2 *Error handling*. | Broad `except` swallowing failure → **Critical**. Missing `Retry-After` / `429` assertion when the spec has rate limits → **Major**. |
+| 8 | **Logging and Reporting** | Uses the kit logger (`logging.getLogger(__name__)` or `automation/shared/utils/logger.py`), **not** `print(...)`. Sensitive headers (`Authorization`, `x-api-key`, `Cookie`, `Set-Cookie`) are redacted before any log / artifact. The PR produces or updates `automation/reports/pytest-api-report.html` + the orchestrator's `last_run.json` on a clean run. Cite `secrets-and-env.rules` §4 + `sonar-cloud.rules` §3 #8 + `reporting.rules`. | `print(...)` in tracked source → **Major**. Unredacted secret in a captured log → **Critical**. No reporting artifact for new tests → **Major**. |
+| 9 | **Naming Standards** | Test functions: `test_<tcid>_<intent>` (e.g. `test_tc_api_007_create_user_returns_201`); helper functions: verb-first (`build_user_payload`, `assert_problem_details`); fixtures: noun (`auth_token`, `seeded_user`); files: `test_<surface>_<slice>.py`. TC-API-* present in the docstring's first line. Cite `automation-architecture.rules` §3 / §4. | Generic test name (`test_1`, `test_post_user_works`) → **Minor**. Missing TC-API-* in docstring → **Major** (breaks traceability). |
+| 10 | **Duplicate Code** | Sonar threshold: < 3% duplicated lines on **new** code. Same multi-step setup repeated in ≥ 2 tests → extract to a fixture or helper in `utils/`. Cite `sonar-cloud.rules` §1 #6 + `automation-architecture.rules` §1. | Verbatim copy-pasted block (≥ ~6 lines) across ≥ 2 tests → **Major**. Verbatim payload blocks → **Major** (also covered by dimension 5). |
+| 11 | **Test Coverage** | Per endpoint touched: **Happy + Validation + Authorization + Business logic + Error handling** rows in the *Coverage Map*. Auth coverage includes unauthenticated (`401`), under-scoped role (`403`), expired / revoked token if the spec defines refresh. Boundary cases parametrized. Cite `api-automation.rules` *Functional Coverage* + `qa-api-automation` *Approach* §2 + Constitution MUST DO 2. | Missing negative for any new endpoint → **Critical**. Missing role × endpoint authorization case for any protected endpoint → **Major** (or **Critical** if the spec lists multiple roles and only one is exercised). |
+| 12 | **Security Review** | No secrets in any tracked source / log / report / screenshot / docstring. No tokens echoed in failure messages. No destructive call (`DELETE`, `POST` to a shared resource) without `RUN_DESTRUCTIVE=1` opt-in + cleanup fixture. SSRF / injection payloads, if used, sit in dedicated security tests under a clearly-tagged module. Cite `secrets-and-env.rules` §1 / §4 + `qa-api-automation` *Approach* §2 *Authorization*. | Token / credential in a log line, assertion message, or test name → **Critical** (drives **Block**). Destructive call without opt-in → **Critical**. |
+
+## 5. Output discipline
+
+- **Critical findings first.** Section 2 always precedes section 3, and rows in each section are sorted by **Confidence** (High → Medium → Low) within their severity band.
+- **Stable issue IDs** (`APR-<PR>-NNN`, zero-padded to three digits) so re-reviews of the same PR can track which findings remain open vs newly introduced.
+- **Mandatory `Expected vs Actual`** on every row in sections 2–4. One sentence each.
+- **Concrete, role-addressed suggested fixes.** "Move literal `https://api.example.com` from `tests/test_users.py:42` into `automation/api/.env` as `USERS_API_BASE_URL`, expose it via `settings.users_api_base_url()`, and update the client constructor."
+- **No tokens, no `.env` contents, no signed URLs** in the deliverable. Even when quoting a violating line, redact the value with `<redacted: 32-char token>`.
+- **No code generation in the review file.** The deliverable points to the fix; it does not patch it. Patches go in a follow-up commit.
+- **TC-ID coverage map is mandatory** when the PR adds or modifies any test under `automation/api/tests/`.
+
+## 6. Cursor enforcement
+
+When generating, editing, or reviewing an API-automation PR-review deliverable, the agent must:
+
+1. **Refuse** to start the review without all four inputs in §1. Ask once, list which are missing, stop.
+2. **Refuse** to grade the PR from a summary or commit message alone — must read the diff and open the touched files at HEAD.
+3. **Refuse** to mark *Approve* when any **Critical** is present, when **TRACEABILITY.md** is not updated alongside new tests, or when no run / Sonar evidence is available for changed test files (use *Approve with comments* + a `Could not verify` line in section 7 instead).
+4. **Refuse** to omit the **Clarification Needed** section, even on a "clean" review.
+5. **Refuse** to invent missing acceptance criteria or coverage requirements — log under *Clarification Needed* instead of as a Critical / Major.
+6. **Add** the deliverable under `documents/output/PR Review/` and **never** overwrite a prior review without renaming the older file with a date suffix (e.g. `<PR-ID>_API_PR_REVIEW_2026-04-29.md`).
+7. **Flag** any Critical in **Hardcoded Data**, **Env**, or **Security** categories as driving the **Block** recommendation, regardless of how many Major / Minor exist.
+8. **Surface** that approved fixes should be re-reviewed via the same prompt against the new commit SHA — the deliverable's stable `APR-<PR>-NNN` IDs make resolution trackable.
+9. **Cross-check** the PR against `.cursor/rules/sonar-cloud.rules.mdc` quality gate (§1) and report any Sonar-mappable findings (broad `except`, `print`, duplication, missing coverage on new helpers) under the same dimension table; do not duplicate the Sonar bot's output verbatim.
+10. **Never** post the deliverable as the PR comment automatically — the user decides what to share. The agent's job ends with the file written and the recommendation printed in chat.
+
+## 7. Won't do
+
+- ❌ Approve a PR with any literal credential, token, API key, password, or system-under-test base URL anywhere in the diff (`secrets-and-env.rules` §1 / §1a — zero tolerance).
+- ❌ Approve a PR that adds tests without updating `testcases/TRACEABILITY.md` in the same change (`automation-architecture.rules` §4).
+- ❌ Approve a PR that adds an endpoint test without at least one negative + one auth-failure case (`api-automation.rules` *Functional Coverage* + skill Constitution MUST DO 2).
+- ❌ Accept retry / except-swallow patterns that mask an assertion failure (`sonar-cloud.rules` §3 #7).
+- ❌ Accept `print(...)` or unredacted sensitive headers in tracked source / logs / reports.
+- ❌ Generate the fix patch inside the review file — point at the location and rule, then stop.
+- ❌ Use the Sonar suppression mechanisms (`# noqa`, `// NOSONAR`) as a "fix" recommendation; the only acceptable fix is the code change.
+- ❌ Read base behavior from a screenshot / commit message / PR description when the diff is available — diff first.
+- ❌ Embed any secret, token, signed URL, or `.env` value in the deliverable.
+- ❌ Mark a finding *Resolved* in a re-review without a commit SHA + line that no longer matches the violation.
+
+# ================================

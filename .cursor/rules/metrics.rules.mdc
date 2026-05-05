@@ -1,0 +1,38 @@
+# ================================
+# QA METRICS RULES
+# ================================
+
+## Metrics to Track
+
+- Test coverage %
+- Automation coverage %
+- Defect density
+- Defect leakage
+- Test execution success rate
+
+## Thresholds
+
+- Coverage must meet defined targets
+- High defect leakage must be flagged
+- Low automation coverage must be flagged
+
+## Reporting
+
+- Generate periodic reports
+- Identify trends and patterns
+- Highlight risk areas
+
+## Usage
+
+- Use metrics to:
+  - Improve test strategy
+  - Identify weak areas
+  - Optimize automation
+
+## Cursor Enforcement
+
+- Highlight missing metrics
+- Suggest improvements based on trends
+- Flag below-threshold performance
+
+# ================================

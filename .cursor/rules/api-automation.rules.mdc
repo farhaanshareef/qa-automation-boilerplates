@@ -1,0 +1,144 @@
+# ================================
+# API AUTOMATION RULES
+# ================================
+
+## Scope
+
+Applies to all REST and HTTP-based API automation.
+
+**QA Kit:** Intake comes from **`documents/input/`** (filled via **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`templates/SPEC_TEMPLATE.md`** per **`AGENTS.md`**). When project context **§2** includes **`API`**, implement and extend tests using **`.cursor/skills/qa-api-automation/SKILL.md`** with **`rules/automation.rules`**.
+
+## Core Principles
+
+- APIs must be tested independently of UI
+- Tests must validate contracts, not just responses
+- Focus on correctness, reliability, and security
+
+- **Architecture:** Apply **`.cursor/rules/automation-architecture.rules.mdc`** — keep **HTTP contracts** (paths, schemas) and **payload/fixture data** separate from **test orchestration**; tag **TC-IDs**; use **Type/Module/Feature** (or repo-equivalent) layout for tests and supporting files.
+
+## Test Structure
+
+- Follow Arrange, Act, Assert pattern
+- Use reusable request builders
+- Keep tests independent
+
+## Request Validation
+
+- Validate:
+  - Headers
+  - Query parameters
+  - Path parameters
+  - Request body
+
+## Response Validation
+
+- Mandatory checks (every test, no exceptions):
+  - Status code
+  - **Response time within SLA** (see *Response time SLA* below)
+  - **Request body echoed in response** (see *Request body vs response* below)
+  - Response body (at least one invariant value)
+  - Schema validation (when a `.schema.json` exists)
+
+### Response time SLA (default ≤ 3 seconds)
+
+- Every API test **must** assert that the round-trip response time is **≤ 3.0 seconds** by default. Slower → the test **fails** (do not warn, do not log; fail).
+- The threshold is read from `MAX_RESPONSE_TIME_S` in `automation/api/.env` via `automation/api/settings.py::max_response_time_s()` (default `3.0`). A different SLA from the spec must be passed explicitly to the helper, never hardcoded inside a test.
+- Use the kit helper — `from utils.assertions import assert_response_time` then `assert_response_time(r)` — instead of re-implementing `r.elapsed.total_seconds()` checks per test. The helper raises with the actual elapsed time + endpoint in the failure message.
+- The check applies to **all** verbs (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) in both **live** and **`responses`-mocked** runs. Mocked runs surface regressions in client/serialization overhead even with no network.
+- Endpoints with a documented different SLA must be parameterized with the spec value (e.g. `assert_response_time(r, max_seconds=5.0)`); they must **never** silently exceed the default. If the spec is silent, the 3-second default holds.
+
+### Request body vs response (echo assertion)
+
+- For every `POST` / `PUT` / `PATCH` test that sends a body, the test **must** assert that the values it sent are reflected in the response (echoed for create/update endpoints, persisted for read-after-write checks).
+- Use the kit helper — `from utils.assertions import assert_request_echoed_in_response` then `assert_request_echoed_in_response(payload, r)`. The helper diffs the request body against the response JSON and fails with a precise list of missing or mismatched keys.
+- Server-generated fields (`id`, `createdAt`, `updatedAt`, `token`, etc.) are excluded automatically; pass `ignore=[...]` for additional service-specific fields. Never weaken the assertion by switching to "status only".
+- For `PATCH`, only the fields actually sent are asserted (partial update). For `PUT`, all sent fields are asserted (full replacement).
+- For chained flows, the **read-after-write** step must re-assert the same payload values via the same helper to confirm persistence — not just the create response.
+
+## Schema Validation
+
+- Validate response against defined schema
+- Reject incomplete or extra fields
+
+## Functional Coverage
+
+Each API must include:
+
+- Happy path
+- Invalid input scenarios
+- Missing fields
+- Unauthorized access
+- Forbidden access
+
+## Authentication
+
+- Test:
+  - Valid tokens
+  - Invalid tokens
+  - Expired tokens
+- Validate role-based access
+
+## Secrets & credentials (always)
+
+- **All credentials, API keys, tokens, and other sensitive values must come from a local `.env` file** loaded at runtime (e.g. `automation/api/.env`, never committed). See **`.cursor/rules/secrets-and-env.rules.mdc`** for the full policy.
+- Each API layer ships a committed `.env.example` enumerating every variable it reads, with placeholders only.
+- Tests and clients must read secrets through a typed accessor in `automation/api/settings.py` (or equivalent), never via inline `os.environ.get(...)`. When a required secret is missing, the suite **skips** with a message naming the variable and the `.env` file to populate — it must not fall back to a hardcoded value.
+- Sensitive headers (`Authorization`, `x-api-key`, `Cookie`) must be redacted before they reach `automation/reports/` or `automation/api/logs/`.
+
+## Data Integrity
+
+- Validate:
+  - DB updates (if applicable)
+  - Side effects across systems
+
+## Error Handling
+
+- Validate:
+  - Proper status codes
+  - Meaningful error messages
+
+## Edge Cases
+
+- Empty payloads
+- Large payloads
+- Special characters
+- Boundary values
+
+## Test data — module-wise payloads (mandatory)
+
+- **Request bodies and fixture data must live in `automation/api/payloads/<module>_payloads.py`** — one file per API module / surface (`reqres_payloads.py`, `orders_payloads.py`, `auth_payloads.py`, …). Never inline a `dict(...)` request body inside a `test_*` function.
+- **One module ≠ one giant file.** When a module's payload file grows past ~300 lines or starts mixing unrelated resources, split it: `<module>_<resource>_payloads.py` (e.g. `orders_create_payloads.py`, `orders_refund_payloads.py`). Group by **resource family**, not by HTTP verb.
+- Each payload file exports:
+  - **Static, spec-pinned constants** — `UPPER_SNAKE_CASE` dicts for cases where the spec pins the body verbatim (e.g. `CREATE_USER_PAYLOAD`, `LOGIN_VALID`, `LOGIN_MISSING_PASSWORD`).
+  - **Factory functions** — `def new_<resource>(**overrides) -> dict[str, <T>]` that return a fresh dict (with Faker-generated dynamic values where realism helps), so tests stay independent and parameterizable.
+- **Cross-module reuse** lives in `automation/api/payloads/_shared.py` (or a `factories.py`) — never copy-paste the same payload across two module files.
+- **Negative-case payloads** belong in the same module file as their positive counterpart, named to make intent obvious (`REGISTER_MISSING_PASSWORD`, `CREATE_ORDER_NEGATIVE_PRICE`). Parameterized variants flow through `@pytest.mark.parametrize` datasets defined either in the test file (when local-only) or in the payload module (when reused).
+- The same module-wise rule applies to **JSON Schemas** — `automation/api/schemas/<module>_<resource>.schema.json` — and to **API clients** — `automation/api/clients/<module>_client.py` — so the layout stays consistent at every layer.
+
+## Performance
+
+- Validate response time thresholds (default ≤ 3.0 s, see *Response time SLA* above)
+- Flag slow endpoints
+
+## Rate Limiting
+
+- Validate throttling behavior
+- Ensure correct error response
+
+## Idempotency
+
+- Validate repeated requests produce expected results
+
+## Cursor Enforcement
+
+- Add missing negative scenarios
+- Enforce schema validation
+- Flag weak assertions
+- Ensure auth coverage
+- Suggest edge cases automatically
+- **Refuse** to generate or merge any `test_*` function that does not call `assert_response_time(r)` (or `assert_response_time(r, max_seconds=<spec>)`) on every response it asserts against — including mocked-mode tests.
+- **Refuse** to generate or merge any `POST` / `PUT` / `PATCH` test that sends a body without a follow-up `assert_request_echoed_in_response(payload, r)` (or its read-after-write counterpart). Status-only assertions on a write are a blocking finding.
+- **Refuse** to inline a request-body `dict(...)` literal inside a `test_*` function. Move it to `automation/api/payloads/<module>_payloads.py` (existing or new module file) in the same change.
+- When introducing a new API surface, **create** `automation/api/payloads/<module>_payloads.py`, `automation/api/clients/<module>_client.py`, and `automation/api/schemas/<module>_*.schema.json` together — never let one layer lag.
+
+# ================================

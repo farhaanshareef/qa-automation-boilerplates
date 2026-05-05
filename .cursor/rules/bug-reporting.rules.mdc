@@ -1,0 +1,58 @@
+# ================================
+# BUG REPORTING RULES
+# ================================
+
+After automated or manual runs, **expected vs actual** and **evidence** for failures align with **`rules/reporting.rules`** before escalation to a defect record below.
+
+## Required Fields
+
+Every bug must include:
+
+- Title
+- Steps to reproduce
+- Expected result
+- Actual result
+- Environment details
+- Severity
+- Priority
+
+## Writing Standards
+
+- Steps must be:
+  - Clear
+  - Reproducible
+- Avoid vague descriptions
+
+## Severity Levels
+
+- Critical:
+  - System crash
+  - Data loss
+  - Security issue
+- High:
+  - Major functionality broken
+- Medium:
+  - Partial issue with workaround
+- Low:
+  - Cosmetic or minor issue
+
+## Attachments
+
+- Include:
+  - Screenshots
+  - Logs
+  - API responses
+
+## Lifecycle
+
+- Verify fixes
+- Retest bugs
+- Close only after validation
+
+## Cursor Enforcement
+
+- Reject incomplete bug reports
+- Suggest missing fields
+- Validate clarity of reproduction steps
+
+# ================================
