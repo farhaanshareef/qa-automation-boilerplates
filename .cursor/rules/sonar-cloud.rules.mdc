@@ -1,0 +1,189 @@
+---
+description: SonarCloud quality, security, and maintainability gates for automation code under automation/api, automation/frontend, automation/mobile, and automation/shared. Defines the Sonar project layout, coverage targets per layer, exclusions, and the clean-code invariants this kit ships behind. Reads with secrets-and-env.rules.mdc, automation-architecture.rules.mdc, and the per-layer skills.
+alwaysApply: true
+---
+
+# SonarCloud rules — automation code in this kit
+
+These rules govern static analysis, code health, and the SonarCloud **Quality Gate** for the automation source under **`automation/`**. They do **not** replace test-design rules — they layer on top of them.
+
+**Authoritative companions (do not duplicate; defer to them):**
+
+- **`AGENTS.md`** — pipeline, deliverable locations, TC-ID traceability.
+- **`.cursor/rules/automation-architecture.rules.mdc`** — layered locators / data / actions, Type/Module/Feature layout.
+- **`.cursor/rules/secrets-and-env.rules.mdc`** — every credential, token, API key, base URL → `.env` only; covers Sonar items 8 and "no hardcoded credentials" at a higher fidelity. **Sonar must not relax these.**
+- **`.cursor/rules/automation.rules.mdc`** + **`api-automation.rules.mdc`** + **`frontend-automation.rules.mdc`** + **`mobile-automation.rules.mdc`** — per-layer authoring standards.
+- Skills: **`.cursor/skills/qa-api-automation/SKILL.md`**, **`qa-playwright-automation/SKILL.md`**, **`qa-appium-automation/SKILL.md`**, **`sonar-cloud-skill/SKILL.md`**.
+
+## 1. Quality Gate — must hold on every PR
+
+| # | Metric | Threshold | Notes |
+|---|---|---|---|
+| 1 | Reliability rating | **A** | New code only; legacy debt tracked but not blocking unless changed. |
+| 2 | Security rating | **A** | Combined with `secrets-and-env.rules.mdc` — any literal credential / base URL is an automatic fail. |
+| 3 | Maintainability rating | **A** | Cognitive complexity ≤ 15 per function unless justified inline. |
+| 4 | Blocker issues | **0** | Includes hardcoded secrets, broken null handling, hard-coded base URLs. |
+| 5 | Critical issues | **0** | Includes broad `except:` / `catch (e)` without re-raise or assertion. |
+| 6 | Duplicated lines on **new** code | **< 3 %** | Locator strings, payloads, and helper logic must be extracted (see §3). |
+| 7 | Coverage on **new** code in **helper / client / util** layers | **≥ 80 %** | Applies to `automation/api/clients/`, `automation/api/utils/`, `automation/frontend/utils/`, `automation/mobile/utils/`, `automation/shared/`. **Does not** apply to leaf `test_*.py` / `*.spec.ts` files (see §2). |
+| 8 | New `TODO` / `FIXME` without an owner | **0** | If kept, must include `# TODO(owner, TC-ID, ticket)`. |
+
+A failing gate blocks merge. The agent must not bypass it (no `// NOSONAR` blanket suppressions; per-line suppressions need a comment + linked ticket).
+
+## 2. Coverage — what counts and what does not
+
+This repository **is** the test code; SonarCloud coverage targets the **support code** the tests depend on, not the leaf specs themselves.
+
+| Path | Counts toward coverage? | Why |
+|---|---|---|
+| `automation/api/clients/**` | **Yes** | Reusable HTTP surfaces — must be exercised by API tests. |
+| `automation/api/utils/**`, `automation/api/payloads/**` (factories), `automation/api/schemas/**` | **Yes** | Helpers and contracts. |
+| `automation/frontend/utils/**`, `automation/frontend/pages/**`, `automation/frontend/locators/**` | **Yes** | Page Objects + locator maps — exercised by `*.spec.ts`. |
+| `automation/mobile/screens/**`, `automation/mobile/utils/**` | **Yes** | Screen objects + gesture helpers. |
+| `automation/shared/**` | **Yes** | Cross-suite config / clients. |
+| `automation/api/tests/**`, `automation/frontend/tests/**`, `automation/mobile/tests/**` | **No** (excluded) | Leaf orchestration. Coverage of test code by other tests is meaningless. |
+| `documents/**`, `templates/**`, `testcases/**`, `automation/reports/**`, `automation/**/logs/**`, `playwright-report/**`, `playwright-html/**` | **No** | Generated, intake, or reporting artifacts. |
+
+The 80 % gate applies to **new code** in the "Yes" rows on a PR (Sonar's *new code period*), not the absolute repo total — that keeps the gate achievable when older helpers are still being lifted.
+
+## 3. Clean-code invariants (audited by Sonar + reviewer)
+
+These restate kit invariants in Sonar-checkable form:
+
+1. **No hardcoded credentials, tokens, API keys, passwords, base URLs, or signed URLs** in tracked source. Authoritative source: **`.cursor/rules/secrets-and-env.rules.mdc`** §1 / §1a.
+2. **No duplicated selectors / locators.** Each UI selector lives once in `automation/frontend/locators/<module>.ts`; each mobile locator in `automation/mobile/locators/<module>.py` (or screen-object constant). Tests reference them by name. Duplication > 3 lines triggers Sonar.
+3. **No duplicated payloads / request bodies.** Lives once in `automation/api/payloads/<surface>_payloads.py` or a `parametrize` dataset.
+4. **No magic values.** Status codes, retry counts, timeouts, page sizes → named constants in `automation/<layer>/settings.py` or a module-level `CONSTANTS` block.
+5. **Cyclomatic complexity ≤ 10**, **cognitive complexity ≤ 15** per function. If exceeded, split into helpers in `utils/` or `pages/`.
+6. **No deeply nested conditions** (> 3 levels). Refactor with early returns, polymorphism, or table-driven dispatch.
+7. **No broad exception catches** — `except Exception:` / `catch (e)` without re-raise, assertion, or a typed narrowing is a critical issue. Tests should let unexpected errors fail the case, not swallow them.
+8. **Logging, not `print`.** Python: `logging.getLogger(__name__)`. TypeScript: a structured logger or `test.info().annotations`. Bare `print(...)` / `console.log(...)` in tracked source is a code smell. Diagnostic prints inside ad-hoc local debugging must be removed before commit.
+9. **No dead code, unused imports, unused variables, unused parameters.** Sonar `python:S1481`, `typescript:S1128`, etc.
+10. **Type hints required on public helpers / clients / page-object methods** (Python `from __future__ import annotations`; TypeScript already enforced by `tsconfig`).
+11. **Single responsibility per function.** Methods in clients / page objects should do one observable thing; multi-step flows belong in higher-level helpers, not inside a low-level client.
+12. **TC-ID tag required on every test the PR adds or renames** — pytest marker / docstring / Playwright `test()` title prefix. Audited on top of Sonar via the kit's `TRACEABILITY.md` review (see `automation-architecture.rules.mdc` §4).
+
+## 4. `sonar-project.properties` — canonical layout
+
+Place at repo root. Adjust `sonar.projectKey` / `sonar.organization` per team; everything else mirrors this kit:
+
+```properties
+sonar.projectKey=<your-org_qa-team-cursor-config>
+sonar.organization=<your-org>
+
+# --- Sources & tests (per layer) ---
+sonar.sources=automation/api,automation/frontend,automation/mobile,automation/shared
+sonar.tests=automation/api/tests,automation/frontend/tests,automation/mobile/tests
+
+# Per-language test roots help Sonar attribute coverage correctly
+sonar.python.version=3.10,3.11,3.12
+sonar.typescript.tsconfigPath=automation/frontend/tsconfig.json
+
+# --- Coverage reports ---
+# Python (pytest --cov, see §5)
+sonar.python.coverage.reportPaths=automation/api/coverage.xml,automation/mobile/coverage.xml
+sonar.python.xunit.reportPath=automation/reports/pytest-junit.xml
+
+# TypeScript (Playwright + nyc/c8 over Page Objects/utils, see §5)
+sonar.javascript.lcov.reportPaths=automation/frontend/coverage/lcov.info
+
+# --- Coverage exclusions: leaf tests + generated/intake artifacts ---
+sonar.coverage.exclusions=\
+  automation/api/tests/**,\
+  automation/frontend/tests/**,\
+  automation/mobile/tests/**,\
+  **/__init__.py,\
+  **/conftest.py,\
+  automation/scripts/**
+
+# --- Analysis exclusions: never scan generated, intake, or vendored content ---
+sonar.exclusions=\
+  documents/**,\
+  templates/**,\
+  testcases/**,\
+  automation/reports/**,\
+  automation/**/logs/**,\
+  automation/**/playwright-report/**,\
+  automation/**/playwright-html/**,\
+  automation/frontend/test-results/**,\
+  automation/frontend/node_modules/**,\
+  **/node_modules/**,\
+  **/.venv/**,\
+  **/venv/**,\
+  **/.tox/**,\
+  **/dist/**,\
+  **/build/**
+
+# --- Duplication exclusions: payload/locator catalogs are intentionally
+# tabular; Sonar should not flag the same key shape across modules ---
+sonar.cpd.exclusions=\
+  automation/api/payloads/**,\
+  automation/frontend/locators/**,\
+  automation/mobile/locators/**
+
+sonar.sourceEncoding=UTF-8
+```
+
+The example values for `sonar.projectKey` / `sonar.organization` are placeholders — they are not secrets. Any **token** for the Sonar scanner (`SONAR_TOKEN`) lives in CI secrets, never in the properties file (per `secrets-and-env.rules.mdc`).
+
+## 5. Coverage commands per layer
+
+Run them from each layer (or from `automation/scripts/` orchestrator). All paths are relative to repo root.
+
+**Python — API layer:**
+
+```bash
+cd automation/api && \
+  pytest \
+    --cov=clients --cov=utils --cov=payloads --cov=schemas \
+    --cov-report=xml:coverage.xml \
+    --cov-report=term-missing \
+    --junitxml=../reports/pytest-junit.xml
+```
+
+**Python — Mobile layer:**
+
+```bash
+cd automation/mobile && \
+  pytest \
+    --cov=screens --cov=utils \
+    --cov-report=xml:coverage.xml \
+    --cov-report=term-missing
+```
+
+**TypeScript — Frontend (Playwright):**
+
+```bash
+cd automation/frontend && \
+  npx playwright test && \
+  npx c8 report --reporter=lcov --report-dir=coverage
+```
+
+(Use `c8` or `nyc` with Playwright's `webServer` instrumentation; the lcov path must match `sonar.javascript.lcov.reportPaths`.)
+
+The orchestrator (`automation/scripts/run_sequential_and_report.py`, see `execution.rules.mdc`) is the canonical entry point for full runs and should produce all of the above artifacts before `sonar-scanner` is invoked in CI.
+
+## 6. Definition of Done — per PR
+
+A change is **not** done until:
+
+1. SonarCloud quality gate is green on the PR (all metrics in §1).
+2. Per-layer coverage reports were generated and uploaded (§5) — not skipped.
+3. The orchestrator run produced the kit's standard artifacts (`automation/reports/last_run.json`, `pytest-api-report.html` for API, `playwright-html/` for UI) per `execution.rules.mdc`.
+4. **No new** hardcoded secrets / base URLs / credentials anywhere in the diff (`secrets-and-env.rules.mdc`).
+5. Every new or renamed test in the PR is tagged with its **TC-ID** and reflected in **`testcases/TRACEABILITY.md`** (`automation-architecture.rules.mdc` §4).
+6. Logging and exception handling are present where they would have been silent before; no new bare `print` / `console.log`.
+7. Public helpers / clients / page-object methods carry type hints / TS types and a one-line docstring stating intent — not mechanics.
+
+## 7. Cursor enforcement
+
+When generating, editing, or reviewing automation code, the agent must:
+
+1. **Refuse** to suppress a Sonar finding (`# noqa: …`, `// NOSONAR`, `@SuppressWarnings`) without a one-line justification + linked ticket / TC-ID. Blanket file-level suppressions are not allowed.
+2. **Refuse** to lower the §1 thresholds in `sonar-project.properties` to make a PR pass. Fix the code or escalate.
+3. **Refuse** to add new `print` / `console.log` to tracked source; convert to the existing logger in the same change.
+4. **Refactor** duplicated selectors, payloads, or helper logic in the same diff that introduced the duplication, into the layer files identified in §3.
+5. **Add** a coverage entry in §4 / §5 when introducing a new helper / client / utility module — never ship a new public surface with zero unit coverage.
+6. **Reject** any test or helper that hardcodes credentials, tokens, or base URLs (defer to `secrets-and-env.rules.mdc` for the canonical message).
+
+# ================================

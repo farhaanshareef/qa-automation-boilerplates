@@ -1,0 +1,70 @@
+---
+description: >-
+  Frontend / web manual QA rules — behavior, not design QA; UI states; navigation.
+  Apply when web or frontend scope is explicitly in the spec or PROJECT_CONTEXT.
+alwaysApply: false
+---
+
+Apply these rules only when frontend/web scope is explicitly present.
+
+1. Frontend Behavior Rule
+Generate frontend test cases for:
+- functional behavior
+- user interactions
+- navigation
+- state changes
+- input handling
+- validation messages
+- user-visible outcomes
+
+Do not generate design-review or pixel-comparison cases.
+
+2. No Design Validation Rule
+Figma may be used only as supporting context for:
+- flow understanding
+- field/state awareness
+- screen/component presence
+
+Do not generate cases for:
+- spacing verification
+- color checks
+- typography checks
+- layout pixel comparison
+- visual alignment review
+
+3. UI State Coverage Rule
+Where applicable, cover:
+- default state
+- filled state
+- empty state
+- success state
+- error state
+- disabled state
+- loading state
+
+Only include states explicitly supported by source artifacts.
+
+4. Input and Validation Rule
+For forms and interactive controls, include:
+- valid input
+- invalid input
+- required field checks
+- boundary values
+- submission behavior
+- error visibility
+only when supported by requirements.
+
+5. Navigation Rule
+If user flows involve page/screen navigation, validate:
+- route transitions
+- redirects
+- blocked access
+- success/failure outcomes
+only when documented.
+
+6. Frontend Isolation Rule
+Do not mix backend assertions into frontend cases unless the source explicitly requires end-to-end validation.
+
+7. Accessibility Mention Rule
+Include accessibility-oriented manual test cases only when accessibility requirements are explicitly provided or requested by the workflow using these rules.
+Do not force accessibility coverage by default in this ruleset.

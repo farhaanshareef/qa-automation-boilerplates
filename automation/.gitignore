@@ -1,0 +1,12 @@
+**/node_modules/
+**/playwright-report/
+**/blob-report/
+**/test-results/
+**/__pycache__/
+*.pyc
+.env
+**/logs/*.log
+!**/.gitkeep
+# Generated HTML reports (keep folder; ignore heavy outputs)
+reports/playwright-html/
+reports/pytest-api-report.html

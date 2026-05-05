@@ -1,0 +1,108 @@
+# ================================
+# FRONTEND AUTOMATION RULES
+# ================================
+
+## Scope
+
+Applies to all UI automation tests for web applications.
+
+**QA Kit:** Intake comes from **`documents/input/`** (see **`AGENTS.md`** — *Kit prerequisites*). When project context **§2** includes **`Web`**, use **Playwright** in **`automation/frontend/`** and follow **`.cursor/skills/qa-playwright-automation/SKILL.md`** with **`rules/automation.rules`**.
+
+## Core Principles
+
+- Tests must simulate real user behavior
+- Avoid testing implementation details (DOM structure)
+- Focus on user-visible outcomes
+- Tests must be stable and non-flaky
+
+## Framework Standards
+
+- Follow **`.cursor/rules/automation-architecture.rules.mdc`** for **locators vs data vs actions vs tests**, **clear-before-input**, **condition-based waits**, **N-pass stabilization**, **Type/Module/Feature** naming, and **TC-ID** tagging.
+- Use Page Object Model (POM)
+- Separate:
+  - Locators
+  - Actions
+  - Assertions
+- No direct locator usage inside test files
+
+## Locator Strategy
+
+- Prefer:
+  - data-testid attributes
+  - stable IDs
+- Avoid:
+  - dynamic XPaths
+  - index-based selectors
+- Locators must be resilient to UI changes
+
+## Test Structure
+
+- Follow Arrange, Act, Assert pattern
+- Use fixtures for setup and teardown
+- Keep tests short and focused
+
+## Wait Handling
+
+- Do not use static waits (sleep)
+- Use explicit waits only
+- Wait for:
+  - element visibility
+  - element clickability
+  - network completion (if supported)
+
+## Test Coverage
+
+Every UI feature must include:
+
+- Happy path
+- Validation errors
+- Edge cases
+- UI state changes
+
+## Assertions
+
+- Validate:
+  - Text
+  - Visibility
+  - State changes
+- Avoid weak assertions (like only checking existence)
+
+## Forms Testing
+
+- **Clear fields before fill** when sessions or autofill may retain values (aligns with **automation-architecture**).
+- Validate:
+  - Required fields
+  - Input formats
+  - Error messages
+- Test both valid and invalid inputs
+
+## Navigation Testing
+
+- Validate:
+  - Page transitions
+  - URL changes
+  - State persistence
+
+## Error Handling
+
+- Validate UI error messages
+- Validate fallback behavior
+
+## Cross-Browser Testing
+
+- Ensure compatibility across supported browsers
+
+## Performance Awareness
+
+- Detect slow UI rendering
+- Flag excessive load times
+
+## Cursor Enforcement
+
+- Reject use of sleep
+- Enforce Page Object Model
+- Replace weak locators with stable ones
+- Suggest missing UI scenarios
+- Flag flaky patterns
+
+# ================================

@@ -48,3 +48,22 @@ Thumbs.db
 *.mov
 *.wmv
 
+
+# ---- QA kit additions: secrets, credentials, runtime artifacts ----
+**/.env
+**/.env.local
+*.pem
+*.key
+*.p12
+*.jks
+**/credentials.json
+**/secrets.json
+**/storageState.json
+automation/reports/
+automation/**/logs/
+automation/**/playwright-report/
+automation/**/playwright-html/
+automation/api-js/coverage/
+automation/api-js/testrail/mappingStore/runContext.json
+tmp-*.txt
+*.tmp

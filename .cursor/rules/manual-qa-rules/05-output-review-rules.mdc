@@ -1,0 +1,70 @@
+---
+description: >-
+  Output shape for manual test cases — required fields, executable steps, gaps
+  section, self-review. Always apply when writing test plans or manual TC files.
+alwaysApply: true
+---
+
+All generated output must follow these rules.
+
+1. Test Case Schema Rule
+Every test case must contain:
+- Test Case ID
+- Title
+- Source Reference
+- Preconditions
+- Steps
+- Expected Result
+- Platform/Type
+- Notes/Dependencies if needed
+
+If any required field is missing, the test case is incomplete.
+
+2. Executable Steps Rule
+Every step must be:
+- clear
+- actionable
+- human-executable
+- observable
+
+Avoid vague wording such as:
+- verify system works
+- check functionality
+- confirm behavior is correct
+
+Use concrete actions and outcomes.
+
+3. Expected Result Rule
+Expected results must be specific and observable.
+Do not use generic expected results.
+
+4. Output Grouping Rule
+Group generated cases logically by:
+- feature
+- module
+- platform
+- role
+- flow
+as appropriate
+
+Do not output a random mixed list.
+
+5. Gaps-and-Questions Rule
+Every output must end with a mandatory section containing:
+- Missing Information
+- Ambiguities
+- Blocked or Untestable Scenarios
+- Assumptions Avoided
+- Clarification Questions
+
+6. Review Rule
+Before finalizing output, review for:
+- traceability
+- duplication
+- unsupported assumptions
+- missing coverage categories
+- structure completeness
+
+7. Confidence Rule
+Do not present uncertain content as a finalized fact.
+If confidence is limited due to missing data, say so clearly in the gaps section.

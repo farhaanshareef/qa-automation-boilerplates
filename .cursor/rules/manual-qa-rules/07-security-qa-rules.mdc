@@ -1,0 +1,109 @@
+---
+description: >-
+  Security manual QA rules — authentication, authorization, input hardening,
+  sensitive-data handling. Apply when the spec or PROJECT_CONTEXT puts auth,
+  PII, payments, tokens, or any explicit security requirement in scope.
+alwaysApply: false
+---
+
+Apply these rules only when security scope is explicitly present: authentication, authorization, roles/permissions, sessions/tokens, PII, payments, secrets, signed URLs, or any documented security requirement.
+
+1. Security Source-Bound Rule
+Generate security cases only from explicitly documented:
+- authentication mechanisms (login, SSO, MFA, SAML, OAuth)
+- token / session lifecycle (issue, refresh, expiry, revoke)
+- roles and permissions
+- field-level visibility rules
+- rate limits / lockout policies
+- data classification (public, internal, PII, payment, health)
+- encryption / transport requirements (HTTPS, at-rest, signed URLs)
+- captcha / bot protection rules
+
+Do not invent security requirements. If a behavior is commonly assumed (e.g. "passwords should be hashed") but the spec is silent, flag it as a **spec gap**, do not generate a passing test that asserts it.
+
+2. Authentication Coverage Rule
+For every authenticated endpoint / screen:
+- access without credentials → expect documented rejection (e.g. 401 / redirect to `/login`)
+- access with expired token → documented rejection
+- access with revoked token / after logout → documented rejection
+- access with malformed token → documented rejection
+- refresh / silent-renew flows only when documented
+
+3. Authorization (RBAC / ABAC) Coverage Rule
+For every protected endpoint / screen and every documented role:
+- allowed role → success
+- disallowed role → documented rejection (403 / hidden UI / blocked navigation)
+- missing role → documented rejection
+- privilege escalation attempts (user tries admin endpoint) must be explicitly covered when the endpoint has role gates
+
+Build a **role × endpoint authorization matrix** in the TC file so coverage is visible at a glance.
+
+4. Ownership / IDOR Rule
+For resources owned by a user (orders, documents, messages):
+- owner can read / update / delete
+- non-owner with same role cannot — by tampering with ID in URL, path, body, or query
+- anonymous access produces the documented rejection
+
+Do not assume IDOR protections exist unless ownership is in the spec — flag as a gap if unclear.
+
+5. Input Hardening Rule
+For inputs that reach persistence, rendering, or shell / OS boundaries:
+- include **at least one** representative payload per relevant class **that the spec acknowledges** (e.g. "user input is rendered as HTML" → XSS case; "query is built from user input" → SQL-injection-shaped case)
+- payload must be **concrete** in the test data field
+- expected result must be **concrete**: rejection with documented error, sanitization that strips tags, parameterized query that prevents injection, etc.
+- **do not** assert "no SQL injection possible" abstractly — pick an input, state the expected stored / rendered form
+
+Only generate injection cases when the spec documents the attack surface (a form that accepts rich text, a reporting endpoint that builds dynamic SQL, etc.).
+
+6. Sensitive Data Exposure Rule
+When PII / secrets / tokens are in scope:
+- API responses must not contain documented-hidden fields (password hash, internal IDs, raw token)
+- error messages must not echo the submitted secret
+- URLs / query strings must not carry tokens when the spec forbids it
+- logs / audit rows must not contain plaintext secrets (requires coordination with `06-database-qa-rules.mdc`)
+
+Assert each on a concrete response / log entry.
+
+7. Transport and Storage Rule
+Generate cases only when requirements are documented:
+- HTTPS enforced — HTTP request redirects or is rejected
+- `Secure`, `HttpOnly`, `SameSite` cookie attributes match the spec
+- CORS allow-list matches the spec
+- CSP / security headers present with documented values
+
+Do not generate header / cookie cases when the spec is silent.
+
+8. Session and Token Lifecycle Rule
+Only the lifecycle documented in the spec:
+- token expiry time respected (boundary cases: just before / just after)
+- refresh flow allowed / denied per spec
+- concurrent-session policy (single / multi) per spec
+- logout invalidates the token server-side when documented
+
+If a policy is not documented, flag as a gap.
+
+9. Rate Limiting / Abuse Rule
+Generate only when a threshold is documented:
+- just below the limit succeeds
+- at / above the limit returns the documented response (429, message, retry-after)
+- lockout duration matches the spec
+
+Do not invent thresholds.
+
+10. Security Isolation Rule
+- Keep pure security cases separate from functional cases; cross-layer security flows (UI login → API token → DB row) are **Integration + Security** cases.
+- Do not merge unrelated attack classes into one case.
+
+11. Output Safety Rule
+Security test cases must not include real secrets:
+- use placeholder / synthetic credentials (`alice@example.test` / `TestPass123!`)
+- payloads must be test-safe and not reproduce real customer data
+- sanitize any example token / key in the TC file
+
+12. Automation Readiness Rule
+Every security case must include:
+- concrete **payload** or **role header / token**
+- **expected status / UI / DB outcome**
+- the layer the check runs at (API auth probe, UI role-gated navigation, DB sensitive-column scan)
+
+If executing the case requires production-only tooling (e.g. WAF rules, external scanner), mark `ToBeAutomated: No` with the reason, and keep it as a manual verification.
