@@ -4,12 +4,9 @@
 
 ## Scope
 
-Applies to all REST and HTTP-based API automation in this repository for **both** stacks:
+Applies to all REST and HTTP-based API automation.
 
-- **Python** — `automation/api/` (pytest, requests, responses). How-to: **`.cursor/skills/qa-api-automation/SKILL.md`**. Cursor agent: **`api-automation-python`**.
-- **TypeScript / Node** — `automation/api-js/` (Vitest or Jest). No dedicated skill file yet; mirror the Python skill’s structure and quality bar. Cursor agent: **`api-automation-js`**.
-
-**QA Kit:** Intake comes from **`documents/input/`** (filled via **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`templates/SPEC_TEMPLATE.md`** per **`AGENTS.md`**). When project context **§2** includes **`API`**, implement and extend tests per stack using the skill/agent above with **`rules/automation.rules`**.
+**QA Kit:** Intake comes from **`documents/input/`** (filled via **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`templates/SPEC_TEMPLATE.md`** per **`AGENTS.md`**). When project context **§2** includes **`API`**, implement and extend tests using **`.cursor/skills/qa-api-automation/SKILL.md`** with **`rules/automation.rules`**.
 
 ## Core Principles
 

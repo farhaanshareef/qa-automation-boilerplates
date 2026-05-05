@@ -1,11 +1,13 @@
-# Traceability Matrix
+# Traceability — TC-ID ↔ Spec ↔ Automation
 
-| TC-ID | Spec Reference | Module / Layer | Automation Path | ToBeAutomated |
-|-------|----------------|----------------|-----------------|---------------|
-| TC-REQRES-001 | FR-01, §2.1 U-LIST | API-JS — Users List | `automation/api-js/tests/reqresUsersList.test.js::TC-REQRES-001` | Yes |
-| TC-REQRES-005 | FR-02, §3.1 | API-JS — Users Get | `automation/api-js/tests/reqresUsersGet.test.js::TC-REQRES-005` | Yes |
-| TC-REQRES-008 | FR-03, §2.1 U-GET-MISSING | API-JS — Users Get | `automation/api-js/tests/reqresUsersGet.test.js::TC-REQRES-008` | Yes |
-| TC-REQRES-009 | FR-04, §3.3 | API-JS — Users Create | `automation/api-js/tests/reqresUsersWrite.test.js::TC-REQRES-009` | Yes |
-| TC-REQRES-011 | FR-05, §3.4 | API-JS — Users Update | `automation/api-js/tests/reqresUsersWrite.test.js::TC-REQRES-011` | Yes |
-| TC-REQRES-015 | FR-07, §2.1 U-DELETE | API-JS — Users Delete | `automation/api-js/tests/reqresUsersWrite.test.js::TC-REQRES-015` | Yes |
-| TC-REQRES-020 | FR-11, §2.3 A-REG-OK | API-JS — Auth Register | `automation/api-js/tests/reqresAuth.test.js::TC-REQRES-020` | Yes |
+Authored manually by the `frontend-automation` agent for the OrangeHRM
+frontend baseline. Every new or renamed automated test must add / update its
+row here in the same change (per `.cursor/rules/automation-architecture.rules.mdc` §4).
+
+| TC-ID | Spec reference | Module / Layer | Automation path | ToBeAutomated |
+|---|---|---|---|---|
+| `TC-WEB-LOGIN-001` | `documents/input/PROJECT_CONTEXT.md` §4 + `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-LOGIN-001 | Authentication / Web UI | `automation/frontend/tests/orangehrm/login.spec.ts` :: `TC-WEB-LOGIN-001 @smoke admin user can log in with valid credentials` | Yes (Playwright) |
+| `TC-WEB-PASSWORD-001` | `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-PASSWORD-001 | My Account → Change Password / Web UI | `automation/frontend/tests/orangehrm/change-password.spec.ts` :: `TC-WEB-PASSWORD-001 admin can change own password from profile menu` | Yes (Playwright) |
+| `TC-WEB-ADMIN-001` | `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-ADMIN-001 | Admin → User Management / Web UI | `automation/frontend/tests/orangehrm/admin-update-user.spec.ts` :: `TC-WEB-ADMIN-001 admin can search and update a system user username` | Yes (Playwright) |
+| `TC-WEB-PIM-001` | `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-PIM-001 | PIM → Add Employee / Web UI | `automation/frontend/tests/orangehrm/pim-add-employee.spec.ts` :: `TC-WEB-PIM-001 admin can add a new employee with a profile photo and retry on duplicate id` | Yes (Playwright) |
+| `TC-WEB-BUZZ-001` | `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-BUZZ-001 | Buzz / Web UI | `automation/frontend/tests/orangehrm/buzz-post.spec.ts` :: `TC-WEB-BUZZ-001 admin can create a Buzz post with a photo and see it in the feed` | Yes (Playwright) |

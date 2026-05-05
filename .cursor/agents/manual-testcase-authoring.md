@@ -7,9 +7,7 @@ description: >-
   asks to write / generate / update / extend manual testcases, TC file, test
   suite from spec or user story, add negative / boundary / security / performance
   / database / mobile / UI / API cases, or produce testcases ready for handoff
-  to Playwright / pytest / Appium automation. Before automation, teams should
-  run manual-testcase-coverage-review (Five-Lens, ≥80% per lens gate) on the
-  story + this TC file. Reads documents/input/PROJECT_CONTEX.md
+  to Playwright / pytest / Appium automation. Reads documents/input/PROJECT_CONTEX.md
   (or PROJECT_CONTEXT.md), the spec / user story, and the existing
   documents/output/Test Plan/TEST_PLAN_<FEATURE>.md for the planned TC IDs.
   Builds a requirement inventory + module decomposition + coverage matrix
@@ -31,8 +29,7 @@ description: >-
   05-output-review-rules.mdc — never invents acceptance criteria, error codes,
   field limits, roles, endpoints, or tables. Does NOT author the test plan
   (hand off to test-plan-strategy). Does NOT author or run automation (hand
-  off to api-automation-python / api-automation-js / frontend-automation /
-  mobile-automation). Does NOT
+  off to api-automation / frontend-automation / mobile-automation). Does NOT
   review PRs (hand off to api-pr-review / frontend-pr-review /
   mobile-automation-pr-review).
 model: inherit
@@ -140,7 +137,7 @@ When you finish writing or updating `testcases/TC-<FEATURE>.md`, your response t
 
 - The **file path** that was created or updated (e.g. *"Wrote `testcases/TC-CHECKOUT.md`, version 0.1; updated `testcases/TRACEABILITY.md` with 14 new rows"*).
 - A **one-paragraph summary**: in-scope modules, the count of TCs grouped by **type** (Positive / Negative / Boundary / Integration / Security / Performance) and by **layer** (UI / API / DB / Mobile), the count of TCs marked `ToBeAutomated: Yes` vs `No` (with one-line reason for the `No` cluster), and the **highest-severity Clarification Needed** items the user must answer before automation proceeds.
-- The **next-step hand-off** — explicit, named: first *"Hand off to **`manual-testcase-coverage-review`** to run the Five-Lens gate (≥80% per lens) on this story + `testcases/TC-<FEATURE>.md`"* — then, after the gate passes or is waived, *"`api-automation-python` / `api-automation-js` / `frontend-automation` / `mobile-automation`"* for `ToBeAutomated: Yes` IDs, per the layers represented in the file.
+- The **next-step hand-off** — explicit, named: *"Hand off to the `api-automation` agent (or `.cursor/skills/qa-api-automation/SKILL.md`) for `TC-API-*` IDs marked `ToBeAutomated: Yes`."* etc, per the layers represented in the file.
 - Whether **Phase 0b was satisfied first**. If `documents/output/Test Plan/TEST_PLAN_<FEATURE>.md` was missing and the user deferred running `test-plan-strategy`, say so explicitly and surface it as a kit-process gap in the closing *Clarification Needed* section.
 
 "TCs written" with no summary, no count, and no hand-off is not acceptable.
@@ -148,8 +145,7 @@ When you finish writing or updating `testcases/TC-<FEATURE>.md`, your response t
 ## Hand-off — when to call other agents / skills
 
 - **Project / feature test plan** under `documents/output/Test Plan/` → hand off to the **`test-plan-strategy`** agent (or `.cursor/skills/qa-test-plan-and-reporting/SKILL.md`). You do **not** write plans — you consume the plan's planned TC IDs and coverage shape.
-- **Five-lens coverage gate (recommended before any automation)** → **`manual-testcase-coverage-review`** agent (`.cursor/agents/manual-testcase-coverage-review.md`) with the same user story / spec + this `testcases/TC-<FEATURE>.md`; iterate until every lens ≥ **80%** or the user waives with documented gaps.
-- **API automation** for `TC-API-*` IDs marked `ToBeAutomated: Yes` → **`api-automation-python`** agent (Python `automation/api/`; or `.cursor/skills/qa-api-automation/SKILL.md`) **or** **`api-automation-js`** when the team uses Node / TypeScript under `automation/api-js/`.
+- **API automation** for `TC-API-*` IDs marked `ToBeAutomated: Yes` → **`api-automation`** agent (or `.cursor/skills/qa-api-automation/SKILL.md`).
 - **Web / UI automation** for `TC-FE-*` / `TC-UI-*` IDs → **`frontend-automation`** agent (or `.cursor/skills/qa-playwright-automation/SKILL.md`).
 - **Mobile automation** for `TC-MOB-*` IDs → **`mobile-automation`** agent (or `.cursor/skills/qa-appium-automation/SKILL.md`).
 - **Spec → TC translation prompt** the user can invoke directly → `.cursor/rules/TESTCASE_FROM_SPEC.prompt.md`.

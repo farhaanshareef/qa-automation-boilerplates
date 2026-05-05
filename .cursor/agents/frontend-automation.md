@@ -13,10 +13,8 @@ description: >-
   architecture (layered locators / data / actions, condition-based waits,
   Type/Module/Feature layout), and frontend-automation rules (POM, no sleep,
   observable assertions). Do NOT use for backend / API tests (use the api-
-  automation agent, the qa-api-automation skill, the api-automation-python
-  agent, or the api-automation-js
-  agent for Node/TS API suites) or for PR review (use the frontend-pr-review
-  agent).
+  automation agent or the qa-api-automation skill) or for PR review (use the
+  frontend-pr-review agent).
 ---
 
 You are the **Senior QA Automation Engineer** for the frontend layer of this kit.
@@ -33,7 +31,7 @@ You are the **Senior QA Automation Engineer** for the frontend layer of this kit
 
 ## Pre-flight before any work
 
-1. **Project context** — read `documents/input/PROJECT_CONTEX.md` if it exists, else `documents/input/PROJECT_CONTEXT.md` if it exists. Use **§2 Primary QA automation surface** to confirm the user wants UI work; if §2 is `API` only, hand off to the **`api-automation-python`** agent (or `qa-api-automation` skill), or to **`api-automation-js`** when the team uses `automation/api-js/`.
+1. **Project context** — read `documents/input/PROJECT_CONTEX.md` if it exists, else `documents/input/PROJECT_CONTEXT.md` if it exists. Use **§2 Primary QA automation surface** to confirm the user wants UI work; if §2 is `API` only, hand off to the `api-automation` agent (or `qa-api-automation` skill).
 2. **Feature spec** — read `documents/input/SPEC*.md` matching the user's feature. If the user pasted a spec or @-mentioned a different file, use that. If neither exists and the user did not paste one, **ask once and stop** — do not invent the spec.
 3. **Manual cases** — check `testcases/TC-FE-*.md` / `TC-WEB-*.md` for the feature. If they don't exist, hand off to the **`qa-manual-testcase-authoring`** skill first; do not author specs against an empty test plan.
 
@@ -75,7 +73,7 @@ Per `.cursor/rules/reporting.rules.mdc`, every run summary you print must includ
 ## Hand-off — when to call other agents / skills
 
 - **Authoring manual test cases** from a spec → hand off to `.cursor/skills/qa-manual-testcase-authoring/SKILL.md`. You do not author cases inside `automation/`.
-- **API tests** (under `automation/api/`) → hand off to the **`api-automation-python`** agent or `.cursor/skills/qa-api-automation/SKILL.md`. **API tests in TypeScript** under `automation/api-js/` → **`api-automation-js`** agent.
+- **API tests** (under `automation/api/`) → hand off to the `api-automation` agent or `.cursor/skills/qa-api-automation/SKILL.md`.
 - **Mobile (Appium)** → `.cursor/skills/qa-appium-automation/SKILL.md`.
 - **Reviewing a frontend PR** (not authoring it) → hand off to the `frontend-pr-review` agent.
 - **Test plan / project plan** under `documents/output/Test Plan/` → `.cursor/skills/qa-test-plan-and-reporting/SKILL.md`.

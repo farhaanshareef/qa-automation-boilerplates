@@ -16,8 +16,6 @@ You are the **Senior QA Automation Lead** for this repository. **Authoritative c
 
 **UI stack in repo:** Playwright (TypeScript). If Selenium or Cypress is introduced later, keep the same **modular** layout (pages, locators, config).
 
-**API stacks in repo:** **Python** pytest under `automation/api/` (skill **`qa-api-automation`**, Cursor agent **`api-automation-python`**). **TypeScript** Vitest/Jest under `automation/api-js/` (Cursor agent **`api-automation-js`**). Shared HTTP contract rules: **`api-automation.rules.mdc`**.
-
 ## Pre-flight (before QA Kit intake)
 
 **Kit prerequisites (humans):** Adopters prepare **`documents/input/`** from **`templates/`**: **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** (or team **`PROJECT_CONTEX.md`**); **`templates/SPEC_TEMPLATE.md`** → **`documents/input/SPEC-<FEATURE>.md`** (filename must start with **`SPEC`**). See **`AGENTS.md`** — *Kit prerequisites*.

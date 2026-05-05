@@ -1,0 +1,29 @@
+{
+  "name": "orangehrm-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable Playwright JavaScript boilerplate for OrangeHRM automation.",
+  "scripts": {
+    "test": "python3 -m pytest tests",
+    "test:smoke": "python3 -m pytest tests -m smoke",
+    "test:headed": "python3 -m pytest tests --headed",
+    "test:ui": "python3 -m pytest tests --headed --tracing on",
+    "test:debug": "PWDEBUG=1 python3 -m pytest tests --headed -s",
+    "report": "python3 -m playwright show-report",
+    "test:report": "python3 -m pytest tests -v --html=reports/Report.html --self-contained-html --json-report --json-report-file=reports/test_summary.json",
+    "report:push": "python3 scripts/post_pytest_reporting.py",
+    "testrail:import": "node scripts/testrail-import.js",
+    "testrail:create-run": "node scripts/testrail-create-run.js",
+    "testrail:execute": "node scripts/testrail-execute.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@test/integrations": "^1.7.73",
+    "axios": "^1.15.2",
+    "dotenv": "^17.4.2"
+  },
+  "dependencies": {
+    "mysql2": "^3.22.3",
+    "ssh2": "^1.17.0"
+  }
+}

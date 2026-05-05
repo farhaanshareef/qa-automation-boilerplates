@@ -1,6 +1,6 @@
 # Prompt: Detailed-level test cases from specification
 
-Use this when generating **test cases** from a **specification** or **feature description**. Obey **`test-strategy.rules`**, **`test-case-design.rules`**, **`rules/manual-qa-rules/README.md`** ( **`01`**, **`05`**, and layer **`02`/`03`/`04`** by scope), **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`**, and automation-oriented layer rules (**`api-automation.rules.mdc`**, **`frontend-automation.rules.mdc`**, **`mobile-automation.rules.mdc`**) where applicable.
+Use this when generating **test cases** from a **specification** or **feature description**. Obey **`test-strategy.rules`**, **`test-case-design.rules`**, **`rules/manual-qa-rules/README.md`** ( **`01`**, **`05`**, and layer **`02`/`03`/`04`** by scope), **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`**, and automation-oriented layer rules (`api-automation`, `frontend-automation`, `mobile-automation`) where applicable.
 
 ---
 

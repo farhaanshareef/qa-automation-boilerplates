@@ -5,17 +5,19 @@ description: >-
   pytest, the requests library, responses (for mocks), and python-dotenv.
   Follows a layered architecture: clients for HTTP surfaces, payloads/schemas
   for data and contracts, utils for helpers, and pytest test files tagged with
-  TC-IDs. Supports both live HTTP execution and deterministic responses-mocked
-  runs. Use when the user asks for API automation, backend/contract tests,
-  endpoint validation, TC-API-* coverage, `pytest-api-report.html`, or when
-  documents/input/PROJECT_CONTEXT.md §2 primary surface is API or Mixed with API.
+  TC-IDs. On every new test, emits TestRail-ready pieces: @with_testrail_case_id
+  from utils/testrail.py, a markdown block for npm run testrail:import, and
+  testcases/TRACEABILITY.md updates (root .env holds TESTRAIL_* secrets).
+  Supports both live HTTP execution and deterministic responses-mocked runs.
+  Use when the user asks for API automation, backend/contract tests, endpoint
+  validation, TC-API-* coverage, `pytest-api-report.html`, TestRail sync, or
+  when documents/input/PROJECT_CONTEXT.md §2 primary surface is API or Mixed
+  with API.
 ---
 
 # pytest API automation — this repository
 
 Authoritative contract: **`AGENTS.md`** — *frameworks in this repo: pytest (API)*. This skill describes **how** to work inside `automation/api/`.
-
-**Related Cursor agents:** **`api-automation-python`** (Python `automation/api/` authoring), **`api-automation-execution`** (run pytest + reports), **`api-automation-failure-analysis`** (pytest failure triage); **`api-automation-js`** (Node/TS `automation/api-js/` authoring), **`api-automation-js-execution`** (run Vitest/Jest + reports), **`api-automation-js-failure-analysis`** (JS API failure triage).
 
 ## Constitution — non-negotiable (read before writing any API test)
 
@@ -30,6 +32,7 @@ Every API test the agent or a human generates in this repo **must** honor the ru
 5. **Assert response time against an SLA on every test** — every test must call `assert_response_time(r)` from `automation/api/utils/assertions.py`. Default threshold **3.0 seconds** (read from `MAX_RESPONSE_TIME_S` in `.env` via `settings.max_response_time_s()`); slower → the test **fails**. Endpoints with a documented different SLA must pass that value explicitly (`assert_response_time(r, max_seconds=5.0)`); they must never silently exceed the default. The check applies in both **live** and **`responses`-mocked** runs.
 6. **Assert request body against the response on every write** — every `POST` / `PUT` / `PATCH` test that sends a body must call `assert_request_echoed_in_response(payload, r)` (also in `utils/assertions.py`) so the test confirms the server actually accepted and reflected what was sent. Server-generated fields (`id`, `createdAt`, `updatedAt`, `token`) are excluded automatically; pass `ignore=[...]` for additional service-specific fields. For chained flows, the read-after-write step must re-assert the same payload values via the same helper.
 7. **Run generated tests to confirm they pass before handing off** — the suite must complete locally (live or `responses`-mocked) with a clean exit. Capture the `pytest-api-report.html` and the orchestrator Markdown summary per **`.cursor/rules/execution.rules.mdc`** and **`.cursor/rules/reporting.rules.mdc`**. A handoff without a run is not complete.
+8. **Ship TestRail integration artifacts with every new or renamed API test** — see **TestRail (mandatory bundle)** below. Skipping the markdown block, `TRACEABILITY.md`, or `with_testrail_case_id` on a non-table test is not allowed when the kit uses TestRail (`README.md`, repo root `npm run testrail:import`).
 
 ### WON'T DO
 
@@ -38,6 +41,19 @@ Every API test the agent or a human generates in this repo **must** honor the ru
 3. **NEVER modify production API configurations or endpoints** from tests (no destructive calls against shared environments without an explicit opt-in flag + clean-up fixture). Mocks (`responses`) or dedicated test tenants only.
 4. **NEVER use `Any` / unchecked types** — for the Python suite, do **not** annotate with `typing.Any`, do not shadow types with `object`, and do not let response JSON flow untyped through assertions. Prefer `TypedDict` / `pydantic` models / explicit `dict[str, <T>]` for response shape. If a TypeScript API client is ever added, the equivalent ban applies to the `any` keyword.
 5. **NEVER skip response body or schema validation** — every test asserts at least the **status** + **one body invariant** + (if a schema file exists) **schema compliance**. "Status 200, trust the rest" is not acceptable.
+6. **NEVER add a new `test_*` without the TestRail bundle** when this repository (or adopter project) uses the Node TestRail pipeline — see below.
+
+### TestRail (mandatory bundle for each new API test)
+
+The repo’s importer (`npm run testrail:import`) reads **`TESTRAIL_TESTCASES_FILE`** (default **`testcases.md`** at repo root; credentials in **root** `.env` as `TESTRAIL_*`, never in Python). For **each** new `TC-API-*` / `TC-REQRES-*` you add:
+
+1. **pytest** — `from utils.testrail import with_testrail_case_id` and `@with_testrail_case_id("TC-API-042")` on the function; include parameter `_testrail_automation_id` so the node id contains `[TC-API-042]`. **Do not** stack this decorator with another `@pytest.mark.parametrize` on the same function (Cartesian product). For table-driven tests, put the Case ID substring inside each row’s `pytest.param(..., id="TC-API-042-empty")` instead.
+2. **Docstring** — first line: `TC-API-042 — …`.
+3. **Markdown** — append one `---`-delimited block with `## Test Case ID: TC-API-042`, Title, Module, Steps, Expected Result, matching **`testrail/mdParser/markdownTestCaseParser.js`** field names.
+4. **Traceability** — update **`testcases/TRACEABILITY.md`** in the same commit.
+5. **Handoff note** — remind humans to run **`npm run testrail:import`** after merging markdown; **`npm run testrail:create-run`** before publishing results to a run.
+
+Helper implementation: **`automation/api/utils/testrail.py`** (`with_testrail_case_id`). Playwright result publishing uses **`reporters/testrailReporter.js`**; API run results may still use JUnit → TestRail in CI until a pytest publisher exists here.
 
 ### Core responsibilities this skill covers
 
