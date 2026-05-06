@@ -7,6 +7,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { collectRecordsFromTestModules, pickTestModulesArg, toRecord } = require('./reporterUtils.cjs');
+const cqmDirect = require('./cqmDirect.cjs');
 
 const DEFAULT_CQM_TIMEZONE = 'Asia/Karachi';
 const DEFAULT_SSH_PORT = 22;
@@ -157,6 +158,79 @@ function loadDbConnectionModule() {
   );
 }
 
+// AWS path is "configured" when every required Secrets-Manager + SSH var is
+// non-empty. We do NOT pre-validate credential VALIDITY here — that only
+// surfaces when the SDK actually calls Secrets Manager — but if the env
+// itself is missing keys, there is nothing to try and we should jump to the
+// direct fallback.
+function awsPathConfigured() {
+  const required = [
+    'AWS_SECRET_NAME',
+    'AWS_REGION',
+    'AWS_ACCESS_KEY_ID',
+    'AWS_SECRET_ACCESS_KEY',
+    'SSH_HOST',
+    'SSH_USER',
+    'SSH_KEY_PATH'
+  ];
+  return required.every((key) => {
+    const v = process.env[key];
+    return typeof v === 'string' && v.trim() !== '';
+  });
+}
+
+// Decide which path(s) to try, given current env. Returns:
+//   { primary: 'aws' | 'direct' | null,
+//     fallback: 'direct' | null,
+//     reason: string }
+// `primary` is what we attempt first; `fallback` only fires when the primary
+// throws and is purely opt-in via env.
+function decideCqmPath() {
+  const directAvailable = cqmDirect.directDbAvailable();
+  const directForced = cqmDirect.directDbForced();
+  const directForbidden = cqmDirect.directDbDisabledExplicitly();
+  const awsReady = awsPathConfigured();
+
+  if (directForced) {
+    return {
+      primary: 'direct',
+      fallback: null,
+      reason: 'CQM_DIRECT_DB=1 forces direct DB; AWS path skipped.'
+    };
+  }
+
+  if (awsReady) {
+    return {
+      primary: 'aws',
+      fallback: directAvailable && !directForbidden ? 'direct' : null,
+      reason:
+        directAvailable && !directForbidden
+          ? 'AWS configured (preferred); direct DB available as fallback.'
+          : directForbidden
+          ? 'AWS configured (preferred); direct fallback disabled by CQM_DIRECT_DB=0.'
+          : 'AWS configured (preferred); no direct fallback available (DB_* not set).'
+    };
+  }
+
+  if (directAvailable && !directForbidden) {
+    return {
+      primary: 'direct',
+      fallback: null,
+      reason: 'AWS env incomplete; falling through to direct DB.'
+    };
+  }
+
+  return {
+    primary: null,
+    fallback: null,
+    reason:
+      'Neither path is usable: AWS env incomplete and ' +
+      (directForbidden
+        ? 'direct DB explicitly disabled (CQM_DIRECT_DB=0).'
+        : 'direct DB env (DB_HOST/USER/PASSWORD/NAME) not populated.')
+  };
+}
+
 class CqmReporter {
   constructor() {
     this.results = [];
@@ -214,52 +288,114 @@ class CqmReporter {
         `(passed=${this.totalPassed}, failed=${this.totalFailed}, skipped=${this.totalSkipped}).`
     );
 
-    let db = null;
-    try {
-      const {
-        setupDatabaseConnection,
-        Insert_Records,
-        Insert_Test_Execution_Records,
-        getComponentIdByKey,
-        getGitCommitId
-      } = loadDbConnectionModule();
+    const decision = decideCqmPath();
+    logBoth(statusLines, `[CqmReporter] Routing — ${decision.reason}`);
 
-      const awsSecretName = mustEnv('AWS_SECRET_NAME', 'secret_name');
-      const awsRegion = mustEnv('AWS_REGION', 'region');
-      const awsAccessKeyId = mustEnv('AWS_ACCESS_KEY_ID', 'aws_access_key_id');
-      const awsSecretAccessKey = mustEnv('AWS_SECRET_ACCESS_KEY', 'aws_secret_access_key');
-      const awsSessionToken = envValue('AWS_SESSION_TOKEN', 'aws_session_token');
-      const sshHost = mustEnv('SSH_HOST', 'sshHost');
-      const sshPort = parsePort(envValue('SSH_PORT', 'sshPort') || String(DEFAULT_SSH_PORT));
-      const sshUser = mustEnv('SSH_USER', 'sshUser');
-      const sshKeyPath = mustEnv('SSH_KEY_PATH', 'sshKeyPath');
-
+    if (!decision.primary) {
       logBoth(
         statusLines,
-        `[CqmReporter] Env validated — region=${awsRegion}, ssh=${sshUser}@${sshHost}:${sshPort}, ` +
-          `accessKeyPrefix=${awsAccessKeyId.slice(0, 4)}***, sessionToken=${awsSessionToken ? 'present' : 'absent'}.`
+        '[CqmReporter] FAILED — no usable CQM path (set AWS_* + SSH_* for AWS path, or DB_* for direct path).'
       );
+      process.stderr.write(`${BANNER}\n\n`);
+      writeStatus(statusLines);
+      return;
+    }
 
-      db = await setupDatabaseConnection(
-        awsSecretName,
-        awsRegion,
-        awsAccessKeyId,
-        awsSecretAccessKey,
-        awsSessionToken,
-        sshHost,
-        sshPort,
-        sshUser,
-        sshKeyPath
-      );
+    let succeeded = false;
+    let lastError = null;
 
-      if (!db) {
-        throw new Error(
-          'setupDatabaseConnection returned null/undefined — likely AWS Secrets Manager could not retrieve credentials. ' +
-            'Check AWS keys / region / VPN.'
-        );
+    if (decision.primary === 'aws') {
+      try {
+        await this.runAwsPath(statusLines);
+        succeeded = true;
+      } catch (err) {
+        lastError = err;
+        logBoth(statusLines, `[CqmReporter] AWS path failed: ${err.message}`);
+        if (decision.fallback === 'direct') {
+          logBoth(
+            statusLines,
+            '[CqmReporter] Falling back to DIRECT (DB_* env detected; AWS unavailable).'
+          );
+          try {
+            await this.runDirectPath(statusLines);
+            succeeded = true;
+            lastError = null;
+          } catch (err2) {
+            lastError = err2;
+            logBoth(statusLines, `[CqmReporter] Direct fallback also failed: ${err2.message}`);
+          }
+        }
       }
+    } else if (decision.primary === 'direct') {
+      try {
+        await this.runDirectPath(statusLines);
+        succeeded = true;
+      } catch (err) {
+        lastError = err;
+      }
+    }
 
-      logBoth(statusLines, '[CqmReporter] DB connection established.');
+    if (!succeeded && lastError) {
+      const stack = lastError.stack ? lastError.stack : String(lastError);
+      logBoth(statusLines, '[CqmReporter] FAILED — Failed to report to CQM DB:');
+      process.stderr.write(`${stack}\n`);
+      statusLines.push(stack);
+    }
+
+    process.stderr.write(`${BANNER}\n\n`);
+    writeStatus(statusLines);
+  }
+
+  async runAwsPath(statusLines) {
+    const {
+      setupDatabaseConnection,
+      Insert_Records,
+      Insert_Test_Execution_Records,
+      getComponentIdByKey,
+      getGitCommitId
+    } = loadDbConnectionModule();
+
+    const awsSecretName = mustEnv('AWS_SECRET_NAME', 'secret_name');
+    const awsRegion = mustEnv('AWS_REGION', 'region');
+    const awsAccessKeyId = mustEnv('AWS_ACCESS_KEY_ID', 'aws_access_key_id');
+    const awsSecretAccessKey = mustEnv('AWS_SECRET_ACCESS_KEY', 'aws_secret_access_key');
+    const awsSessionToken = envValue('AWS_SESSION_TOKEN', 'aws_session_token');
+    const sshHost = mustEnv('SSH_HOST', 'sshHost');
+    const sshPort = parsePort(envValue('SSH_PORT', 'sshPort') || String(DEFAULT_SSH_PORT));
+    const sshUser = mustEnv('SSH_USER', 'sshUser');
+    const sshKeyPath = mustEnv('SSH_KEY_PATH', 'sshKeyPath');
+
+    logBoth(
+      statusLines,
+      `[CqmReporter] Mode: AWS (Secrets Manager + @test/integrations).`
+    );
+    logBoth(
+      statusLines,
+      `[CqmReporter] AWS config — region=${awsRegion}, ssh=${sshUser}@${sshHost}:${sshPort}, ` +
+        `accessKeyPrefix=${awsAccessKeyId.slice(0, 4)}***, sessionToken=${awsSessionToken ? 'present' : 'absent'}.`
+    );
+
+    const db = await setupDatabaseConnection(
+      awsSecretName,
+      awsRegion,
+      awsAccessKeyId,
+      awsSecretAccessKey,
+      awsSessionToken,
+      sshHost,
+      sshPort,
+      sshUser,
+      sshKeyPath
+    );
+
+    if (!db) {
+      throw new Error(
+        'setupDatabaseConnection returned null/undefined — AWS Secrets Manager could not retrieve credentials. ' +
+          'Check AWS keys / region / secret name / VPN.'
+      );
+    }
+
+    try {
+      logBoth(statusLines, '[CqmReporter] AWS DB connection established.');
 
       const componentKey = resolveComponentKey();
       const componentId = await getComponentIdByKey(db, componentKey);
@@ -287,22 +423,73 @@ class CqmReporter {
       );
 
       await Insert_Test_Execution_Records(db, this.results, automationRunId);
-      logBoth(statusLines, `[CqmReporter] SUCCESS — Inserted automation_run=${automationRunId}, tests=${this.results.length}`);
-    } catch (error) {
-      const stack = error && error.stack ? error.stack : String(error);
-      logBoth(statusLines, '[CqmReporter] FAILED — Failed to report to CQM DB:');
-      process.stderr.write(`${stack}\n`);
-      statusLines.push(stack);
+      logBoth(
+        statusLines,
+        `[CqmReporter] SUCCESS — Inserted automation_run=${automationRunId}, tests=${this.results.length} (AWS mode).`
+      );
     } finally {
-      if (db && typeof db.end === 'function') {
-        try {
+      try {
+        if (typeof db.end === 'function') {
           db.end();
-        } catch {
-          /* ignore */
         }
+      } catch {
+        /* best-effort cleanup */
       }
-      process.stderr.write(`${BANNER}\n\n`);
-      writeStatus(statusLines);
+    }
+  }
+
+  async runDirectPath(statusLines) {
+    const layerRoot = path.resolve(__dirname, '..');
+    const cfg = cqmDirect.resolveDirectDbConfig(layerRoot);
+    logBoth(
+      statusLines,
+      `[CqmReporter] Mode: DIRECT (SSH tunnel + MySQL, no AWS Secrets Manager).`
+    );
+    logBoth(
+      statusLines,
+      `[CqmReporter] Direct config — ssh=${cfg.sshUser}@${cfg.sshHost}:${cfg.sshPort}, ` +
+        `db=${cfg.dbHost}:${cfg.dbPort}/${cfg.dbName}, user=${cfg.dbUser}.`
+    );
+
+    const handle = await cqmDirect.setupDirectDb(cfg);
+    try {
+      logBoth(statusLines, '[CqmReporter] Direct DB connection established.');
+
+      const componentKey = resolveComponentKey();
+      const componentId = await cqmDirect.lookupComponentIdByKey(handle.conn, componentKey);
+      const commitId = resolveCommitId(cqmDirect.getCurrentGitCommitId);
+      const executionStart = formatDateTime(this.startTime);
+      const executionEnd = formatDateTime(new Date());
+      const totalCases = this.totalPassed + this.totalFailed + this.totalSkipped;
+
+      logBoth(
+        statusLines,
+        `[CqmReporter] Inserting automation_run for component=${componentKey} (id=${componentId}), commit=${commitId}.`
+      );
+
+      const automationRunId = await cqmDirect.insertAutomationRun(handle.conn, {
+        component_id: componentId,
+        master_branch_commit_id: commitId,
+        total_test_cases: totalCases,
+        total_test_passed: this.totalPassed,
+        total_test_failed: this.totalFailed,
+        total_test_skipped: this.totalSkipped,
+        execution_start_time: executionStart,
+        execution_end_time: executionEnd,
+        executed_at: executionEnd
+      });
+
+      const inserted = await cqmDirect.insertTestExecutions(handle.conn, automationRunId, this.results);
+      logBoth(
+        statusLines,
+        `[CqmReporter] SUCCESS — Inserted automation_run=${automationRunId}, tests=${inserted} (direct mode).`
+      );
+    } finally {
+      try {
+        await handle.close();
+      } catch {
+        /* best-effort cleanup */
+      }
     }
   }
 
