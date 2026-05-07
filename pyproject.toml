@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mobile-automation-boilerplate-py"
+version = "1.0.0"
+description = "Cross-platform mobile automation boilerplate (Android + iOS) on Appium with pytest. Ships with opt-in TestRail and CQM (Sonar metrics) reporting."
+requires-python = ">=3.10"
+readme = "README.md"
+authors = [{ name = "Mobile QA" }]
+
+dependencies = [
+  "Appium-Python-Client>=4.0.0",
+  "selenium>=4.20.0",
+  "python-dotenv>=1.0.0",
+  "requests>=2.32.0",
+  "PyMySQL>=1.1.0",
+  "sshtunnel>=0.4.0",
+  # paramiko 4.x removes paramiko.DSSKey which sshtunnel 0.4.0 still imports.
+  "paramiko>=3.4.0,<4.0",
+  "boto3>=1.34.0",
+  "Pillow>=10.0.0",
+  "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0.0",
+  "pytest-html>=4.1.0",
+]
+
+[project.scripts]
+testrail-import = "scripts.testrail_import:main"
+testrail-create-run = "scripts.testrail_create_run:main"
+cqm-smoke = "scripts.cqm_smoke_test:main"
+cqm-lookup = "scripts.cqm_component_lookup:main"
+cqm-recent = "scripts.cqm_recent_runs:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "scripts*", "tests*"]
+exclude = ["node_modules*", "build*", ".gradle*"]
