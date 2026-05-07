@@ -1,0 +1,98 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'idea'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation group: 'org.testng', name: 'testng', version: '7.10.2'
+    implementation 'commons-io:commons-io:2.13.0'
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-api', version: '2.23.1'
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-core', version: '2.23.1'
+    implementation group: 'io.appium', name: 'java-client', version: '9.3.0'
+    implementation 'com.github.romankh3:image-comparison:4.4.0'
+
+    // Reporting integrations (TestRail + CQM). Mirrors automation/api-js stack.
+    implementation 'io.github.cdimascio:dotenv-java:3.0.2'                     // .env loader
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'        // JSON for TestRail + mapping store
+    implementation 'com.github.mwiede:jsch:0.2.21'                             // SSH bastion tunnel (modern jsch fork)
+    implementation 'com.mysql:mysql-connector-j:8.4.0'                         // CQM DB driver
+    implementation 'software.amazon.awssdk:secretsmanager:2.28.16'             // AWS path: fetch DB creds from Secrets Manager
+}
+
+test {
+    useTestNG()
+}
+
+task androidTest(type: Test) {
+    group = 'Android'
+    description = 'Run TestNG Android suite'
+    useTestNG {
+        suites 'src/test/resources/testNG_Android.xml'
+    }
+    testLogging {
+        events 'started', 'passed', 'skipped', 'failed', 'standard_out', 'standard_error'
+        showStandardStreams = true
+        exceptionFormat = 'full'
+        showCauses = true
+        showStackTraces = true
+    }
+}
+
+task iOSTest(type: Test) {
+    group = 'iOS'
+    description = 'Run TestNG iOS suite'
+    useTestNG {
+        suites 'src/test/resources/testNG_IOS.xml'
+    }
+    testLogging {
+        events 'started', 'passed', 'skipped', 'failed', 'standard_out', 'standard_error'
+        showStandardStreams = true
+        exceptionFormat = 'full'
+        showCauses = true
+        showStackTraces = true
+    }
+}
+
+// ---- Reporting tasks (TestRail import / run creation) ---------------------
+// These intentionally run from the same JVM as tests so they pick up the
+// project classpath. They are no-ops unless TESTRAIL_INTEGRATION=true.
+
+task testRailImport(type: JavaExec) {
+    group = 'TestRail'
+    description = 'Parse src/test/resources/testrail/testcases.md and create/update TestRail cases'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.company.project.reporting.testrail.TestRailImportCli'
+}
+
+task testRailCreateRun(type: JavaExec) {
+    group = 'TestRail'
+    description = 'Create a fresh TestRail run from caseMapping.json and write runContext.json'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.company.project.reporting.testrail.TestRailCreateRunCli'
+}
+
+task cqmSmokeTest(type: JavaExec) {
+    group = 'CQM'
+    description = 'Standalone CQM publish (no Appium). Inserts one automation_run + one fake test_case_execution row using the AWS-first / direct-fallback chain.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.company.project.reporting.cqm.CqmSmokeTestCli'
+}
+
+task cqmComponentLookup(type: JavaExec) {
+    group = 'CQM'
+    description = 'Read-only: list repo_component rows whose component_key/venturedive_id/name matches a substring. Usage: gradlew cqmComponentLookup --args="eduseekr"'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.company.project.reporting.cqm.CqmComponentLookupCli'
+}
+
+task cqmRecentRuns(type: JavaExec) {
+    group = 'CQM'
+    description = 'Read-only: list latest N automation_run rows. Usage: gradlew cqmRecentRuns | gradlew cqmRecentRuns --args="20" | gradlew cqmRecentRuns --args="20 vend_eduseekr_platform_be"'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.company.project.reporting.cqm.CqmRecentRunsCli'
+}

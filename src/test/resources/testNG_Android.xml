@@ -1,0 +1,20 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+
+<suite name="TEST SUITE">
+
+    <parameter name="runOn" value="AndroidEmulator"/>    <!--# AndroidEmulator or AndroidDevice -->
+    <parameter name="appName" value="TheApp.apk"/>
+
+    <listeners>
+        <listener class-name="com.company.project.utilities.retry.RetryListener"/>
+        <listener class-name="com.company.project.reporting.testrail.TestRailReporter"/>
+        <listener class-name="com.company.project.reporting.cqm.CqmReporter"/>
+    </listeners>
+
+    <test name=" UI TESTS">
+        <classes>
+            <class name="com.company.project.android.echobox.EchoBoxTests"/>
+        </classes>
+    </test>
+
+</suite>
