@@ -56,6 +56,7 @@ Thumbs.db
 *.key
 *.p12
 *.jks
+**/.npmrc
 **/credentials.json
 **/secrets.json
 **/storageState.json
@@ -65,5 +66,10 @@ automation/**/playwright-report/
 automation/**/playwright-html/
 automation/api-js/coverage/
 automation/api-js/testrail/mappingStore/runContext.json
+# Python bytecode + caches
+**/__pycache__/
+**/.pytest_cache/
+# Per-machine TestRail run state for the Python layer (mirrors the JS layer)
+automation/api/testrail/mappingStore/runContext.json
 tmp-*.txt
 *.tmp

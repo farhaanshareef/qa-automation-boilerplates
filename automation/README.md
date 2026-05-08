@@ -7,7 +7,7 @@ automation/
   shared/config/env.example    # Environment template
   shared/constants/endpoints.py
   shared/utils/logger.py
-  api/                           # pytest + requests + responses
+  api/                           # pytest + requests + responses + TestRail + CQM publishers
   frontend/                      # Playwright (TypeScript)
   mobile/                        # Appium (Python) — optional
   scripts/run_sequential_and_report.py
@@ -23,6 +23,20 @@ cd automation/api
 python3 -m pip install -r requirements.txt
 python3 -m pytest tests/ -v
 ```
+
+For the full **TestRail import → run create → pytest → TestRail + CQM publish**
+pipeline (gated by `TESTRAIL_INTEGRATION` / `CQM_INTEGRATION` in `.env`):
+
+```bash
+cd automation/api
+python3 -m scripts.testrail_execute
+```
+
+The CQM publisher routes AWS Secrets Manager → DIRECT-DB fallback exactly the
+same way the legacy `automation/api-js/` reporter did. See
+**`automation/api/README.md`** for the full env contract, fallback semantics,
+and the JUnit-based safety nets (`scripts.testrail_publish_from_junit`,
+`scripts.cqm_publish_from_junit`).
 
 ### Frontend (Playwright)
 

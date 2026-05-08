@@ -263,7 +263,7 @@ Automation is produced under `**automation/**` after manual cases (or in the sam
 
 | Layer      | Where code goes                                                                             | Stack in this kit                 |
 | ---------- | ------------------------------------------------------------------------------------------- | --------------------------------- |
-| **API**    | `automation/api/tests/`, extend `automation/api/clients/`                                   | pytest + requests                 |
+| **API**    | `automation/api/tests/`, extend `automation/api/clients/`                                   | pytest + requests + responses (+ first-class TestRail and CQM/Sonar publishers — see `automation/api/README.md`) |
 | **Web UI** | `automation/frontend/tests/`, `automation/frontend/pages/`, `automation/frontend/locators/` | Playwright (TypeScript)           |
 | **Mobile** | `automation/mobile/tests/`, `automation/mobile/screens/`, `automation/mobile/gestures/`     | pytest + **Appium-Python-Client** |
 
