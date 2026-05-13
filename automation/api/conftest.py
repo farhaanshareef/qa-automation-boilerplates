@@ -141,8 +141,23 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
 
 def _maybe_publish_testrail(records: Iterable[_RecordedTest]) -> None:
     from testrail.publish import publish_records_to_testrail, should_publish_from_env
+    from utils.publish_mode import is_report_mode
 
     if not should_publish_from_env():
+        return
+
+    if is_report_mode():
+        # Report mode: the JUnit XML is the source of truth and
+        # `scripts.testrail_publish_from_junit` will publish from it
+        # AFTER `scripts.testrail_create_run --from-junit` has built a
+        # run sized to the executed set. The live hook stays dormant so
+        # we do not race the report-driven publisher.
+        print("================ TESTRAIL REPORT ================")
+        print(
+            "[TestRail] Live publish skipped (PUBLISH_MODE=report); "
+            "deferred to JUnit step."
+        )
+        print("================ TESTRAIL REPORT ================")
         return
 
     print("================ TESTRAIL REPORT ================")
@@ -167,8 +182,19 @@ def _maybe_publish_testrail(records: Iterable[_RecordedTest]) -> None:
 def _maybe_publish_cqm(records: Iterable[_RecordedTest]) -> None:
     from cqm.reporter import publish_records_to_cqm
     from cqm.utils import cqm_enabled
+    from utils.publish_mode import is_report_mode
 
     if not cqm_enabled():
+        return
+
+    if is_report_mode():
+        # Report mode: defer to `scripts.cqm_publish_from_junit`, which
+        # reads the same JUnit XML the TestRail report-mode publisher
+        # uses and applies the same passed/failed-only filter.
+        print(
+            "[CQM] Live publish skipped (PUBLISH_MODE=report); "
+            "deferred to JUnit step."
+        )
         return
 
     publish_records = [rec.to_publish_record() for rec in records]

@@ -23,6 +23,11 @@ from xml.etree import ElementTree
 from . import _bootstrap  # noqa: F401  (loads .env + sys.path)
 from testrail.config import api_layer_root
 from testrail.publish import publish_records_to_testrail, should_publish_from_env
+from utils.publish_mode import (
+    filter_executed,
+    is_report_mode,
+    summarize_dropped,
+)
 
 logger = logging.getLogger("testrail.publish_from_junit")
 
@@ -171,6 +176,22 @@ def main(argv: Iterable[str] | None = None) -> int:
         len(records),
         breakdown,
     )
+
+    if is_report_mode():
+        records, dropped = filter_executed(records)
+        logger.info(
+            "[TestRail] PUBLISH_MODE=report — keeping %d executed row(s); "
+            "dropping %s.",
+            len(records),
+            summarize_dropped(dropped),
+        )
+        if not records:
+            logger.warning(
+                "[TestRail] PUBLISH_MODE=report and zero passed/failed rows in "
+                "%s — nothing to publish.",
+                junit_path,
+            )
+            return 0
 
     try:
         outcome = publish_records_to_testrail(records)

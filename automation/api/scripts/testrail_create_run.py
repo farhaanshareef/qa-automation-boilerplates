@@ -1,11 +1,26 @@
-"""Create a fresh TestRail run that includes every active TC-* in tests/.
+"""Create a fresh TestRail run.
 
-Python equivalent of ``automation/api-js/scripts/testrail-create-run.cjs``.
-Discovers ``TC-REQRES-NNN`` ids by scanning ``automation/api/tests/*.py`` and
-filters them against the existing TestRail mapping.
+Two modes:
+
+* **Default** (no flag) — *live* mode behaviour. Scans
+  ``automation/api/tests/*.py`` for ``TC-REQRES-NNN`` ids and creates a
+  run that includes every active mapping. This mirrors the JS layer.
+
+* ``--from-junit`` — *report* mode behaviour. Reads the pytest JUnit
+  XML (``TESTRAIL_JUNIT_OUT`` or ``automation/reports/pytest-api-junit.xml``),
+  filters down to executed-status records (``passed`` / ``failed`` /
+  ``rate_limited`` — see :mod:`utils.publish_mode`), extracts the
+  ``TC-REQRES-NNN`` ids from each record's title, and creates a run
+  sized to the executed set. Refuses to create an empty run.
+
+Used by ``scripts.testrail_execute`` — in *live* mode the orchestrator
+calls this script before pytest with no flag; in *report* mode it calls
+it AFTER pytest with ``--from-junit`` so the new run contains only the
+TC-IDs that actually executed.
 """
 from __future__ import annotations
 
+import argparse
 import logging
 import pathlib
 import re
@@ -15,7 +30,9 @@ from . import _bootstrap  # noqa: F401  (loads .env + sys.path)
 from testrail.client import TestRailClient
 from testrail.config import api_layer_root, load_testrail_config
 from testrail.mapping_store import MappingStore
+from testrail.publish import extract_automation_ids
 from testrail.run_creator import RunCreator
+from utils.publish_mode import filter_executed, summarize_dropped
 
 logger = logging.getLogger("testrail.create_run")
 
@@ -35,8 +52,82 @@ def collect_active_tc_ids(tests_dir: pathlib.Path) -> list[str]:
     return sorted(found)
 
 
-def main() -> int:
+def collect_executed_tc_ids_from_junit() -> tuple[list[str], pathlib.Path]:
+    """Return (tc_ids_in_executed_order, junit_path).
+
+    Empty list when the JUnit file is missing, unparseable, or contained
+    no executed (passed/failed/rate_limited) rows. The caller is
+    responsible for treating an empty list as "refuse to create an empty
+    run" per the report-mode contract.
+    """
+    # Imported lazily so the default path doesn't pay the JUnit XML
+    # import cost when the user is just doing the today's-behaviour run.
+    from scripts.testrail_publish_from_junit import (
+        _read_records_with_retry,
+        _resolve_junit_path,
+    )
+
+    junit_path = _resolve_junit_path()
+    if not junit_path.exists():
+        logger.warning(
+            "[TestRail] --from-junit: JUnit file missing at %s.", junit_path
+        )
+        return [], junit_path
+
+    records = _read_records_with_retry(junit_path)
+    if not records:
+        logger.warning(
+            "[TestRail] --from-junit: JUnit at %s had no parsable <testcase> "
+            "rows.",
+            junit_path,
+        )
+        return [], junit_path
+
+    executed, dropped = filter_executed(records)
+    logger.info(
+        "[TestRail] --from-junit: %d executed row(s) in %s; dropping %s.",
+        len(executed),
+        junit_path,
+        summarize_dropped(dropped),
+    )
+
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for record in executed:
+        title = record.get("full_title") or record.get("title") or ""
+        for tc_id in extract_automation_ids(title):
+            if tc_id not in seen:
+                seen.add(tc_id)
+                ordered.append(tc_id)
+    return ordered, junit_path
+
+
+def _parse_args(argv: list[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="testrail_create_run",
+        description=(
+            "Create a fresh TestRail run. Default: scan tests/ for every "
+            "active TC-ID. With --from-junit: read the pytest JUnit XML "
+            "and create a run containing only the TC-IDs that actually "
+            "executed (passed/failed)."
+        ),
+    )
+    parser.add_argument(
+        "--from-junit",
+        action="store_true",
+        help=(
+            "Build the run from the pytest JUnit XML (path resolved from "
+            "TESTRAIL_JUNIT_OUT or automation/reports/pytest-api-junit.xml). "
+            "Refuses to create an empty run."
+        ),
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    args = _parse_args(argv if argv is not None else sys.argv[1:])
+
     config = load_testrail_config()
     missing = config.missing_required()
     if missing:
@@ -52,15 +143,28 @@ def main() -> int:
         )
         return 1
 
-    tests_dir = api_layer_root() / "tests"
-    active_tc_ids = collect_active_tc_ids(tests_dir)
-    if not active_tc_ids:
-        logger.error(
-            "[TestRail] No active TC-REQRES-* ids found under %s. "
-            "Refusing to create an empty TestRail run.",
-            tests_dir,
-        )
-        return 1
+    if args.from_junit:
+        active_tc_ids, junit_path = collect_executed_tc_ids_from_junit()
+        if not active_tc_ids:
+            logger.error(
+                "[TestRail] --from-junit produced 0 executed TC-ID(s) in %s. "
+                "Refusing to create an empty TestRail run "
+                "(PUBLISH_MODE=report contract).",
+                junit_path,
+            )
+            return 1
+        source_label = f"executed set from {junit_path.name}"
+    else:
+        tests_dir = api_layer_root() / "tests"
+        active_tc_ids = collect_active_tc_ids(tests_dir)
+        if not active_tc_ids:
+            logger.error(
+                "[TestRail] No active TC-REQRES-* ids found under %s. "
+                "Refusing to create an empty TestRail run.",
+                tests_dir,
+            )
+            return 1
+        source_label = f"active set under {tests_dir.name}/"
 
     case_ids: list[int] = []
     missing_tc_ids: list[str] = []
@@ -72,21 +176,25 @@ def main() -> int:
 
     if missing_tc_ids:
         logger.warning(
-            "[TestRail] Skipping %d TC-ID(s) present in tests/ but not in mapping "
+            "[TestRail] Skipping %d TC-ID(s) present in %s but not in mapping "
             "(run testrail_import first): %s",
             len(missing_tc_ids),
+            source_label,
             ", ".join(missing_tc_ids),
         )
     if not case_ids:
         logger.error(
-            "[TestRail] None of the active TC-REQRES-* ids resolved to a TestRail case id. "
-            "Run testrail_import first."
+            "[TestRail] None of the %s ids resolved to a TestRail case id. "
+            "Run testrail_import first.",
+            source_label,
         )
         return 1
 
     logger.info(
-        "[TestRail] Creating run with %d active case(s) (filtered from %d total in mapping): %s",
+        "[TestRail] Creating run with %d case(s) from %s "
+        "(filtered from %d total in mapping): %s",
         len(case_ids),
+        source_label,
         len(mapping),
         ", ".join(active_tc_ids),
     )

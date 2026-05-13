@@ -17,6 +17,11 @@ from scripts.testrail_publish_from_junit import (
     _read_records_with_retry,
     _resolve_junit_path,
 )
+from utils.publish_mode import (
+    filter_executed,
+    is_report_mode,
+    summarize_dropped,
+)
 
 logger = logging.getLogger("cqm.publish_from_junit")
 
@@ -40,6 +45,22 @@ def main() -> int:
             junit_path,
         )
         return 0
+
+    if is_report_mode():
+        records, dropped = filter_executed(records)
+        logger.info(
+            "[CQM] PUBLISH_MODE=report — keeping %d executed row(s); "
+            "dropping %s.",
+            len(records),
+            summarize_dropped(dropped),
+        )
+        if not records:
+            logger.warning(
+                "[CQM] PUBLISH_MODE=report and zero passed/failed rows in "
+                "%s — nothing to publish.",
+                junit_path,
+            )
+            return 0
 
     outcome = publish_records_to_cqm(
         records,

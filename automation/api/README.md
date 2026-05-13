@@ -10,7 +10,7 @@ automation/api/
 ├── clients/                   # ReqresClient (HTTP wrapper)
 ├── payloads/                  # Static + factory payloads (faker-driven)
 ├── schemas/                   # Per-endpoint JSON schemas (jsonschema contract tests)
-├── utils/                     # Assertions, schema loader, env helpers
+├── utils/                     # Assertions, schema loader, env helpers, publish_mode toggle
 ├── settings.py                # Typed env accessor (.env reader)
 ├── conftest.py                # .env loader + pytest hooks (TestRail + CQM live publish)
 ├── pytest.ini                 # markers, junit path, ini options
@@ -41,8 +41,9 @@ automation/api/
 │   ├── testrail_prune.py      # delete orphan TR cases + trim caseMapping.json
 │   ├── testrail_publish_from_junit.py  # JUnit XML fallback publisher (TestRail)
 │   ├── cqm_publish_from_junit.py       # JUnit XML fallback publisher (CQM)
-│   ├── testrail_execute.py    # one-shot orchestrator: import → create run → pytest → publish
-│   └── _smoke_check.py        # diagnostic: imports + parser + config routing
+│   ├── testrail_execute.py    # one-shot orchestrator: import → create run → pytest → publish (mode-aware)
+│   ├── _smoke_check.py        # diagnostic: imports + parser + config routing
+│   └── _publish_mode_smoke.py # diagnostic: PUBLISH_MODE toggle + report-mode JUnit pipeline
 └── logs/                      # per-run diagnostic logs — git-ignored
 ```
 
@@ -93,6 +94,48 @@ def test_tc_reqres_005_get_user_id_2() -> None:
     ...
 ```
 
+## Publish mode (live vs report)
+
+A single env var — `PUBLISH_MODE` — controls **when** and **how** TestRail
+and CQM results are published. Same toggle steers both integrations.
+
+| Value | What happens |
+|---|---|
+| `PUBLISH_MODE=live` (default, also when unset) | Live publish via the conftest `pytest_sessionfinish` hook **and** the JUnit fallback. The TestRail run is created **before** pytest runs and contains every active TC-ID found in `tests/`. Today's behaviour, no regression. |
+| `PUBLISH_MODE=report` | Live conftest hook is **dormant** (logs a banner saying so). After pytest writes the JUnit XML, the orchestrator creates the TestRail run **from** the JUnit XML — the run contains only TC-IDs that actually executed — then publishes results filtered down to `passed` / `failed` / `rate_limited`. Anything else (skipped, untested, missing from the XML) stays Untested in TestRail and is **not** inserted into CQM. |
+
+### `PUBLISH_MODE=live` orchestrator order
+
+```
+testrail_import → testrail_create_run (all active TCs) → pytest (live hook publishes) → testrail_publish_from_junit (idempotent fallback)
+```
+
+### `PUBLISH_MODE=report` orchestrator order
+
+```
+testrail_import → pytest (live hook DORMANT) → testrail_create_run --from-junit (executed set only) → testrail_publish_from_junit (passed/failed only) → cqm_publish_from_junit (passed/failed only)
+```
+
+### Zero-executed safeguard
+
+In report mode, if pytest produces zero passed/failed rows (everything
+crashed in setup or was skipped), `testrail_create_run --from-junit`
+exits non-zero with `Refusing to create an empty TestRail run` and the
+publish steps are not run — no empty run is created in TestRail and no
+row is inserted into CQM.
+
+### When to switch modes
+
+- **Stay on `live`** for fast local iteration, smoke runs, or any flow
+  where you want every active TC-ID to appear in the TestRail run
+  regardless of how many ran.
+- **Use `report`** in CI splits where pytest and the publish job run
+  separately, when you want the TestRail run to mirror exactly what was
+  executed, or when a half-finished session must never publish
+  in-progress / untested rows.
+
+Switching is a single env-var flip — no code changes anywhere.
+
 ## TestRail integration
 
 The TestRail publish hook is **off by default** (`TESTRAIL_INTEGRATION=false`
@@ -110,7 +153,10 @@ cd automation/api
 python -m scripts.testrail_execute
 ```
 
-That runs these steps in order:
+The orchestrator picks one of two flows based on `PUBLISH_MODE` (see the
+*Publish mode* section above for the contract).
+
+#### `PUBLISH_MODE=live` (default) — steps in order
 
 1. **`scripts.testrail_import`** — parses `testrail/testcases.md`
    (the same flat schema the JS layer uses), creates / updates one
@@ -136,6 +182,31 @@ That runs these steps in order:
    whose pytest names contain a TC-ID (it normalizes pytest's snake-case
    `test_tc_reqres_NNN_…` into upper-case `TC-REQRES-NNN` so the
    publisher's regex matches). Idempotent — safe alongside step 4.
+
+#### `PUBLISH_MODE=report` — steps in order
+
+```powershell
+$env:PUBLISH_MODE="report"
+python -m scripts.testrail_execute
+```
+
+1. **`scripts.testrail_import`** — same as live mode (TestRail cases /
+   sections / mapping are kept in sync regardless of publish mode).
+2. **Prepare JUnit output** — deletes the previous XML.
+3. **pytest** — runs the suite. The `conftest.py` live publish hook sees
+   `PUBLISH_MODE=report`, prints `Live publish skipped (PUBLISH_MODE=report);
+   deferred to JUnit step.` and returns immediately.
+4. **`scripts.testrail_create_run --from-junit`** — reads the JUnit XML,
+   filters to executed rows (`passed` / `failed` / `rate_limited`),
+   extracts every `TC-REQRES-NNN` from the row titles, resolves them
+   against `caseMapping.json`, and creates a TestRail run sized to that
+   set. If the JUnit XML has zero executed rows, this step exits non-zero
+   with `Refusing to create an empty TestRail run` and the rest of the
+   pipeline is skipped (no empty run created, no CQM row inserted).
+5. **`scripts.testrail_publish_from_junit --from-execute`** — publishes
+   results from the same JUnit XML, again filtered to passed/failed only.
+6. **`scripts.cqm_publish_from_junit`** — publishes the same filtered set
+   to CQM (no-op when `CQM_INTEGRATION=0`).
 
 ### Run published-only on an existing run
 
@@ -271,6 +342,11 @@ def pytest_sessionfinish(session, exitstatus):
 - Failures inside either publisher **never** break the test session — they
   are logged with the banner and swallowed (so a CQM outage doesn't turn a
   green test run red).
+- When `PUBLISH_MODE=report`, both `_maybe_publish_*` helpers print
+  `Live publish skipped (PUBLISH_MODE=report); deferred to JUnit step.`
+  and return immediately — the report-mode publishers driven by
+  `scripts.testrail_execute` then read the JUnit XML and publish the
+  passed/failed-only subset.
 
 ## Won't do
 
