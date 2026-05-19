@@ -1,0 +1,17 @@
+{
+  "name": "@hybrid/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Globalized TestRail + CQM integration consumed by every sub-framework (Backend/Vitest, OrangeHRM/Playwright, Mobile/WDIO).",
+  "main": "index.cjs",
+  "dependencies": {
+    "axios": "^1.15.2",
+    "dotenv": "^16.4.5",
+    "mysql2": "^3.11.4",
+    "ssh2": "^1.16.0"
+  },
+  "optionalDependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.665.0",
+    "@test/integrations": "^1.7.73"
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit
+.env
+.env.local
+.npmrc
+*.pem
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Test / run artefacts
+reports/
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+screenshots/
+test-screenshots/
+test-logs/
+.appium-cache/
+last-run.log
+
+# Regenerated per run
+**/runContext.json
+
+# Logs
+npm-debug.log*

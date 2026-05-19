@@ -1,0 +1,86 @@
+{
+  "$schema": "Registry of every sub-framework. CLIs in integration/cli/ iterate this list when --framework is omitted, and pick a single entry when --framework <id> is provided.",
+  "frameworks": [
+    {
+      "id": "backend",
+      "aliases": ["be", "api", "vitest"],
+      "displayName": "Backend (Vitest)",
+      "root": "backend",
+      "runner": "vitest",
+      "testCommand": {
+        "command": "node",
+        "args": ["scripts/run-vitest.cjs"]
+      },
+      "testRunCommand": {
+        "command": "node",
+        "args": ["scripts/testrail-execute.cjs"]
+      },
+      "testsDir": "tests",
+      "testFilePattern": "**/*.test.js",
+      "tcIdPrefix": "TC-REQRES",
+      "tcIdRegex": "TC-REQRES-\\d+",
+      "testRailMarkdownFormat": "key-value",
+      "testCasesFile": "testcases.md",
+      "mappingFile": "testrail/mappingStore/caseMapping.json",
+      "runContextFile": "testrail/mappingStore/runContext.json",
+      "junitFile": "../reports/api-js-junit.xml",
+      "supportsPrune": true
+    },
+    {
+      "id": "orangehrm",
+      "aliases": ["fe", "frontend", "web", "playwright", "orangehrm-fe"],
+      "displayName": "Frontend / OrangeHRM (Playwright)",
+      "root": "OrangeHRM-Automation",
+      "runner": "playwright",
+      "testCommand": {
+        "command": "npx",
+        "args": ["playwright", "test"]
+      },
+      "testRunCommand": {
+        "command": "node",
+        "args": ["scripts/testrail-execute.js"]
+      },
+      "testsDir": "tests",
+      "testFilePattern": "**/*.spec.js",
+      "tcIdPrefix": "WEB",
+      "tcIdRegex": "[A-Z]+-[A-Z]+-\\d+",
+      "testRailMarkdownFormat": "key-value",
+      "testCasesFile": "testcases.md",
+      "mappingFile": "testrail/mappingStore/caseMapping.json",
+      "runContextFile": "testrail/mappingStore/runContext.json",
+      "supportsPrune": false
+    },
+    {
+      "id": "mobile",
+      "aliases": ["wdio", "appium", "android-ios"],
+      "displayName": "Mobile (WDIO + Appium)",
+      "root": "mobile",
+      "runner": "wdio",
+      "testCommand": {
+        "command": "node",
+        "args": ["scripts/wdio-run.cjs"]
+      },
+      "testRunCommand": {
+        "command": "node",
+        "args": ["scripts/testrail-execute.cjs"]
+      },
+      "testsDir": "tests",
+      "testFilePattern": "**/*.test.cjs",
+      "tcIdPrefix": "TC-MOBILE",
+      "tcIdRegex": "TC-MOBILE-\\d+",
+      "testRailMarkdownFormat": "header-block",
+      "testCasesFile": "testrail/testcases.md",
+      "mappingFile": "testrail/caseMapping.json",
+      "runContextFile": "testrail/runContext.json",
+      "supportsPrune": false,
+      "mobileTargets": {
+        "android": {
+          "config": "wdio.android.conf.cjs"
+        },
+        "ios": {
+          "config": "wdio.ios.conf.cjs"
+        }
+      }
+    }
+  ]
+}

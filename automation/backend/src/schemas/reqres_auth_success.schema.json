@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "id": { "type": "number" },
+    "token": { "type": "string", "minLength": 1 }
+  },
+  "anyOf": [
+    { "required": ["id", "token"] },
+    { "required": ["token"] }
+  ],
+  "additionalProperties": true
+}

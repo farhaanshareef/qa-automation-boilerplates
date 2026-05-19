@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": ["data", "support"],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": ["id", "name", "year", "color", "pantone_value"],
+      "properties": {
+        "id": { "type": "number" },
+        "name": { "type": "string" },
+        "year": { "type": "number" },
+        "color": { "type": "string" },
+        "pantone_value": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "support": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
