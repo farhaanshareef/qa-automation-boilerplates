@@ -17,6 +17,7 @@ const direct = require('./directPublisher.cjs');
 const routing = require('./routing.cjs');
 const cqmDb = require('./cqmDb.cjs');
 const { trimmed, firstOf, asBool, WORKSPACE_ROOT } = require('../env/envLoader.cjs');
+const { filterRecordsForCqm, isActiveForCqm } = require('../testFilter.cjs');
 
 const FAILURE_REASON_HARD_LIMIT = 250;
 const FAILURE_REASON_LINE_LIMIT = 2;
@@ -131,19 +132,35 @@ async function publishOne({ framework, records, startTime, log = silentLog() }) 
   if (!Array.isArray(records) || records.length === 0) {
     return { published: 0, skippedReason: 'no records collected' };
   }
+
+  let rowsForCqm = records;
+  if (isActiveForCqm()) {
+    const before = rowsForCqm.length;
+    rowsForCqm = filterRecordsForCqm(rowsForCqm, framework);
+    if (before !== rowsForCqm.length) {
+      log.info(
+        `Test filter — CQM counts use ${rowsForCqm.length} testcase(s) ` +
+          `(excluded ${before - rowsForCqm.length} not in filter).`
+      );
+    }
+    if (rowsForCqm.length === 0) {
+      return { published: 0, skippedReason: 'no records matched the active test filter' };
+    }
+  }
+
   const componentKey = resolveComponentKey(framework);
   if (!componentKey) {
     return { published: 0, skippedReason: 'COMPONENT_KEY is not set' };
   }
 
-  const counts = tally(records);
+  const counts = tally(rowsForCqm);
   const commitId = resolveCommitId();
   return runWithRouting({
     log,
     componentKey,
     commitId,
     counts,
-    rows: records.map(recordToDbRow),
+    rows: rowsForCqm.map(recordToDbRow),
     startTime: startTime || new Date()
   });
 }

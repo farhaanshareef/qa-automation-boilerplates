@@ -6,7 +6,7 @@ const path = require('node:path');
 const { byId } = require('../../frameworks.cjs');
 const { loadForFramework } = require('../../env/envLoader.cjs');
 const { publishOne, cqmEnabled } = require('../../cqm/publishRecords.cjs');
-const { fromWdioTest } = require('../adapters/fromWdio.cjs');
+const { pushWdioRecord } = require('./recordCollect.cjs');
 
 const reporterBaseByRoot = new Map();
 
@@ -44,6 +44,7 @@ function makeWdioCqmReporter(frameworkId) {
   return class WdioCqmReporter extends Base {
     constructor(options = {}) {
       super(Object.assign({ stdout: false }, options));
+      this._framework = framework;
       this.records = [];
       this.startTime = new Date();
       this._publishDone = true;
@@ -59,15 +60,19 @@ function makeWdioCqmReporter(frameworkId) {
     }
 
     onTestPass(test) {
-      this.records.push(fromWdioTest(test, 'passed'));
+      pushWdioRecord(this.records, test, 'passed', this._framework);
     }
 
     onTestFail(test) {
-      this.records.push(fromWdioTest(test, 'failed'));
+      pushWdioRecord(this.records, test, 'failed', this._framework);
     }
 
     onTestSkip(test) {
-      this.records.push(fromWdioTest(test, 'skipped'));
+      pushWdioRecord(this.records, test, 'skipped', this._framework);
+    }
+
+    onTestRetry(test) {
+      pushWdioRecord(this.records, test, 'failed', this._framework);
     }
 
     onRunnerEnd() {

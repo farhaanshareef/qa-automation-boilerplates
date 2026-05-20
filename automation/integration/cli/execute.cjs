@@ -26,8 +26,9 @@
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { parseArgs, selectFrameworks, banner, step, spawnIn, asBoolEnv } = require('./_cli.cjs');
-const { loadForFramework, asBool } = require('../env/envLoader.cjs');
+const { load, loadForFramework, asBool } = require('../env/envLoader.cjs');
 const { resolveTarget, targetsForRun } = require('./mobileTarget.cjs');
+const testFilter = require('../testFilter.cjs');
 
 function runCli(scriptRelPath, extraArgs = []) {
   const cliEntry = path.join(__dirname, scriptRelPath);
@@ -39,8 +40,8 @@ function runCli(scriptRelPath, extraArgs = []) {
   }
 }
 
-function testRailSpawnEnv() {
-  const env = { TESTRAIL_INTEGRATION: 'true' };
+function testRailSpawnEnv(extra = {}) {
+  const env = { TESTRAIL_INTEGRATION: 'true', ...extra };
   if (process.env.CQM_INTEGRATION !== undefined) {
     env.CQM_INTEGRATION = process.env.CQM_INTEGRATION;
   }
@@ -57,9 +58,31 @@ function testRailSpawnEnv() {
   return env;
 }
 
-function runFramework(framework, { target } = {}) {
+function runFramework(framework, { target, filter } = {}) {
   loadForFramework(framework);
-  const env = testRailSpawnEnv();
+
+  if (filter && filter.enabled) {
+    const ids = filter.idsForFramework(framework);
+    if (ids.length === 0) {
+      process.stderr.write(
+        `  ⊘ ${framework.id} skipped — no matching test case IDs in filter for this framework.\n`
+      );
+      return 0;
+    }
+  }
+
+  let filterEnv = {};
+  if (filter && filter.enabled) {
+    const subset = filter.idsForFramework(framework);
+    if (subset.length > 0) {
+      filterEnv = {
+        HYBRID_TEST_FILTER_ENABLED: 'true',
+        HYBRID_TEST_FILTER_IDS: subset.join(','),
+        HYBRID_TEST_FILTER_GREP: filter.grepPatternFor(framework)
+      };
+    }
+  }
+  const env = testRailSpawnEnv(filterEnv);
 
   if (framework.runner === 'vitest') {
     return spawnVitest(framework, env);
@@ -68,7 +91,7 @@ function runFramework(framework, { target } = {}) {
     return spawnPlaywright(framework, env);
   }
   if (framework.runner === 'wdio') {
-    return spawnWdio(framework, env, target);
+    return spawnWdio(framework, env, target, filter);
   }
   throw new Error(`Unknown runner "${framework.runner}" for ${framework.id}.`);
 }
@@ -88,15 +111,27 @@ function spawnVitest(framework, env) {
 }
 
 function spawnPlaywright(framework, env) {
-  // OrangeHRM uses the standard Playwright reporter wiring — the TestRail +
-  // CQM reporters self-publish at end-of-run, so we just run `playwright
-  // test`. (We've already done import+create-run at the orchestrator level.)
   const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-  return spawnIn(framework, npx, ['playwright', 'test'], env);
+  const args = ['playwright', 'test'];
+  if (env.HYBRID_TEST_FILTER_GREP) {
+    args.push(`--grep=${env.HYBRID_TEST_FILTER_GREP}`);
+    process.stderr.write(`  Playwright grep: ${env.HYBRID_TEST_FILTER_GREP}\n`);
+  }
+  return spawnIn(framework, npx, args, env);
 }
 
-function spawnWdio(framework, env, explicitTarget) {
-  const target = resolveTarget(explicitTarget);
+function spawnWdio(framework, env, explicitTarget, filter) {
+  let target = resolveTarget(explicitTarget);
+  if (filter && filter.enabled) {
+    const subset = filter.idsForFramework(framework);
+    const narrowed = testFilter.mobileTargetForIds(subset);
+    if (narrowed) {
+      target = narrowed;
+      if (!explicitTarget || String(explicitTarget).toLowerCase() === 'auto') {
+        process.stderr.write(`  Mobile filter — target narrowed to ${target}\n`);
+      }
+    }
+  }
   const targets = targetsForRun(target);
   process.stderr.write(`  Mobile target: ${target} → running ${targets.join(' + ')}\n`);
 
@@ -119,12 +154,22 @@ function spawnWdio(framework, env, explicitTarget) {
 }
 
 async function main() {
+  load();
   const args = parseArgs();
   const { selected, explicit } = selectFrameworks(args);
   const skipPublish = Boolean(args.flags['no-publish']);
   const skipImport = Boolean(args.flags['no-import']);
   const skipCreateRun = Boolean(args.flags['no-create-run']);
   const target = args.flags.target;
+
+  let filterOverrides;
+  if (args.flags['test-filter'] === true) filterOverrides = { enabled: true };
+  else if (args.flags['test-filter'] === false) filterOverrides = { enabled: false };
+
+  const filter = testFilter.resolve(filterOverrides);
+  if (filter.enabled) {
+    filter.logSummary();
+  }
 
   banner(
     explicit
@@ -141,6 +186,8 @@ async function main() {
   if (!skipPublish && !skipCreateRun) {
     step('Step 2/3 — testrail:create-run (grouped by project_id)');
     const createArgs = explicit ? ['--framework', selected[0].id] : [];
+    if (filter.enabled) createArgs.push('--test-filter');
+    else if (args.flags['test-filter'] === false) createArgs.push('--no-test-filter');
     runCli('createRun.cjs', createArgs);
   }
 
@@ -150,7 +197,7 @@ async function main() {
     process.stderr.write(`\n────── ${fw.displayName} ──────\n`);
     let status;
     try {
-      status = runFramework(fw, { target });
+      status = runFramework(fw, { target, filter });
     } catch (err) {
       process.stderr.write(`  ✗ ${fw.id}: ${err.message}\n`);
       failures.push(fw.id);

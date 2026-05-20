@@ -13,6 +13,8 @@ automation/
 ├── backend/                    ← Vitest (API)
 ├── frontend/                   ← Playwright (OrangeHRM) — rename from OrangeHRM-Automation if needed
 ├── mobile/                     ← WDIO + Appium
+├── test-filter.example.txt     ← template (committed)
+├── test-filter.txt             ← your ID list (git-ignored; copy from example)
 └── reports/                    ← shared JUnit (backend)
 ```
 
@@ -203,6 +205,49 @@ npm run testrail:execute -- --no-create-run
 npm run testrail:execute -- --no-import --no-create-run
 ```
 
+### Test filter (run only selected test case IDs)
+
+Run a subset of tests by automation ID (`TC-REQRES-015`, `WEB-ADMIN-001`, `TC-MOBILE-002`, …). No extra root `.env` — the on/off switch is in code.
+
+| File | Role |
+|------|------|
+| [`integration/testFilter.cjs`](./integration/testFilter.cjs) | `FILTER_ENABLED` toggle (`true` / `false`) |
+| `test-filter.example.txt` | Committed template |
+| `test-filter.txt` | Your active list (git-ignored) |
+
+**Setup (once):**
+
+```cmd
+cd C:\path\to\Hybrid-Framework\automation
+copy test-filter.example.txt test-filter.txt
+```
+
+Edit `test-filter.txt` — one ID per line (see example for backend / frontend / mobile samples).
+
+**Enable filter:**
+
+1. Open `integration/testFilter.cjs` and set `const FILTER_ENABLED = true;`
+2. Run as usual: `npm run testrail:execute`
+
+**Disable filter:** set `FILTER_ENABLED = false` (default).
+
+**CLI overrides** (no code change):
+
+```cmd
+npm run testrail:execute -- --test-filter
+npm run testrail:execute -- --no-test-filter
+```
+
+**Behaviour:**
+
+- Each framework only runs IDs that match its prefix (`TC-REQRES-*`, `WEB-*`, `TC-MOBILE-*`).
+- A full hybrid run still starts all three frameworks; frameworks with no matching IDs skip.
+- Mobile: Android-only IDs (`TC-MOBILE-001`–`099`) run Android; iOS IDs (`100+`) run iOS.
+- **CQM** counts only filtered tests (plus runtime skips within that set), not the whole suite.
+- **TestRail** create-run includes only filtered mapped cases when the filter is on.
+
+Optional: `TEST_FILTER_FILE` env var to use a different list file path.
+
 ### Run a single framework
 
 Use `--framework <id>` or `-f <alias>`:
@@ -326,12 +371,14 @@ Paths are defined in [`core/frameworks.json`](./core/frameworks.json).
 
 ## Environment loading
 
-Per framework, in order:
+Test filter **does not** use `automation/.env`. Toggle it in `integration/testFilter.cjs` only.
+
+Per framework (TestRail, CQM, Appium, etc.), in order:
 
 1. `<framework>/.env.local`
 2. `<framework>/.env` (overrides previous framework when the orchestrator switches frameworks)
-3. `<workspace>/.env.local`
-4. `<workspace>/.env` (fills missing keys only)
+3. `<workspace>/.env.local` (optional)
+4. `<workspace>/.env` (optional; fills missing keys only)
 
 When the orchestrator runs `testrail:execute`, it sets `TESTRAIL_INTEGRATION=true` for child processes; that value is **preserved** even after reloading framework `.env`.
 
@@ -355,9 +402,9 @@ When the orchestrator runs `testrail:execute`, it sets `TESTRAIL_INTEGRATION=tru
 
 | File | Role |
 |------|------|
-| [`core/cli/execute.cjs`](./core/cli/execute.cjs) | Full hybrid pipeline |
-| [`core/cli/createRun.cjs`](./core/cli/createRun.cjs) | Grouped TestRail runs |
-| [`core/cli/installAll.cjs`](./core/cli/installAll.cjs) | Install core + frameworks |
-| [`core/testrail/publishRecords.cjs`](./core/testrail/publishRecords.cjs) | TestRail result publish |
-| [`core/cqm/publishRecords.cjs`](./core/cqm/publishRecords.cjs) | CQM publish + routing |
-| [`core/frameworks.json`](./core/frameworks.json) | Sub-framework registry |
+| [`integration/cli/execute.cjs`](./integration/cli/execute.cjs) | Full hybrid pipeline |
+| [`integration/cli/createRun.cjs`](./integration/cli/createRun.cjs) | Grouped TestRail runs |
+| [`integration/testFilter.cjs`](./integration/testFilter.cjs) | Selective run toggle + ID list parsing |
+| [`integration/testrail/publishRecords.cjs`](./integration/testrail/publishRecords.cjs) | TestRail result publish |
+| [`integration/cqm/publishRecords.cjs`](./integration/cqm/publishRecords.cjs) | CQM publish + routing |
+| [`integration/frameworks.json`](./integration/frameworks.json) | Sub-framework registry |

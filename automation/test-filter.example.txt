@@ -1,0 +1,27 @@
+# Selective test run — one automation ID per line.
+#
+# Setup:
+#   1. copy test-filter.example.txt test-filter.txt
+#   2. Edit test-filter.txt with the IDs you want
+#   3. In integration/testFilter.cjs set FILTER_ENABLED = true
+#      (or run: npm run testrail:execute -- --test-filter)
+#
+# Lines starting with # are ignored. Each framework only runs IDs that match
+# its prefix (TC-REQRES-* backend, WEB-* frontend, TC-MOBILE-* mobile).
+
+# --- Backend (Vitest / reqres) ---
+# TC-REQRES-001
+# TC-REQRES-015
+
+# --- Frontend (Playwright / OrangeHRM) ---
+# WEB-ADMIN-001
+# WEB-LOGIN-001
+
+# --- Mobile (WDIO / Appium) ---
+# TC-MOBILE-001
+# TC-MOBILE-002
+
+# Example: one case per framework (uncomment to use)
+# TC-REQRES-015
+# WEB-ADMIN-001
+# TC-MOBILE-002

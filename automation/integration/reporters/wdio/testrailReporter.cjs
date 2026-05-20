@@ -11,7 +11,7 @@ const path = require('node:path');
 const { byId } = require('../../frameworks.cjs');
 const { loadForFramework, asBool } = require('../../env/envLoader.cjs');
 const { publishRecords } = require('../../testrail/publishRecords.cjs');
-const { fromWdioTest } = require('../adapters/fromWdio.cjs');
+const { pushWdioRecord } = require('./recordCollect.cjs');
 
 const reporterBaseByRoot = new Map();
 
@@ -49,6 +49,7 @@ function makeWdioTestRailReporter(frameworkId) {
   return class WdioTestRailReporter extends Base {
     constructor(options = {}) {
       super(Object.assign({ stdout: false }, options));
+      this._framework = framework;
       this.records = [];
       this._publishDone = true;
     }
@@ -58,19 +59,19 @@ function makeWdioTestRailReporter(frameworkId) {
     }
 
     onTestPass(test) {
-      this.records.push(fromWdioTest(test, 'passed'));
+      pushWdioRecord(this.records, test, 'passed', this._framework);
     }
 
     onTestFail(test) {
-      this.records.push(fromWdioTest(test, 'failed'));
+      pushWdioRecord(this.records, test, 'failed', this._framework);
     }
 
     onTestSkip(test) {
-      this.records.push(fromWdioTest(test, 'skipped'));
+      pushWdioRecord(this.records, test, 'skipped', this._framework);
     }
 
     onTestRetry(test) {
-      this.records.push(fromWdioTest(test, 'failed'));
+      pushWdioRecord(this.records, test, 'failed', this._framework);
     }
 
     onRunnerEnd() {

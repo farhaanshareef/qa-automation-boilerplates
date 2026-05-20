@@ -17,6 +17,7 @@ const config = require('../testrail/config.cjs');
 const TestRailClient = require('../testrail/client.cjs');
 const MappingStore = require('../testrail/mappingStore.cjs');
 const RunCreator = require('../testrail/runCreator.cjs');
+const testFilter = require('../testFilter.cjs');
 
 async function loadConfigsForFrameworks(selected) {
   const items = [];
@@ -42,7 +43,7 @@ function groupByProject(items) {
   return [...groups.values()];
 }
 
-async function createRunForGroup(group) {
+async function createRunForGroup(group, filter) {
   const first = group.members[0].cfg;
   const memberLabels = group.members.map((m) => m.framework.id).join('+');
   step(
@@ -56,8 +57,19 @@ async function createRunForGroup(group) {
   for (const member of group.members) {
     const store = new MappingStore(member.cfg.mappingFile, member.cfg.runContextFile);
     const mapping = store.loadMapping();
-    const ids = Object.values(mapping);
+    const allowedIds = filter && filter.enabled ? filter.idsForFramework(member.framework) : null;
+    const effectiveMapping =
+      filter && filter.enabled
+        ? testFilter.filterMappingKeys(mapping, allowedIds)
+        : mapping;
+    const ids = Object.values(effectiveMapping);
     if (ids.length === 0) {
+      if (filter && filter.enabled) {
+        process.stderr.write(
+          `  ⊘ ${member.framework.id}: no cases in filter — skipping for this run.\n`
+        );
+        continue;
+      }
       throw new Error(
         `caseMapping.json is empty for ${member.framework.id}. ` +
           'Run `npm run testrail:import` first.'
@@ -70,6 +82,13 @@ async function createRunForGroup(group) {
         caseIds.push(id);
       }
     }
+  }
+
+  if (caseIds.length === 0) {
+    process.stderr.write(
+      `  ⊘ Skipping TestRail run for project ${group.projectId} — no cases after filter.\n`
+    );
+    return null;
   }
 
   const client = new TestRailClient({
@@ -111,6 +130,14 @@ async function main() {
   const args = parseArgs();
   const { selected, explicit } = selectFrameworks(args);
 
+  let filterOverrides;
+  if (args.flags['test-filter'] === true) filterOverrides = { enabled: true };
+  else if (args.flags['test-filter'] === false) filterOverrides = { enabled: false };
+  const filter = testFilter.resolve(filterOverrides);
+  if (filter.enabled) {
+    filter.logSummary();
+  }
+
   banner(
     explicit
       ? `TestRail create-run — ${selected[0].displayName}`
@@ -127,7 +154,7 @@ async function main() {
   }
 
   for (const group of groups) {
-    await createRunForGroup(group);
+    await createRunForGroup(group, filter);
   }
   process.stderr.write('\nRun creation completed.\n');
 }

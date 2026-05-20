@@ -52,12 +52,14 @@ function main() {
     throw new Error(`Vitest CLI missing at ${vitestMjs} — run 'npm install' in Backend-Automation.`);
   }
 
-  const vitestStatus = spawn(
-    process.execPath,
-    [vitestMjs, 'run', '--outputFile.junit', junitOut],
-    env,
-    layerRoot
-  );
+  const vitestArgs = [vitestMjs, 'run', '--outputFile.junit', junitOut];
+  const filterGrep = process.env.HYBRID_TEST_FILTER_GREP;
+  if (filterGrep) {
+    vitestArgs.push('-t', filterGrep);
+    process.stderr.write(`  Vitest test filter: ${filterGrep}\n`);
+  }
+
+  const vitestStatus = spawn(process.execPath, vitestArgs, env, layerRoot);
   const publishStatus = spawn(
     process.execPath,
     [path.join(__dirname, '_testrail-publish-from-junit.cjs'), '--from-execute'],
