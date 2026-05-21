@@ -308,8 +308,10 @@ After all frameworks processed, print this markdown report:
 
 ### Next steps
 - Review the diff before commit.
-- If `testrail:import` was clean, run `npm run testrail:execute` (or a
-  filtered run via `test-filter.txt`) to publish results to TestRail + CQM.
+- If `testrail:import` was clean, run `npm run testrail:execute` (or run
+  the tests via any other path — IDE, `npm test`, native runner). The
+  TestRail run is created lazily by the reporter at end-of-suite, scoped
+  to exactly the TC-IDs that executed in this session.
 ```
 
 End of prompt.

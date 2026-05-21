@@ -65,10 +65,7 @@ exports.config = {
   mochaOpts: {
     ui: 'bdd',
     timeout: 120000,
-    retries: Number(process.env.MOCHA_RETRIES) || 0,
-    ...(process.env.HYBRID_TEST_FILTER_GREP
-      ? { grep: new RegExp(process.env.HYBRID_TEST_FILTER_GREP) }
-      : {})
+    retries: Number(process.env.MOCHA_RETRIES) || 0
   },
 
   reporters: [

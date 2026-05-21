@@ -31,7 +31,3 @@ last-run.log
 
 # Logs
 npm-debug.log*
-
-# Local test filter list (copy from test-filter.example.txt)
-test-filter.txt
-filter-verify-run.log

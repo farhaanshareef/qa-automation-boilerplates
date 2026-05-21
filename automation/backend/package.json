@@ -8,7 +8,6 @@
     "test:coverage": "node scripts/run-vitest.cjs --coverage",
     "testrail:import": "node scripts/testrail-import.cjs",
     "testrail:prune": "node scripts/testrail-prune.cjs",
-    "testrail:create-run": "node scripts/testrail-create-run.cjs",
     "testrail:execute": "node scripts/testrail-execute.cjs"
   },
   "devDependencies": {

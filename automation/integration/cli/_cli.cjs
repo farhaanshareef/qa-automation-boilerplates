@@ -16,10 +16,6 @@ function parseArgs(argv = process.argv.slice(2)) {
     } else if (arg === '--target') {
       out.flags.target = argv[i + 1];
       i += 1;
-    } else if (arg === '--test-filter') {
-      out.flags['test-filter'] = true;
-    } else if (arg === '--no-test-filter') {
-      out.flags['test-filter'] = false;
     } else if (arg.startsWith('--')) {
       const [key, value] = arg.slice(2).split('=');
       out.flags[key] = value === undefined ? true : value;

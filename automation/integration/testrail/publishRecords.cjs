@@ -15,6 +15,7 @@
 const TestRailClient = require('./client.cjs');
 const MappingStore = require('./mappingStore.cjs');
 const ResultPublisher = require('./resultPublisher.cjs');
+const RunCreator = require('./runCreator.cjs');
 const config = require('./config.cjs');
 const { asBool, trimmed } = require('../env/envLoader.cjs');
 const { extractAutomationIds } = require('../reporters/records.cjs');
@@ -49,10 +50,7 @@ async function publishRecords({ framework, records, log = silentLog() }) {
 
   const mappingStore = new MappingStore(cfg.mappingFile, cfg.runContextFile);
   const mapping = mappingStore.loadMapping();
-  const runContext = mappingStore.loadRunContext();
-  if (!runContext.runId) {
-    return { published: 0, skippedReason: `no run id in ${cfg.runContextFile}` };
-  }
+  let runContext = mappingStore.loadRunContext();
 
   const resultsByCaseId = new Map();
   const tcIdRegex = framework.tcIdRegexCompiled || /[A-Z]+-[A-Z]+-\d+/g;
@@ -86,6 +84,28 @@ async function publishRecords({ framework, records, log = silentLog() }) {
     username: cfg.username,
     password: cfg.password
   });
+
+  // Lazy run creation — if no upstream `testrail:create-run` ran (the new
+  // default), create a TestRail run on the fly containing exactly the cases
+  // that actually executed in this suite. The runContext is persisted so a
+  // re-publish (rare) finds the same run.
+  if (!runContext.runId) {
+    const caseIdsToInclude = [...resultsByCaseId.keys()];
+    const runCreator = new RunCreator({
+      client,
+      projectId: cfg.projectId,
+      mappingStore,
+      runName: cfg.runName,
+      environment: cfg.environment,
+      baseUrl: cfg.url
+    });
+    runContext = await runCreator.createRun(caseIdsToInclude, { label: framework.id });
+    log.info(
+      `Created TestRail run ${runContext.runId} (${caseIdsToInclude.length} case(s))` +
+        (runContext.runUrl ? ` — ${runContext.runUrl}` : '')
+    );
+  }
+
   const publisher = new ResultPublisher({ client, runId: runContext.runId });
   await publisher.publish([...resultsByCaseId.values()]);
 

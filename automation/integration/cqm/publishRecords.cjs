@@ -17,7 +17,6 @@ const direct = require('./directPublisher.cjs');
 const routing = require('./routing.cjs');
 const cqmDb = require('./cqmDb.cjs');
 const { trimmed, firstOf, asBool, WORKSPACE_ROOT } = require('../env/envLoader.cjs');
-const { filterRecordsForCqm, isActiveForCqm } = require('../testFilter.cjs');
 
 const FAILURE_REASON_HARD_LIMIT = 250;
 const FAILURE_REASON_LINE_LIMIT = 2;
@@ -133,20 +132,7 @@ async function publishOne({ framework, records, startTime, log = silentLog() }) 
     return { published: 0, skippedReason: 'no records collected' };
   }
 
-  let rowsForCqm = records;
-  if (isActiveForCqm()) {
-    const before = rowsForCqm.length;
-    rowsForCqm = filterRecordsForCqm(rowsForCqm, framework);
-    if (before !== rowsForCqm.length) {
-      log.info(
-        `Test filter — CQM counts use ${rowsForCqm.length} testcase(s) ` +
-          `(excluded ${before - rowsForCqm.length} not in filter).`
-      );
-    }
-    if (rowsForCqm.length === 0) {
-      return { published: 0, skippedReason: 'no records matched the active test filter' };
-    }
-  }
+  const rowsForCqm = records;
 
   const componentKey = resolveComponentKey(framework);
   if (!componentKey) {

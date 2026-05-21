@@ -53,12 +53,6 @@ function main() {
   }
 
   const vitestArgs = [vitestMjs, 'run', '--outputFile.junit', junitOut];
-  const filterGrep = process.env.HYBRID_TEST_FILTER_GREP;
-  if (filterGrep) {
-    vitestArgs.push('-t', filterGrep);
-    process.stderr.write(`  Vitest test filter: ${filterGrep}\n`);
-  }
-
   const vitestStatus = spawn(process.execPath, vitestArgs, env, layerRoot);
   const publishStatus = spawn(
     process.execPath,

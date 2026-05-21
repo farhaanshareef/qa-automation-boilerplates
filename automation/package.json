@@ -7,7 +7,6 @@
     "install:all": "node integration/cli/installAll.cjs",
     "test": "node integration/cli/execute.cjs --no-publish",
     "testrail:import": "node integration/cli/import.cjs",
-    "testrail:create-run": "node integration/cli/createRun.cjs",
     "testrail:execute": "node integration/cli/execute.cjs",
     "testrail:prune": "node integration/cli/prune.cjs",
     "cqm:smoke": "node integration/cli/cqmSmoke.cjs"

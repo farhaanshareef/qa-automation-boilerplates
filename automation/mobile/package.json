@@ -7,7 +7,6 @@
     "android": "wdio run wdio.android.conf.cjs",
     "ios": "wdio run wdio.ios.conf.cjs",
     "testrail:import": "node scripts/testrail-import.cjs",
-    "testrail:create-run": "node scripts/testrail-create-run.cjs",
     "testrail:execute": "node scripts/testrail-execute.cjs",
     "cqm:smoke": "node scripts/cqm-smoke-test.cjs",
     "cqm:lookup": "node scripts/cqm-component-lookup.cjs",

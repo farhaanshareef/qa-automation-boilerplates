@@ -28,7 +28,6 @@ const { spawnSync } = require('node:child_process');
 const { parseArgs, selectFrameworks, banner, step, spawnIn, asBoolEnv } = require('./_cli.cjs');
 const { load, loadForFramework, asBool } = require('../env/envLoader.cjs');
 const { resolveTarget, targetsForRun } = require('./mobileTarget.cjs');
-const testFilter = require('../testFilter.cjs');
 
 function runCli(scriptRelPath, extraArgs = []) {
   const cliEntry = path.join(__dirname, scriptRelPath);
@@ -58,31 +57,10 @@ function testRailSpawnEnv(extra = {}) {
   return env;
 }
 
-function runFramework(framework, { target, filter } = {}) {
+function runFramework(framework, { target } = {}) {
   loadForFramework(framework);
 
-  if (filter && filter.enabled) {
-    const ids = filter.idsForFramework(framework);
-    if (ids.length === 0) {
-      process.stderr.write(
-        `  ⊘ ${framework.id} skipped — no matching test case IDs in filter for this framework.\n`
-      );
-      return 0;
-    }
-  }
-
-  let filterEnv = {};
-  if (filter && filter.enabled) {
-    const subset = filter.idsForFramework(framework);
-    if (subset.length > 0) {
-      filterEnv = {
-        HYBRID_TEST_FILTER_ENABLED: 'true',
-        HYBRID_TEST_FILTER_IDS: subset.join(','),
-        HYBRID_TEST_FILTER_GREP: filter.grepPatternFor(framework)
-      };
-    }
-  }
-  const env = testRailSpawnEnv(filterEnv);
+  const env = testRailSpawnEnv();
 
   if (framework.runner === 'vitest') {
     return spawnVitest(framework, env);
@@ -91,7 +69,7 @@ function runFramework(framework, { target, filter } = {}) {
     return spawnPlaywright(framework, env);
   }
   if (framework.runner === 'wdio') {
-    return spawnWdio(framework, env, target, filter);
+    return spawnWdio(framework, env, target);
   }
   throw new Error(`Unknown runner "${framework.runner}" for ${framework.id}.`);
 }
@@ -112,26 +90,11 @@ function spawnVitest(framework, env) {
 
 function spawnPlaywright(framework, env) {
   const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-  const args = ['playwright', 'test'];
-  if (env.HYBRID_TEST_FILTER_GREP) {
-    args.push(`--grep=${env.HYBRID_TEST_FILTER_GREP}`);
-    process.stderr.write(`  Playwright grep: ${env.HYBRID_TEST_FILTER_GREP}\n`);
-  }
-  return spawnIn(framework, npx, args, env);
+  return spawnIn(framework, npx, ['playwright', 'test'], env);
 }
 
-function spawnWdio(framework, env, explicitTarget, filter) {
-  let target = resolveTarget(explicitTarget);
-  if (filter && filter.enabled) {
-    const subset = filter.idsForFramework(framework);
-    const narrowed = testFilter.mobileTargetForIds(subset);
-    if (narrowed) {
-      target = narrowed;
-      if (!explicitTarget || String(explicitTarget).toLowerCase() === 'auto') {
-        process.stderr.write(`  Mobile filter — target narrowed to ${target}\n`);
-      }
-    }
-  }
+function spawnWdio(framework, env, explicitTarget) {
+  const target = resolveTarget(explicitTarget);
   const targets = targetsForRun(target);
   process.stderr.write(`  Mobile target: ${target} → running ${targets.join(' + ')}\n`);
 
@@ -159,17 +122,7 @@ async function main() {
   const { selected, explicit } = selectFrameworks(args);
   const skipPublish = Boolean(args.flags['no-publish']);
   const skipImport = Boolean(args.flags['no-import']);
-  const skipCreateRun = Boolean(args.flags['no-create-run']);
   const target = args.flags.target;
-
-  let filterOverrides;
-  if (args.flags['test-filter'] === true) filterOverrides = { enabled: true };
-  else if (args.flags['test-filter'] === false) filterOverrides = { enabled: false };
-
-  const filter = testFilter.resolve(filterOverrides);
-  if (filter.enabled) {
-    filter.logSummary();
-  }
 
   banner(
     explicit
@@ -177,27 +130,25 @@ async function main() {
       : `TestRail execute — all frameworks (${selected.length}) hybrid run`
   );
 
+  // Step 1 — sync manual cases to TestRail so each test's TC-ID has a
+  // numeric case_id mapped in caseMapping.json before tests run. Lazy run
+  // creation (in publishRecords.cjs) reads that mapping at end-of-suite.
   if (!skipPublish && !skipImport) {
-    step('Step 1/3 — testrail:import');
+    step('Step 1/2 — testrail:import');
     const importArgs = explicit ? ['--framework', selected[0].id] : [];
     runCli('import.cjs', importArgs);
   }
 
-  if (!skipPublish && !skipCreateRun) {
-    step('Step 2/3 — testrail:create-run (grouped by project_id)');
-    const createArgs = explicit ? ['--framework', selected[0].id] : [];
-    if (filter.enabled) createArgs.push('--test-filter');
-    else if (args.flags['test-filter'] === false) createArgs.push('--no-test-filter');
-    runCli('createRun.cjs', createArgs);
-  }
-
-  step(`Step 3/3 — execute ${selected.length} framework(s)`);
+  // Step 2 — run each framework's full test suite. The TestRail run is
+  // created lazily by each reporter at end-of-suite, scoped to TC-IDs that
+  // actually executed. No upfront create-run; no test-filter.
+  step(`Step 2/2 — execute ${selected.length} framework(s)`);
   const failures = [];
   for (const fw of selected) {
     process.stderr.write(`\n────── ${fw.displayName} ──────\n`);
     let status;
     try {
-      status = runFramework(fw, { target, filter });
+      status = runFramework(fw, { target });
     } catch (err) {
       process.stderr.write(`  ✗ ${fw.id}: ${err.message}\n`);
       failures.push(fw.id);
