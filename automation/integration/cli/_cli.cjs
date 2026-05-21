@@ -60,11 +60,22 @@ function step(text) {
 // + Vite path resolution works (see Backend's run-vitest.cjs).
 function spawnIn(framework, command, args, extraEnv = {}) {
   const cwd = normalizeWindowsDriveLetter(framework.rootAbs);
-  const result = spawnSync(command, args, {
+  const isWin = process.platform === 'win32';
+  // On Windows with shell:true, Node passes the command line to cmd.exe
+  // verbatim and does NOT quote the command itself. If `command` is an
+  // absolute path containing spaces (typically `process.execPath` =
+  // "C:\Program Files\nodejs\node.exe"), cmd.exe sees:
+  //     C:\Program Files\nodejs\node.exe ...
+  // and tries to run `C:\Program` as a literal command, yielding
+  //     'C:\Program' is not recognized as an internal or external command.
+  // Quote it ourselves before handing off to the shell.
+  const finalCommand =
+    isWin && /\s/.test(command) && !/^".*"$/.test(command) ? `"${command}"` : command;
+  const result = spawnSync(finalCommand, args, {
     stdio: 'inherit',
     cwd,
     env: { ...process.env, ...extraEnv },
-    shell: process.platform === 'win32'
+    shell: isWin
   });
   if (result.error) {
     throw result.error;

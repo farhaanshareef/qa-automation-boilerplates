@@ -30,8 +30,8 @@ export class ReqresClient {
     return this.request('DELETE', `/api/users/${userId}`);
   }
 
-  listResources() {
-    return this.request('GET', '/api/unknown');
+  listResources(params = {}) {
+    return this.request('GET', '/api/unknown', { query: params });
   }
 
   getResource(resourceId) {

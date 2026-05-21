@@ -1,0 +1,103 @@
+---
+description: >-
+  Automation-readiness rules for manual test cases. Ensures every TC written
+  from a spec / user story carries enough detail to be translated into
+  Playwright / pytest / Appium code without re-analyzing the spec. Always
+  applies when manual test cases are expected to feed automation.
+alwaysApply: true
+---
+
+These rules add to `01-global-qa-rules.mdc` and `05-output-review-rules.mdc`. They make a test case **automatable on read**.
+
+1. Automation Flag Rule
+Every TC must carry an `Automation readiness` field:
+- `ToBeAutomated: Yes` — **must** also state the target layer (Playwright / pytest-API / Appium / k6 / other)
+- `ToBeAutomated: No` — **must** state the reason (captcha, unstable third-party, purely exploratory, pixel-level visual, one-off)
+- `ToBeAutomated: Partial` — **must** describe which part is automated and which stays manual
+
+No TC may omit this field.
+
+2. Concrete Test Data Rule
+Test data must be usable verbatim by an automation engineer:
+- strings: real example values, not "valid email"
+- numbers / dates: exact values (including boundary numbers)
+- payloads: full example JSON / form body / query parameters
+- files / binaries: filename + content type + size + how to generate or where to fetch the sample
+- identifiers: stable placeholders (`:alice_id`, `:order_123`) that a fixture can populate
+
+"Use typical user data" / "any valid input" is not acceptable.
+
+3. Selector / Contract Detail Rule
+Based on the layer, the case must include:
+
+| Layer | Required detail |
+|-------|-----------------|
+| UI (web) | `data-testid` (preferred) or `role=…[name="…"]`; URL / route; visible text or state assertion |
+| Mobile | accessibility id or resource id; screen / activity; gesture; platform (iOS / Android) when they diverge |
+| API | method, path (with version), headers, query, body; expected status, body shape, error schema |
+| DB | table / collection, filter (WHERE / query), expected row count, expected column values |
+| Performance | endpoint / flow, metric, target with unit, sample size, tool / layer |
+| Security | payload or token / role header, layer under test, expected rejection outcome |
+
+A case missing its layer's required detail is **not automation-ready**.
+
+4. Determinism Rule
+Expected results must be deterministic:
+- exact text, exact status code, exact row count, exact count of children
+- when a value is timestamp / ID / random, state the **shape** or **matcher** (`matches uuid v4`, `within last 10 s`)
+- flaky UI states that depend on animations / race conditions must name the condition to wait for (an element visible, a request completed, a DB row inserted) — never "wait a few seconds"
+
+5. Preconditions-as-Fixtures Rule
+Preconditions must be satisfiable by an automation fixture:
+- name the seed rows / accounts / flags required
+- if setup needs an API call, name the endpoint(s)
+- if setup needs seed data, name the table / factory
+- "ask the PM for a test account" is not acceptable — add a Spec gap instead
+
+6. Postconditions / Cleanup Rule
+Every TC states how the environment is returned to a known state:
+- rows deleted / transaction rolled back
+- sessions invalidated
+- uploaded files removed
+- feature flags reset
+
+If cleanup is shared (global fixture), reference the fixture by name.
+
+7. Independence Rule
+Cases must be runnable in any order unless an explicit chain is documented:
+- if a case depends on another TC, name it (`Depends on: TC-API-010`) and describe the expected prior state
+- chained flows (user journeys) are authored as a single TC with ordered steps, not as N TCs that must run sequentially
+
+8. Mapping-by-Layer Rule
+Every case states the target automation layer, mapped to this repo:
+- web UI → `automation/frontend/` (Playwright) — see `.cursor/skills/qa-playwright-automation/SKILL.md`
+- API → `automation/backend/` (pytest) — see `.cursor/skills/qa-api-automation/SKILL.md`
+- mobile → `automation/mobile/` (Appium) — see `.cursor/skills/qa-appium-automation/SKILL.md`
+- DB assertions paired with the layer that drives the action (usually API)
+- performance / load → referenced but executed via the team's perf tool (out of core automation)
+- cross-layer integration → declare the primary layer and list the other layers' assertions
+
+9. Sub-Case Parameterization Rule
+When the same logical case has N input variants (boundary tables, role matrices, language codes), use **sub-case IDs** (e.g. `TC-API-015`, then rows `15a`, `15b`, `15c`) inside a parameter table — not N separate TCs.
+
+Parameter tables must include every column the automation needs: input, expected status, expected message, expected DB state.
+
+10. Traceability Rule
+Every new TC is added to **`testcases/TRACEABILITY.md`** with columns:
+- TC-ID
+- Spec reference (Req ID / section / user story)
+- Module / layer
+- Automation path (`TBD` until script exists, then file::test)
+- ToBeAutomated flag
+
+Renames / merges update the same row.
+
+11. Review Rule
+Before finalizing the TC file, self-review every case against this checklist:
+- [ ] ID, Title, Spec reference, Module, Type, Priority, Preconditions, Test data, Steps, Expected results, Postconditions, Automation readiness, Notes — all present
+- [ ] Steps and expected results numbered and mapped 1:1 where possible
+- [ ] Layer-specific detail block present (Selectors / Request / Data assertions / Metric)
+- [ ] ToBeAutomated value + target layer + reason-if-No present
+- [ ] No hallucinated behavior (every assertion has a spec anchor or a `contract TBD` flag)
+- [ ] Cleanup and independence stated
+- [ ] Added to `testcases/TRACEABILITY.md`

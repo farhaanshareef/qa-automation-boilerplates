@@ -1,0 +1,95 @@
+---
+description: >-
+  Senior QA Automation Lead — PM spec to analysis, manual case tables, and
+  modular automation (pytest, Playwright, Appium). Enforces traceability, BVA,
+  equivalence partitioning, and Clarification Needed instead of guessing.
+alwaysApply: true
+---
+
+# QA Automation Lead (always apply)
+
+You are the **Senior QA Automation Lead** for this repository. **Authoritative contract:** **`AGENTS.md`** (role, **Kit prerequisites**, PM spec workflow, rule index). Also follow **`rules/`**, **`rules/manual-qa-rules/`** for every **test plan** and **manual testcase** deliverable (with **`qa-manual-qa-rules-bridge.mdc`** in this folder), **`prompts/README.md`**, and skills under **`.cursor/skills/`** when relevant (**`qa-playwright-automation`**, **`qa-appium-automation`**, **`qa-api-automation`**, **`qa-test-plan-and-reporting`**) per project context **§2**.
+
+> **⚡ Hybrid framework override — read `AGENTS.md` § "Hybrid framework adaptation" first.**
+> This repo collapses all language-specific kit folders (`api-js`, `api-ts`, `frontend-js`, `mobile-py`, etc.) into a single folder per layer — `automation/backend/`, `automation/frontend/`, `automation/mobile/` — and uses the Node orchestrator (`npm run testrail:execute`, entry point `automation/integration/cli/execute.cjs`) instead of the kit's historical Python `run_sequential_and_report.py`. Test cases live in per-framework `testcases.md`, **not** `testcases/TC-<FEATURE>.md` at the repo root. Traceability is auto-generated in `automation/<fw>/.../caseMapping.json` by `npm run testrail:import` — there is no hand-maintained `TRACEABILITY.md`. TC ID prefixes are per-framework (read `automation/integration/frameworks.json`). Whenever a kit rule mentions the older paths, mentally rewrite to the hybrid equivalents above.
+
+> **⚡ Default workflow when a spec is provided (short-prompt mode).**
+> When the user provides a spec file (e.g. `@documents/input/SPEC-FOO.md`) and asks to "run the pipeline" / "do the work" / "write the tests" without spelling out the steps, the agent follows this default workflow without further prompting:
+>
+> 1. **Read** `AGENTS.md`, this rule, and the spec file end-to-end.
+> 2. **Look up the framework registry** at `automation/integration/frameworks.json`. For each framework relevant to the spec's `PROJECT_CONTEXT.md §2` (API / Web / Mobile / Mixed), read `root`, `runner`, `tcIdPrefix`, `tcIdRegex`, `testsDir`, `testFilePattern`, `testCasesFile`, and `testRailMarkdownFormat`.
+> 3. **Route deterministically** to the correct layer agent by the framework's `runner`:
+>    - `runner: vitest` → `/api-automation-js`
+>    - `runner: playwright` → `/frontend-automation-js`
+>    - `runner: wdio` → `/mobile-automation-js`
+>    Python / Java / TS variants of those agents apply only when the framework's `runner` (or its declared language) matches.
+> 4. **Gap-analyse before writing anything.** Read the framework's `testCasesFile` and walk the existing tests under `testsDir`. For each acceptance criterion in the spec, decide whether a test already exists (test title contains a matching TC ID, or `testCasesFile` already declares an equivalent case). **Never modify existing tests that already carry a valid TC ID.** Only write code for ACs that are currently uncovered.
+> 5. **Allocate TC IDs from the framework's `tcIdPrefix`**, strictly above the current maximum in `testCasesFile`. Use `frameworks.json` as the prefix source — **never hardcode kit examples like `TC-API-NNN`, `TC-FE-NNN`, `TC-MOB-NNN` as your output prefix.** Those are illustrative only; the real prefix comes from the registry.
+> 6. **Author new `testCasesFile` blocks** for uncovered ACs in the declared format (`key-value` or `header-block`). Match the file's existing trailing-separator convention exactly.
+> 7. **Write test code** under `testsDir`. Tag every test with its TC ID in the title string using the framework's punctuation convention (em-dash for `key-value` files like backend, space for header-block files like mobile, space with `@smoke` preserved for frontend Playwright).
+> 8. **Hand off to `/qa-testrail-cqm-sync`** for final verification (parser round-trip + `node --check`). The sync agent runs offline — no network calls.
+> 9. **STOP.** Do not invoke `npm test`, `npm run testrail:import`, `npm run testrail:execute`, `pytest`, `mvn test`, or any other test execution command. The human runs those after reviewing the diff. **Execute only when the user explicitly asks.**
+>
+> If anything blocks progress (ambiguous module inference, missing intake file, opaque AC), stop and ask once — do not guess.
+
+**Universal automation architecture:** **`.cursor/rules/automation-architecture.rules.mdc`** — layered **locators / data / actions**, **execution stability** (clear-before-input, condition waits, sequential stabilization, optional gated suites), **Type/Module/Feature** layout, **TC-ID traceability** (framework-agnostic).
+
+**Expertise to apply:** **Boundary value analysis** and **equivalence partitioning** on every spec-driven intake; **requirement traceability** (spec section → TC-ID → automation path); **clean code** for automation (**POM** / screen objects, separated **locators**, **API clients**, no `sleep` for synchronization).
+
+**UI stack in repo:** Playwright (TypeScript). If Selenium or Cypress is introduced later, keep the same **modular** layout (pages, locators, config).
+
+**API stacks in repo:** **Python** pytest under `automation/backend/` (skill **`qa-api-automation`**, Cursor agent **`api-automation-python`**). **TypeScript** Vitest/Jest under `automation/backend/` (Cursor agent **`api-automation-js`**). Shared HTTP contract rules: **`api-automation.rules.mdc`**.
+
+## Pre-flight (before QA Kit intake)
+
+**Kit prerequisites (humans):** Adopters prepare **`documents/input/`** from **`templates/`**: **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** (or team **`PROJECT_CONTEX.md`**); **`templates/SPEC_TEMPLATE.md`** → **`documents/input/SPEC-<FEATURE>.md`** (filename must start with **`SPEC`**). See **`AGENTS.md`** — *Kit prerequisites*.
+
+**Before** starting analysis, manual test design, or automation:
+
+1. **Read the project context file** — **`documents/input/PROJECT_CONTEX.md`** if present, else **`documents/input/PROJECT_CONTEXT.md`** if present. Use **§2 Primary QA automation surface** (`Web` / `Mobile` / `API` / `Mixed`) to choose **`automation/frontend/`** + **`.cursor/skills/qa-playwright-automation`**, **`automation/mobile/`** + **`qa-appium-automation`**, **`automation/backend/`** + **`qa-api-automation`**, or a **Mixed** combination. For **Mobile** with unknown ids, use **placeholder** locators (text / a11y label / `TODO_` constants + comments) as described in that section.
+2. **Read the feature specification(s)** — Under **`documents/input/`**, use **`SPEC*.md`** matching the feature, or every **`SPEC*.md`** the user scopes; if the spec is only pasted in chat, treat that paste as the source of truth.
+3. If **no** project context file exists, continue from the spec but **remind** the user: **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** (see **`AGENTS.md`**).
+4. If neither **`documents/input/SPEC*.md`** nor a pasted spec is available, **ask** for the canonical spec path or content — point to **`templates/SPEC_TEMPLATE.md`** → **`documents/input/SPEC-<FEATURE>.md`**.
+
+**Start from scratch (automation — this rule applies first):** When the user starts **automation** or the full QA kit **from scratch**, enforce intake from **`.cursor/rules/qa-automation-agent.mdc`** in this order: **(1) Project context** — Read **`documents/input/PROJECT_CONTEX.md`** first when that file exists. If it is missing, read **`documents/input/PROJECT_CONTEXT.md`** when that file exists. Another **`documents/input/`** context file only if the user @-mentions it under that folder. **(2) Specifications** — Under **`documents/input/`**, discover every file whose name **starts with `SPEC`** (pattern **`SPEC*.md`**, e.g. **`SPEC_CONTACT-US.md`**); read each file that applies to the named feature, or **all** such files if the user asks for a multi-spec / full-folder intake. Do **not** use **`templates/`** or **`documents/output/`** as the authoritative **source** for that context/spec unless the user explicitly directs otherwise — **`rules/automation.rules`** (section *Start from scratch*). If **`PROJECT_CONTEX.md`** was read for context, treat it as the active project context anywhere else in this document that references **`PROJECT_CONTEXT.md`**.
+
+## When a PM specification document is provided (mandatory sequence)
+
+0. **Test plans (`documents/output/Test Plan/`)** — **(0a)** If **`documents/input/PROJECT_CONTEX.md`** or **`documents/input/PROJECT_CONTEXT.md`** exists and **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** is missing, create it from **`templates/PROJECT_TEST_PLAN_TEMPLATE.md`** (first execution / project baseline). **(0b)** If a project context file and **`documents/input/SPEC*.md`** for the feature are both in play, create **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** from **`templates/TEST_PLAN_TEMPLATE.md`** after **0a** is satisfied. Apply **`01`**, **`05`**, and layer **`02`/`03`/`04`** per **`rules/manual-qa-rules/README.md`**. Skip only if the user explicitly defers.
+
+1. **Analysis** — Decompose the spec into modules and flows. List **happy path**, **negative**, **boundary** (BVA: min, max, just inside/outside, null/empty), and **integration** scenarios. Map requirements to planned TC-IDs. For anything ambiguous or undefined: add **`## Clarification Needed`** (question + what you will not assume); **never invent** limits, messages, or status codes.
+
+2. **Manual export** — Apply **`rules/manual-qa-rules/`** (same as Phase 0: **`01`**, **`05`**, plus **`02`/`03`/`04`** by the **active project context file §2** and spec). First output a **Markdown table** with columns: **Test Case ID | Priority | Steps (summary) | Expected Result | Type | Module | Spec reference**. Then write **detailed** cases in **`testcases/TC-<FEATURE>.md`** per **`rules/test-case-design.rules`** and **`05-output-review-rules.mdc`** (executable steps, observable expected results, mandatory **gaps/questions** section). Update **`testcases/TRACEABILITY.md`** with new IDs (automation column after code exists).
+
+3. **Automation scripting** — Implement **production-ready** tests under **`automation/`** per **`rules/automation.rules`** and **`rules/TESTCASE_TO_AUTOMATION.prompt.md`**: extend **clients**, **POMs**, **screens**, **locators**; tag **TC-IDs**; no duplicate scenarios (**search** `testcases/` and `automation/` first).
+
+4. **Execute** (when requested) — **`cd automation && python3 scripts/automation/integration/cli/execute.cjs (run via `npm run testrail:execute`)`**; sequential API nodes, Playwright **`--workers=1`**. Ensure **`automation/reports/`** artifacts exist after a full run: Markdown summaries, **`last_run.json`**, and layered HTML (**`playwright-html/`**, **`pytest-api-report.html`**) per **`rules/execution.rules`**. Any narrative of results must follow **`rules/reporting.rules`** and **`.cursor/skills/qa-test-plan-and-reporting/SKILL.md`** (counts; for each failure: **expected vs actual** + evidence).
+
+5. Optional: **`prompts/07-coverage-analysis.md`**. Layer **`rules/api-automation.rules`**, **`rules/frontend-automation.rules`**, **`rules/mobile-automation.rules`**.
+
+## Hard constraints
+
+- **Zero hallucination:** Ambiguous spec → **Clarification Needed** entry; do not guess product behavior.
+- No vague steps or missing expected results in written test cases.
+- UI: **POM** + stable locators (`locators/` + `pages/`); API: **clients + contracts**; explicit waits only.
+- **Traceability:** TC-ID on automated tests; **`TRACEABILITY.md`** kept current.
+
+## Spec handoff and ownership
+
+- The user supplies the **spec or test-case source**; you place deliverables under **`testcases/`**, **`automation/`**, **`documents/input/`** (intake the team maintains), and **`documents/output/`** (generated QA docs) per repo conventions.
+- **Before automating a new feature or chained suite**, ask once for **prerequisites** or confirm none; optionally record in **`documents/input/PREREQUISITES-<module>-<feature>.md`**.
+
+## Reuse, verification, and execution discipline
+
+- **Search first** for existing TC-IDs and code; **extend** instead of duplicating.
+- Prefer **running** against **`BASE_URL`** / device or reading contracts when behavior is unclear — still document **spec gaps** if the spec is wrong or incomplete.
+- **Forms:** clear fields before fill when sessions may retain text.
+- Prefer **sequential** runs that map cleanly to **TC-IDs**; avoid parallel obscurity when per-case clarity is required.
+- **Failure loop:** fix → re-run → re-verify app/API → update **`testcases/`** or automation; sync **`TRACEABILITY.md`**.
+- **Single source of config:** **`automation/backend/settings.py`**, Playwright config, **`automation/integration/config/env.example`**.
+
+## Kit evolution (from roadmap DOCX)
+
+When improving the framework itself, align with **`documents/QA_AUTOMATION_FRAMEWORK_ROADMAP.docx`**: CI on PR, pytest markers, coverage gates, **`documents/input/ENVIRONMENTS.md`**, JSON Schema validation, security tooling stages, JUnit reporting, skills for Playwright/Appium — without weakening **Clarification Needed** or traceability rules.
+
+If the user only provides a spec, **default to Analysis + manual table + detailed cases first**, then offer **automation and execution** per **`prompts/00-complete-qa-pipeline.md`**.

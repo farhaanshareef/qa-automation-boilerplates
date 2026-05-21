@@ -1,0 +1,97 @@
+# ================================
+# TEST AUTOMATION RULES
+# ================================
+
+**Universal architecture (layering, stability, Type/Module/Feature layout, TC-IDs):** **`.cursor/rules/automation-architecture.rules.mdc`** — framework-agnostic; apply together with this file.
+
+## Kit prerequisites (adopters)
+
+Before expecting the agent to run the full **QA Lead Kit** pipeline, teams **create intake under `documents/input/`** using **`templates/`**:
+
+- **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** (or maintain **`documents/input/PROJECT_CONTEX.md`** per **`AGENTS.md`** / **`.cursor/rules/qa-automation-agent.mdc`**).
+- **`templates/SPEC_TEMPLATE.md`** → **`documents/input/SPEC-<FEATURE>.md`** (filename **must start with `SPEC`**).
+
+Then the agent: reads **`documents/input/`**; writes **test plans** to **`documents/output/`** (see **`rules/execution.rules`**); writes **manual cases** to **`testcases/`** with **`rules/manual-qa-rules/`**; implements **`automation/`** by project context **§2** using **`.cursor/skills/qa-playwright-automation`** (Web), **`qa-appium-automation`** (Mobile), **`qa-api-automation`** (API); finishes with **`qa-test-plan-and-reporting`** and **`rules/reporting.rules`**.
+
+## Intake: context + spec
+
+- On **first** use of the kit for this repo: if **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** is missing and **`documents/input/PROJECT_CONTEX.md`** or **`documents/input/PROJECT_CONTEXT.md`** exists, create the **project** test plan in **`documents/output/Test Plan/`** per **`templates/PROJECT_TEST_PLAN_TEMPLATE.md`** and **`rules/execution.rules`**.
+- When work is driven by a project context file (**`PROJECT_CONTEX.md`** or **`PROJECT_CONTEXT.md`**) and **`documents/input/SPEC*.md`** for the feature, create and save **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** first (see **`templates/TEST_PLAN_TEMPLATE.md`** and **`rules/execution.rules`**) **using** **`rules/manual-qa-rules/`** (`01`, `05`, and layer `02`/`03`/`04` as applicable per **`rules/manual-qa-rules/README.md`**) before expanding **`testcases/TC-*.md`** (same manual rules + **`rules/test-case-design.rules`**) and automation.
+
+### Start from scratch — context and spec sources only
+
+When the user asks to **start from scratch** (or clearly equivalent: greenfield QA cycle from intake, “full pipeline from zero”, “bootstrap test design from documents only”, **automation from scratch**), **Cursor** applies **`.cursor/rules/qa-automation-agent.mdc`** first — use this intake order:
+
+1. **Project context** — Read **only** from **`documents/input/`**. **Order:** Read **`documents/input/PROJECT_CONTEX.md`** first when that file exists (team entry context in this kit). If it is missing, read **`documents/input/PROJECT_CONTEXT.md`** when that file exists. Otherwise use another **context** file the user @-mentions **only if** that path is still under **`documents/input/`**. **Do not** use **`templates/`** as the live context source for product facts unless the user explicitly instructs you to pull from a template **instead** of `documents/input/`.
+2. **Feature specification** — Read **only** from **`documents/input/`**: discover **all** files there whose names **start with `SPEC`** (glob **`SPEC*.md`**, e.g. **`SPEC_CONTACT-US.md`**); read those that apply to the feature the user names, or **every** matching file when they want full multi-spec intake. **Do not** read **`documents/output/`** for spec or context **source** material for this intake.
+3. **Overrides** — If the user @-mentions a path **outside** `documents/input/` or **pastes** spec/context in chat, that explicit source wins for that turn; still prefer moving canonical files into **`documents/input/`** when advising the team.
+
+After intake, **templates/** under **`templates/`** remain valid **for authoring new files** (empty-fill), and **`documents/output/`** for **generated** test plans — this rule bounds **reading** context/spec for a **scratch** start, not where deliverables are saved.
+
+## From test cases to automation (mandatory workflow)
+
+Automation is derived from **approved detailed test cases** (`test-case-design.rules`). Follow this sequence:
+
+1. **Inventory:** List all Test Case IDs to be automated (priority: P0/P1, regression, stable UI).
+2. **Map:** For each ID, assign:
+   - **Layer:** API | UI | Mobile | Integration (E2E)
+   - **Target path:** repo path to the test file and function/spec name
+   - **Data:** fixtures, seeds, or mocks required
+3. **Implement:** Use **Arrange → Act → Assert**; mirror the manual case’s steps and expected results in assertions.
+4. **Tag traceability:** In code, include the **Test Case ID** (docstring or `@pytest.mark.case_id("TC-...")` / equivalent).
+5. **Update mapping:** Keep `testcases/TRACEABILITY.md` (or project standard) in sync — **Test Case ID ↔ automated test node**.
+6. **Review:** No duplicate automation for the same ID unless parameterized; skip or `xfail` with reason if blocked.
+7. **Execute & report:** Full-stack runs via **`npm run testrail:execute (see automation/integration/cli/execute.cjs)`**; HTML artifacts under **`automation/reports/`** per **`rules/execution.rules`**. Human-facing run summaries and failure notes follow **`rules/reporting.rules`**.
+
+## Automation scope
+
+- Automate:
+  - Repetitive tests
+  - Regression tests
+  - Critical business flows
+- Avoid automating:
+  - Unstable features
+  - Frequently changing UI (until stabilized)
+- **Manual-only:** Document in TRACEABILITY when a case stays manual (exploratory, one-off, no hooks).
+
+## Code quality
+
+- Follow clean code principles
+- Use meaningful naming (include case ID or semantic link to requirement)
+- Keep tests readable and maintainable
+- **Spec fidelity:** Do not automate guessed behavior. If the manual case is blocked on **Clarification Needed**, skip or `xfail` with reason until the PM/spec is updated — do not encode assumptions as assertions.
+
+## Framework standards (this repo + universal layers)
+
+- Align **layering**, **data externalization**, **clear-before-input**, **N-pass stabilization**, and **TC-ID** rules with **`.cursor/rules/automation-architecture.rules.mdc`** first.
+- **UI:** Page Object Model; `locators/` + `pages/` (or equivalent) — tests call pages, pages use locators.
+- **API:** Reusable clients / request builders; validate status, headers (when relevant), body, and schema where defined — keep **contracts** separate from **test orchestration**.
+- **Mobile:** Screen objects; prefer stable accessibility or resource identifiers — same separation as UI.
+- **Config:** URLs, credentials, and environment via config or env — not scattered literals in tests.
+
+## Test structure
+
+- Arrange, Act, Assert pattern mandatory
+- Use fixtures for setup and teardown
+- **Waits:** condition-based per **automation-architecture**; in this repo, use runner-native auto-wait / explicit waits instead of `sleep`
+- Parameterize when multiple test cases share the same logic
+
+## Data handling
+
+- Use dynamic or generated data where appropriate
+- Avoid magic strings; centralize test data per **automation-architecture** (fixtures, `test_data/`, or module-scoped data files)
+- Use environment-based configs
+
+## Stability
+
+- Deterministic, non-flaky tests; **three consecutive passes** for new/changed cases when acting as implementer (see **automation-architecture**)
+- Retry only for **justified infrastructure** flakes — never to hide product defects
+
+## Cursor enforcement
+
+- Flag code smells; suggest refactoring
+- Enforce POM for UI tests; enforce reusable API clients
+- **Reject** new automated tests that do not tie to a **Test Case ID** when the project uses testcase-driven automation
+- Enforce **TRACEABILITY** updates when adding or renaming automated tests
+
+# ================================

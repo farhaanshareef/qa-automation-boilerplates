@@ -1,0 +1,33 @@
+Proprietary License
+
+Copyright (c) 2026 VentureDive (Pvt) Ltd.
+
+All rights reserved.
+
+This software and its associated files (the "Software") are the proprietary
+and confidential property of VentureDive (Pvt) Ltd. and are licensed for
+internal use by VentureDive employees and authorized contractors only.
+
+No part of this Software may be:
+
+  1. Copied, redistributed, sublicensed, or transferred to any third party
+     outside of VentureDive (Pvt) Ltd. without prior written authorization
+     from the copyright holder.
+  2. Used to provide a service, training material, or product to any
+     third party without prior written authorization.
+  3. Modified or used as the basis of a derivative work distributed
+     outside of VentureDive (Pvt) Ltd.
+
+The Software is provided "AS IS", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose, and non-infringement. In no event shall
+the authors or copyright holders be liable for any claim, damages, or other
+liability arising from, out of, or in connection with the Software or the
+use or other dealings in the Software.
+
+Distribution mechanism: this license accompanies the Cursor plugin
+"qa-lead-kit" (see .cursor-plugin/plugin.json). It applies to every file
+shipped by that plugin (.cursor/agents/, .cursor/rules/, .cursor/skills/,
+prompts/, AGENTS.md) regardless of whether the plugin is installed via the
+VentureDive Team Marketplace, sideloaded from this repository, or cloned
+from the Bitbucket source.

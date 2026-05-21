@@ -30,7 +30,7 @@
       "id": "orangehrm",
       "aliases": ["fe", "frontend", "web", "playwright", "orangehrm-fe"],
       "displayName": "Frontend / OrangeHRM (Playwright)",
-      "root": "OrangeHRM-Automation",
+      "root": "frontend",
       "runner": "playwright",
       "testCommand": {
         "command": "npx",

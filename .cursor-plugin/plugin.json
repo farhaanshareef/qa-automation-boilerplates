@@ -1,0 +1,24 @@
+{
+  "name": "qa-lead-kit",
+  "version": "0.1.0",
+  "description": "Senior QA Automation Lead kit for Cursor — subagents, rules, skills, and prompts for spec-to-coverage QA work across API (pytest), Web (Playwright), and Mobile (Appium). Includes lifecycle and PR-review subagents per layer.",
+  "author": {
+    "name": "VentureDive QA Team"
+  },
+  "repository": "https://bitbucket.org/venturedive/qa-team-cursor-config",
+  "license": "UNLICENSED",
+  "keywords": [
+    "qa",
+    "automation",
+    "playwright",
+    "pytest",
+    "appium",
+    "test-automation",
+    "pr-review",
+    "traceability"
+  ],
+  "agents": ".cursor/agents/",
+  "rules": ".cursor/rules/",
+  "skills": ".cursor/skills/",
+  "commands": "prompts/"
+}

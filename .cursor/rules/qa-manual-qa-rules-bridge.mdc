@@ -1,0 +1,26 @@
+---
+description: >-
+  Binds test plan and manual testcase work to rules/manual-qa-rules (global,
+  output review, backend/frontend/mobile layers). Use with qa-automation-agent.
+alwaysApply: true
+---
+
+# Manual QA rules — kit binding
+
+**Kit flow:** Intake is prepared from **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`templates/SPEC_TEMPLATE.md`** into **`documents/input/`**; test plans land under **`documents/output/`** (especially **`documents/output/Test Plan/`**), manual suites under **`testcases/`**, per **`AGENTS.md`** — *Kit prerequisites*.
+
+When authoring **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`**, **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`**, or **`testcases/TC-*.md`** (Phase 0 / Phase B in **`AGENTS.md`**):
+
+1. **Read** **`.cursor/rules/manual-qa-rules/README.md`** and apply the listed `.mdc` files from **`.cursor/rules/manual-qa-rules/`** (not optional add-ons).
+2. **Always:** **`01-global-qa-rules.mdc`** + **`05-output-review-rules.mdc`** + **`09-automation-readiness-rules.mdc`** (source-bounded generation, traceability, scope gating, required TC fields, executable steps, mandatory gaps/questions section, and enough detail that every TC can be translated into Playwright / pytest / Appium code without re-reading the spec).
+3. **Layer (pick by spec + active project context §2 — `PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` — and by modules/NFRs the spec actually covers):**
+   - **`02-backend-qa-rules.mdc`** — API / backend in scope
+   - **`03-frontend-qa-rules.mdc`** — web / frontend in scope
+   - **`04-mobile-qa-rules.mdc`** — mobile in scope
+   - **`06-database-qa-rules.mdc`** — persistence / database in scope
+   - **`07-security-qa-rules.mdc`** — auth / PII / payments / documented security in scope
+   - **`08-performance-qa-rules.mdc`** — SLA / NFR / latency / throughput targets in scope
+4. **Coverage matrix required:** for every in-scope module, plan cases across **Positive / Negative / Boundary / Integration** (functional) × **UI / API / DB / Security / Performance** (technical) before writing any case; leave a cell blank only with a justification in the gaps section.
+5. **Also follow** **`.cursor/rules/test-case-design.rules.mdc`** and **`.cursor/rules/TESTCASE_FROM_SPEC.prompt.md`**, and use **`.cursor/skills/qa-manual-testcase-authoring/SKILL.md`** as the authoring skill for **`testcases/TC-*.md`**; resolve conflicts in favor of **stricter** no-assumption / traceability behavior.
+
+Do not skip the manual rules folder for "speed"; automation in **`automation/`** must still trace to manual cases produced under this binding.

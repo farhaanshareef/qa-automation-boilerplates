@@ -1,0 +1,95 @@
+---
+description: >-
+  Database / persistence manual QA rules — data integrity, state transitions,
+  constraints, audit trails. Apply when the spec or PROJECT_CONTEXT explicitly
+  puts a database or other persistent store in scope.
+alwaysApply: false
+---
+
+Apply these rules only when a database / persistent store is explicitly present in the spec (tables, collections, schemas, entities with lifecycle, or data-integrity acceptance criteria).
+
+1. Database Contract Rule
+Generate database test cases only from documented:
+- tables / collections
+- columns / fields and their types
+- constraints (NOT NULL, UNIQUE, FOREIGN KEY, CHECK)
+- indexes when they affect behavior
+- default values
+- state columns (status, deleted_at, …)
+- relationships and cascade rules
+- audit / event columns when documented
+
+Do not guess undocumented tables, columns, or constraints.
+
+2. Data Integrity Coverage Rule
+For each entity / write path in scope, include cases for:
+- successful create — row exists with expected column values
+- successful update — before vs after values
+- successful delete — hard vs soft per spec
+- constraint rejection — NOT NULL missing, UNIQUE conflict, FK target missing
+- type / length violations when the column has an explicit limit
+- default / computed columns populated as documented
+
+Each case must assert the actual row(s) using a concrete filter (WHERE / query) and expected column values, not "data saved correctly".
+
+3. State Transition Rule
+When an entity has a lifecycle (status, workflow, soft-delete):
+- cover every documented transition (A → B, B → C, …)
+- cover every documented rejection (B → A when forbidden)
+- assert the exact column value after each transition
+- include timestamp columns (`updated_at`, `deleted_at`, `restored_at`) only when the spec defines their behavior
+
+Do not invent intermediate states or transitions.
+
+4. Referential Integrity Rule
+For relationships in scope:
+- cover create with valid parent
+- cover create with missing / invalid parent (must fail)
+- cover parent delete when children exist — per cascade / restrict rule in the spec
+- cover orphan cleanup jobs only when documented
+
+5. Read-Path Rule
+For queries / list endpoints that the spec defines:
+- cover default ordering, pagination edges, filter parameters, and soft-deleted visibility (hidden vs shown)
+- assert row count and specific field values in the response
+- do not assume an ordering the spec does not state — mark as `contract TBD`
+
+6. Audit / Event Rule
+Audit logs, event rows, outbox entries, webhook queue inserts:
+- generate cases **only** when the spec documents that such a record is produced
+- assert the audit / event row with its documented columns (actor, action, target id, timestamp, payload shape)
+- do not assume observability the spec does not state
+
+7. Data Isolation Rule
+Keep DB cases focused on persistence behavior.
+- cross-layer flows (UI action → API call → DB row) belong in **Integration** cases, not in pure DB cases
+- DB cases assume the triggering call has already happened (precondition) and validate persistence
+
+8. Test-Data and Cleanup Rule
+Every DB case must declare:
+- **Preconditions** — required seed rows with stable identifiers
+- **Postconditions / cleanup** — rows created by the test must be removed or re-seed must be deterministic
+- concrete **primary keys or natural keys** used to find the rows under assertion
+
+Do not rely on "the only row in the table" — tests may run in any order.
+
+9. Security-Adjacent Data Rule
+PII / credential / token columns:
+- assert hashing / redaction only when the spec explicitly requires it
+- negative cases: plaintext password / full card number / raw token must **not** appear in the column
+- cross-reference `07-security-qa-rules.mdc` for data-exposure cases
+
+10. Performance-Adjacent Data Rule
+Query performance cases (pagination, large lists, index behavior):
+- generate only when an SLA or row-count threshold is documented
+- otherwise, flag as a spec gap — do not invent targets
+- cross-reference `08-performance-qa-rules.mdc`
+
+11. Automation Readiness Rule
+Every DB case must include enough detail for automation:
+- target **table / collection name**
+- **filter** expression (WHERE clause or query object)
+- **expected row count** and **expected column values** (or `absence` / `0 rows`)
+- whether the assertion runs against the **app DB** or a **read replica / analytics store**
+
+Cases that require raw SQL the automation layer cannot run must be marked `ToBeAutomated: No` with the reason.

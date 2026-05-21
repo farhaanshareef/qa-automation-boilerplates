@@ -1,0 +1,62 @@
+---
+description: >-
+  Backend / API manual QA rules — contracts, coverage, isolation. Apply when
+  backend or API scope is explicitly in the spec or PROJECT_CONTEXT.
+alwaysApply: false
+---
+
+Apply these rules only when backend/API scope is explicitly present.
+
+1. Backend Contract Rule
+Generate backend test cases only from documented:
+- endpoints
+- methods
+- request structures
+- response structures
+- authentication rules
+- permission rules
+- known validations
+- known error behavior
+
+Do not guess undocumented fields, codes, or payloads.
+
+2. API Coverage Rule
+Where applicable, include:
+- valid request scenarios
+- invalid request scenarios
+- required field validation
+- optional field behavior
+- boundary value behavior
+- authentication checks
+- authorization checks
+- status code validation
+- response body validation
+- error response validation
+
+3. Data Integrity Rule
+Validate expected backend outcomes only when supported by source artifacts.
+Do not assume:
+- DB changes
+- audit logs
+- event creation
+- background jobs
+unless explicitly documented.
+
+4. State Transition Rule
+If the backend flow includes lifecycle or state changes, generate cases per documented transition.
+Do not invent intermediate states.
+
+5. Backend Isolation Rule
+Keep backend cases focused on service/API behavior.
+Do not add frontend UI steps inside backend cases unless explicitly required by the source.
+
+6. Error Clarity Rule
+For backend negative scenarios, specify:
+- triggering condition
+- expected error behavior
+- expected response/result
+only if documented or directly inferable from the contract.
+
+7. Security-Scope Rule
+Only include auth/authz/security checks that are explicitly present in artifacts.
+Do not invent rate limits, encryption behavior, or abuse protections unless specified.

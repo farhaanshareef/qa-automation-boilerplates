@@ -1,0 +1,55 @@
+# ================================
+# TEST STRATEGY RULES
+# ================================
+
+## Objective
+
+Ensure **complete, risk-based**, and **specification-aligned** test coverage across **all modules** in scope, including **positive**, **negative**, **boundary**, and **integration** levels.
+
+**QA Kit alignment:** Scope and levels follow **`documents/input/`** specs (**`SPEC*.md`**) and the active project context (**`templates/PROJECT_CONTEXT_TEMPLATE.md`** → intake); test plans and strategy documents are saved under **`documents/output/`**; manual cases under **`testcases/`** per **`AGENTS.md`** and **`rules/manual-qa-rules/`**.
+
+## Feature and module scope
+
+- Every feature must have a **defined test scope** before implementation (derived from the spec).
+- **Module decomposition:** Identify every **logical module** the spec implies (e.g. presentation/UI, API, services, persistence, messaging, third-party, mobile, ops).
+- For each module in scope, define which **test levels** apply: **positive**, **negative**, **boundary**, **integration** (see `test-case-design.rules`).
+
+## Coverage requirements
+
+- **Critical paths:** target high coverage (e.g. >80% of critical scenarios — adjust per org policy)
+- **Secondary paths:** covered per risk priority
+- **Edge cases:** mandatory where limits, thresholds, or boundaries exist in the spec
+- **Negative scenarios:** mandatory — invalid input, security, error handling, failure modes
+- **Integration points:** **must** be tested where the spec describes **APIs, databases, queues, third parties, or multi-step workflows**
+- **Missing scenarios** in the spec must be **flagged** (ambiguity, undefined error behavior, missing NFRs)
+
+## Test levels (align with test case types)
+
+| Level | Typical focus |
+|-------|----------------|
+| **Positive** | Happy paths, valid data, success criteria |
+| **Negative** | Errors, rejection, security, invalid state |
+| **Boundary** | Limits, min/max, empty/full, pagination, time boundaries |
+| **Integration** | E2E flows, contract between modules, real or sandbox dependencies |
+
+## Non-functional considerations
+
+Where the spec or architecture implies them, include:
+
+- Performance (latency, load targets)
+- Security (authn/z, injection, data exposure)
+- Reliability (retries, timeouts, partial failure)
+- Usability / accessibility (when UI is in scope)
+
+## Risk-based testing
+
+- Prioritize by **business impact**, **user frequency**, **failure impact**
+- High-risk areas: **more depth**, **more negative and boundary cases**, **integration tests**
+
+## Cursor enforcement
+
+- Always map scenarios to **spec sections** and **modules**
+- Suggest **missing** positive, negative, boundary, or integration cases
+- Highlight **uncovered** flows and **integration gaps** between components
+
+# ================================

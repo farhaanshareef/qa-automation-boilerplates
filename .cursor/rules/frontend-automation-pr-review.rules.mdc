@@ -1,0 +1,146 @@
+---
+description: >-
+  Rules for reviewing frontend (Playwright TypeScript) automation pull requests
+  against this kit's standards. Source-bounded (no invented requirements,
+  no guessed coverage), cites frontend-automation.rules + secrets-and-env.rules
+  + automation-architecture + sonar-cloud + manual-qa-rules/05 for traceability
+  and gaps/questions discipline. Produces a single Markdown deliverable under
+  documents/output/PR Review/<PR-ID>_FRONTEND_PR_REVIEW.md with Blocking
+  Issues, Improvements, Stability Suggestions, and an Approval
+  Recommendation. Use with the qa-frontend-automation-pr-review skill and
+  prompts/11-frontend-automation-pr-review.md.
+---
+
+# ================================
+# FRONTEND AUTOMATION PR REVIEW RULES
+# ================================
+
+## Scope
+
+Applies whenever the agent is asked to **review a pull request that adds or modifies frontend / UI automation code under `automation/frontend/`** (Playwright TypeScript per this kit). Output is a single Markdown deliverable per PR under **`documents/output/PR Review/<PR-ID>_FRONTEND_PR_REVIEW.md`**.
+
+This rule is the **review** counterpart to the **authoring** rules. It does **not** redefine what a Playwright spec, Page Object, or locator should look like — it enforces the existing rules against an incoming diff and reports violations.
+
+**Authoritative companions (do not duplicate; defer):**
+
+- **`AGENTS.md`** — kit prerequisites, intake from `documents/input/`, output to `documents/output/`, TC-ID traceability.
+- **`.cursor/rules/frontend-automation.rules.mdc`** — *what* UI tests must do (POM, locator strategy, explicit waits, assertions, navigation, forms, error handling). The reviewer enforces this end-to-end.
+- **`.cursor/skills/qa-playwright-automation/SKILL.md`** — the *how-to* the PR is supposed to follow (locators in `locators/`, POMs in `pages/`, no raw locators in specs, no `sleep`, TC-IDs in titles or docstrings, `.env` accessor only).
+- **`.cursor/rules/automation-architecture.rules.mdc`** — layered **locators / data / actions / tests**, **clear-before-input**, **condition-based waits**, **N-pass stabilization**, **Type/Module/Feature** layout, **TC-FE-* / TC-WEB-*** traceability.
+- **`.cursor/rules/secrets-and-env.rules.mdc`** — every credential, token, API key, **base URL** lives in `.env`, read through the typed accessor in `automation/frontend/utils/env.ts`. The reviewer treats violations as **Blocking**.
+- **`.cursor/rules/sonar-cloud.rules.mdc`** — clean-code, coverage targets (`pages/`, `locators/`, `utils/` ≥ 80% on new code), duplication < 3%, no broad `catch (e)`, no bare `console.log`, no `any`.
+- **`.cursor/rules/reporting.rules.mdc`** — the deliverable's tone for the *Approval Recommendation* and any cited failures (totals + expected vs actual + evidence: trace.zip, screenshot, video).
+- **`.cursor/rules/manual-qa-rules/05-output-review-rules.mdc`** — mandatory **Gaps / Clarification Needed** closing section.
+- **`testcases/TRACEABILITY.md`** — every new or renamed spec in the diff must show up here, in the same PR.
+
+## 1. Inputs the agent must collect before starting
+
+The review is invalid without **all four**:
+
+| # | Input | How it gets supplied | Behavior if missing |
+|---|---|---|---|
+| 1 | **PR identity** | PR number / URL (e.g. `gh pr view 123`), branch name, author, target branch | **Ask once, list missing, stop.** Do not guess which PR. |
+| 2 | **Diff scope** | `git diff <base>...<head>` for the PR, or the GitHub diff URL, or pasted diff. Must include every file touched, not just `*.spec.ts`. | Stop and ask. Reviewing only specs when locators / POMs / `playwright.config.ts` / `utils/env.ts` also changed produces a false-clean result. |
+| 3 | **Linked spec / TC-IDs** | `documents/input/SPEC-<FEATURE>.md` and the `testcases/TC-FE-*.md` / `TC-WEB-*.md` rows the PR claims to implement | If missing, the reviewer can still grade locator strategy / waits / secrets / duplication, but **must** flag *coverage* findings as `Confidence: Low` and ask for the spec in the **Clarification Needed** section. |
+| 4 | **Active project context** | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `AGENTS.md`) | If missing, proceed but record in the deliverable that responsive / cross-browser expectations and the §2 surface could not be cross-checked. |
+
+The agent **must** read the diff itself (not summaries) and **must** open the touched files at HEAD to see them in context. Reviewing a one-line spec patch in isolation is forbidden — the locator file, the page object method it calls, the fixture in `tests/fixtures/`, and `playwright.config.ts` all live in different files and must be cross-referenced.
+
+## 2. Output deliverable
+
+**Path:** `documents/output/PR Review/<PR-ID>_FRONTEND_PR_REVIEW.md`
+
+`<PR-ID>` is the PR number padded to at least three digits (e.g. `PR-0123_FRONTEND_PR_REVIEW.md`) — stable across re-reviews of the same PR. If a prior review file exists, **rename it** to `<PR-ID>_FRONTEND_PR_REVIEW_<YYYY-MM-DD>.md` before writing the new one (no silent overwrites).
+
+**Required sections, in order:**
+
+1. **Header** — PR number + URL, branch (head → base), author, reviewer (`agent` + model), date, commit SHA reviewed, files changed (count + grouped by layer: `tests/` / `pages/` / `locators/` / `fixtures/` / `utils/` / `playwright.config.ts` / `tests/fixtures/baseTest.ts` / `.env.example` / `TRACEABILITY.md` / other), linked TC-FE-* / TC-WEB-* IDs, linked SPEC files, browsers / projects exercised by the diff.
+2. **Blocking Issues** — table + bullet expansion. Each row: **Issue ID** `FPR-<PR>-NNN`, **Category** (Locator Strategy / POM / Wait Handling / Assertions / Reusability / Hardcoded Data / Stability / Framework Standards / Naming / Duplication / Coverage / Reporting & Logging / Cleanup / Performance / Security / Traceability), **Severity** = `Blocker`, **Confidence** (High / Medium / Low), **File::line(s)**, **Cited rule** (e.g. `secrets-and-env.rules §1a`, `frontend-automation.rules *Wait Handling*`), **Expected vs Actual** (one sentence each — mandatory), **Suggested fix** (concrete, addressed to the PR author).
+3. **Improvements** — same row shape as section 2, with **Severity** = `Major`. Issues that don't block merge but materially weaken the suite (POM bypass with raw locators in one spec, missing `await expect(locator).toBeVisible()` before action, broad `catch (e)`, deep duplication across two specs, brittle `:nth-child` selector that still works today).
+4. **Stability Suggestions** — same row shape, **Severity** = `Minor`. Polish (clearer test names, parametrize a 3-case copy, replace `page.waitForTimeout` with `expect.poll` or `waitFor`, add a `data-testid` request to the product team for a fragile text selector, move repeated setup into a fixture).
+5. **Coverage Map** — table of every screen / journey touched in the PR × the categories from `qa-playwright-automation` and the kit's `manual-qa-rules/03-frontend-qa-rules.mdc`: **Happy / Validation / Edge case / UI state changes / Navigation / Responsive (when in scope) / Cross-browser (when in scope)**. Mark each cell `Covered (test_…)`, `Missing`, `N/A — reason`. A PR that adds a journey spec without at least one validation + one error-state case **must** appear here.
+6. **Traceability Check** — list each TC-FE-* / TC-WEB-* id touched and whether `testcases/TRACEABILITY.md` was updated in the same PR (`Yes` / `No — Blocker`).
+7. **Run / Sonar Evidence** — what the reviewer was able to confirm: Playwright HTML report (`playwright-report/`, `automation/frontend/playwright-html/`), CI run, trace.zip / screenshot / video paths for any failure, Sonar gate status (if available), or a `Could not verify — reason` line. Per `reporting.rules`: totals (passed / failed / flaky / skipped), and for each failure the **expected vs actual** + the artifact path.
+8. **Clarification Needed** — mandatory closing section per `manual-qa-rules/05-output-review-rules.mdc` §5: **Missing Information / Ambiguities / Blocked or Untestable / Assumptions Avoided / Clarification Questions**. Sub-sections may legitimately be empty (`None`), but the section itself must exist.
+9. **Approval Recommendation** — exactly one of:
+   - **Approve** — zero Blocker, zero Major, no missing TRACEABILITY rows, run evidence is green (no failures, no flaky retries on changed tests).
+   - **Approve with comments** — zero Blocker, ≤ 3 Major *and* every Major has a clear suggested fix, run evidence is green or one flaky retry was needed and the fix is documented.
+   - **Request changes** — any Blocker, **or** > 3 Major, **or** missing TRACEABILITY rows, **or** run evidence missing for changed specs, **or** Sonar quality-gate red on changed files, **or** any new test failed in the latest run for a reason traceable to the diff.
+   - **Block** — any Blocker in **Hardcoded Data**, **Security**, or **Wait Handling** (sleep used as the only sync mechanism on a new test) categories; or a new spec that has no assertions; or a new spec that disables Playwright retries by silencing failed waits with `try / catch`.
+
+   The recommendation line must be one sentence followed by a one-paragraph rationale citing the issue IDs that drove it.
+
+A review without sections 1, 2, 8, 9 is **not** done.
+
+## 3. Source-bound rules (cite `manual-qa-rules/01`)
+
+1. **Every finding must cite a file::line and a rule.** `"this looks brittle"` is not a finding — it must point to **`frontend-automation.rules`**, **`secrets-and-env.rules`**, **`automation-architecture.rules`**, **`sonar-cloud.rules`**, or `qa-playwright-automation/SKILL.md`.
+2. **Never invent missing requirements.** If the spec is silent on whether the form should show an inline error or a toast, log a *Clarification Question*, do not raise a Major for "missing inline error case".
+3. **Never approve coverage gaps inferred from the spec.** If the spec lists "show validation error when email empty" and the PR only asserts the happy path, that is `Blocker: Missing validation coverage` (cite `frontend-automation.rules` *Test Coverage* + `manual-qa-rules/03-frontend-qa-rules.mdc`).
+4. **Never grade specs the agent did not read.** If the diff is large and only part was reviewed, say so in *Clarification Needed* and lower the recommendation by one tier.
+5. **Never accept a "demo / placeholder" credential as a fallback.** Inline literal credential or base URL → automatic **Blocker** (cite `secrets-and-env.rules` §1 / §1a). The fix must be `.env` + `utils/env.ts` accessor.
+6. **Never accept `page.waitForTimeout(...)`, `setTimeout`, `sleep`, or fixed waits as the only synchronization** for a test step that depends on UI / network state. Even a single occurrence in a new spec is a **Blocker** (cite `frontend-automation.rules` *Wait Handling*).
+
+## 4. The 14 review dimensions (every PR is graded against these)
+
+These mirror the user-supplied review checklist and are mapped to this kit's authoritative rules so each finding is enforceable and citable.
+
+| # | Dimension | What to check (file pointers) | If violated |
+|---|---|---|---|
+| 1 | **Locator Strategy** | Prefer `getByRole(name)`, `getByTestId(...)`, `getByLabel(...)`. Avoid brittle XPath (no absolute `/html/body/...`, no positional `[3]/[5]`). No `:nth-child`, `:nth-of-type`, or index-based selectors unless the element is genuinely positional. Avoid text-only selectors for content that is i18n-translated or product-edited. Locators live in `automation/frontend/locators/<module>.ts`, exported as a single object — **no raw locators in `tests/*.spec.ts`**. Cite `frontend-automation.rules` *Locator Strategy* + `qa-playwright-automation` *Patterns in this kit*. | Raw locator literal in a spec → **Blocker**. Absolute / positional XPath → **Major**. Text-only selector for translated content → **Major**. |
+| 2 | **Page Object Model** | One Page Object per screen / panel in `automation/frontend/pages/<Screen>Page.ts`. Constructor takes `page`; methods are user-meaningful (`fillLogin`, `submitAndWaitForDashboard`, `expectErrorBannerVisible`). Page methods do **not** assert on internals; tests do the final assertion or call an `expect*` helper. Cite `frontend-automation.rules` *Framework Standards* + `automation-architecture.rules` §1. | Spec calls `page.locator(...)` / `page.click(...)` directly bypassing a POM → **Blocker** (when a POM exists for that screen) or **Major** (when no POM exists yet — fix is to create one). |
+| 3 | **Wait Handling** | Use `await expect(locator).toBeVisible()`, `toHaveText()`, `toHaveURL()` (auto-retrying), `await page.waitForResponse(...)` / `waitForLoadState('networkidle')` where appropriate. **No** `page.waitForTimeout(N)`, `await new Promise(r => setTimeout(r, N))`, `sleep(...)`, or arbitrary `setTimeout`. Cite `frontend-automation.rules` *Wait Handling* + `automation-architecture.rules` §2. | Any `waitForTimeout` / `setTimeout` as primary sync in a new test → **Blocker**. Acceptable only with a one-line comment naming the *condition* it replaces and why it could not be expressed (e.g. "waiting for a third-party widget that does not expose a stable observable"). |
+| 4 | **Assertion Coverage** | Every test asserts (a) at least one **observable user outcome** (text, visibility, state, URL) and (b) any **error / empty / loading / disabled** state the spec defines. Validation specs assert the **error message string** (not just that an error region appeared). Navigation specs assert the destination URL pattern + a landing-page invariant. No "trust the click" tests. Cite `frontend-automation.rules` *Assertions* + `manual-qa-rules/03-frontend-qa-rules.mdc`. | Test with zero `expect(...)` → **Blocker**. Test that asserts only that a click did not throw → **Major**. Validation test missing the error-text assertion → **Major**. |
+| 5 | **Reusability** | Common multi-step flows (login, set up a user, dismiss a modal) live as **fixtures** in `automation/frontend/tests/fixtures/baseTest.ts` (or per-feature fixtures), or as helpers in `automation/frontend/utils/`. POM methods compose those helpers. Cite `automation-architecture.rules` §1 + `qa-playwright-automation` *Patterns*. | Login flow re-implemented in ≥ 2 specs → **Major**. Reusable helper inlined into a spec because "it's just two lines" → **Minor** (with a Suggestion to extract). |
+| 6 | **Hardcoded Data** | No literal credentials, tokens, base URLs (`https?://…`), test-account passwords, or environment-specific IDs in any tracked file. No static unique payloads where the spec implies uniqueness (email, username, sku) — must use a factory / Faker. Cite `secrets-and-env.rules` §1 / §1a + `sonar-cloud.rules` §3. | Any literal secret or base URL → **Blocker** (zero-tolerance, drives **Block** recommendation). Static unique-field payloads → **Major**. |
+| 7 | **Test Stability** | No flaky logic in the diff: no retries that hide assertion failures, no `try / catch` around a Playwright action that swallows the error and continues. Selectors resolve uniquely (or use `.first()` / `.nth()` *with* a comment justifying the pick). When the spec or rule asks for it, run the changed test ≥ 3 times and report the result in §7. Cite `automation-architecture.rules` §2 (N-pass stabilization). | `try { … } catch { /* ignore */ }` around a Playwright action → **Blocker**. Use of `test.retry()` to mask a real bug → **Major**. Selector that matches multiple elements without `.first()` reasoning → **Major**. |
+| 8 | **Framework Standards** | Playwright API used as designed: `await expect(...)` (not Chai-style), `test.beforeEach` for per-test setup, `test.use({ storageState: ... })` for auth, `test.step(...)` for narrating long flows. Reusable fixtures in `tests/fixtures/`. `playwright.config.ts` reads `baseURL`, `use.actionTimeout`, `use.navigationTimeout`, `use.trace`, `use.screenshot`, `use.video` from typed config — no inline literal `https://…`, no inline literal timeouts where the kit defines a constants module. Cite `frontend-automation.rules` *Framework Standards* + `qa-playwright-automation` *playwright.config.ts*. | Plain `expect(value).toBe(...)` on a Playwright `Locator` instead of `await expect(locator).toHaveText(...)` → **Major**. Inline `https://…` in `playwright.config.ts` → **Blocker** (covered by dim 6 too). |
+| 9 | **Naming Standards** | Spec test names: `TC-FE-NNN @smoke <intent>` or `WEB-<MODULE>-NNN <intent>` matching the TC-ID in `testcases/`. Page-object methods: verb-first (`openLogin`, `submitForm`, `expectDashboardLoaded`). Locator object names: noun (`LoginLocators.usernameInput`, not `LoginLocators.input1`). Files: kebab-case under `tests/<module>/<feature>.spec.ts`; PascalCase under `pages/`. Cite `automation-architecture.rules` §3. | Generic test name (`test('test 1', …)`) → **Minor**. Missing TC-ID in title or docstring → **Major** (breaks traceability). Locator named `el2` / `btn3` → **Minor**. |
+| 10 | **Code Duplication** | Sonar threshold: < 3% duplicated lines on **new** code. Same multi-step setup repeated in ≥ 2 specs → extract to a fixture or POM method. Same locator string repeated in ≥ 2 places → move to `locators/`. Cite `sonar-cloud.rules` §1 #6 + `automation-architecture.rules` §1. | Verbatim copy-pasted block (≥ ~6 lines) across ≥ 2 specs → **Major**. Verbatim selector literal across ≥ 2 files → **Major** (also covered by dim 1). |
+| 11 | **Test Coverage** | Per screen / journey touched: **Happy + Validation + Edge case + UI state changes + Navigation** rows in the *Coverage Map*. Add **Responsive** when project context §2 calls it out (mobile / tablet breakpoints) and **Cross-browser** when the kit's `playwright.config.ts` exercises Firefox / WebKit. Forms include valid + invalid + boundary inputs and clear-before-fill behavior. Cite `frontend-automation.rules` *Test Coverage* + `manual-qa-rules/03-frontend-qa-rules.mdc`. | Missing validation case for any new form spec → **Blocker**. Missing error / empty state for any new data-driven screen → **Blocker**. Missing responsive variant when §2 says responsive is in scope → **Major**. |
+| 12 | **Reporting and Logging** | Failures must capture a Playwright **trace** (`use.trace: 'on-first-retry'` or `'retain-on-failure'`), **screenshot** (`only-on-failure`), and **video** (`retain-on-failure`). Logs go through a structured channel (`test.info().attach(...)`, `test.info().annotations`, or a kit logger) — **no `console.log(...)` in tracked source**. Sensitive headers / credentials redacted before they would land in a trace, screenshot file name, or attachment. Cite `reporting.rules` + `secrets-and-env.rules` §4 + `sonar-cloud.rules` §3 #8. | New spec with `console.log(...)` left in → **Major**. `playwright.config.ts` change that turns trace / screenshot / video off → **Blocker**. Unredacted secret in a captured trace → **Blocker**. |
+| 13 | **Cleanup Validation** | Tests are independent: no order dependence, no shared mutable state, no leftover seeded data. Use `test.afterEach` / fixture teardown for cleanup; `test.use({ storageState: ... })` instead of mutating a shared session. Files / uploaded assets removed; users created via API teardown when an API is available. Cite `automation-architecture.rules` §2 + `qa-playwright-automation`. | New spec that depends on the order of another → **Blocker**. Missing teardown for created data when the API exposes a delete → **Major**. |
+| 14 | **Performance** | No unnecessary `page.goto(...)` chains where one would suffice. No repeated login when a `storageState` fixture is available. No `await page.waitForTimeout(...)` inflating run time (also caught by dim 3). No setup that re-creates the same fixture data per-test when a `worker` or `session`-scoped fixture would do. Cite `automation-architecture.rules` §2 + `qa-playwright-automation` *Patterns*. | Repeated full login on every test in a file when a fixture exists → **Major**. Pointless extra navigation that doubles the test runtime → **Minor**. |
+
+## 5. Output discipline
+
+- **Blocking findings first.** Section 2 always precedes section 3, and rows in each section are sorted by **Confidence** (High → Medium → Low) within their severity band.
+- **Stable issue IDs** (`FPR-<PR>-NNN`, zero-padded to three digits) so re-reviews of the same PR can track which findings remain open vs newly introduced.
+- **Mandatory `Expected vs Actual`** on every row in sections 2–4. One sentence each.
+- **Concrete, role-addressed suggested fixes.** "Move literal `https://opensource-demo.orangehrmlive.com` from `playwright.config.ts:18` into `automation/frontend/.env` as `E2E_BASE_URL`, expose it via `automation/frontend/utils/env.ts::baseUrl()`, and reference `process.env.E2E_BASE_URL` only inside the accessor."
+- **No tokens, no `.env` contents, no signed URLs** in the deliverable. Even when quoting a violating line, redact the value with `<redacted: 32-char token>`.
+- **No code generation in the review file.** The deliverable points to the fix; it does not patch it. Patches go in a follow-up commit.
+- **TC-ID coverage map is mandatory** when the PR adds or modifies any spec under `automation/frontend/tests/`.
+
+## 6. Cursor enforcement
+
+When generating, editing, or reviewing a frontend-automation PR-review deliverable, the agent must:
+
+1. **Refuse** to start the review without all four inputs in §1. Ask once, list which are missing, stop.
+2. **Refuse** to grade the PR from a summary or commit message alone — must read the diff and open the touched files at HEAD.
+3. **Refuse** to mark *Approve* when any **Blocker** is present, when **TRACEABILITY.md** is not updated alongside new specs, or when no run / Sonar evidence is available for changed specs (use *Approve with comments* + a `Could not verify` line in section 7 instead).
+4. **Refuse** to omit the **Clarification Needed** section, even on a "clean" review.
+5. **Refuse** to invent missing acceptance criteria or coverage requirements — log under *Clarification Needed* instead of as a Blocker / Major.
+6. **Add** the deliverable under `documents/output/PR Review/` and **never** overwrite a prior review without renaming the older file with a date suffix (e.g. `<PR-ID>_FRONTEND_PR_REVIEW_2026-04-29.md`).
+7. **Flag** any Blocker in **Hardcoded Data**, **Security**, or **Wait Handling (sleep-only sync)** categories as driving the **Block** recommendation, regardless of how many Major / Minor exist.
+8. **Surface** that approved fixes should be re-reviewed via the same prompt against the new commit SHA — the deliverable's stable `FPR-<PR>-NNN` IDs make resolution trackable.
+9. **Cross-check** the PR against `.cursor/rules/sonar-cloud.rules.mdc` quality gate (§1) and report any Sonar-mappable findings (broad `catch (e)`, `console.log`, duplication, missing coverage on new POM / utils, `any` types) under the same dimension table; do not duplicate the Sonar bot's output verbatim.
+10. **Never** post the deliverable as the PR comment automatically — the user decides what to share. The agent's job ends with the file written and the recommendation printed in chat.
+
+## 7. Won't do
+
+- ❌ Approve a PR with any literal credential, token, API key, password, or system-under-test base URL anywhere in the diff (`secrets-and-env.rules` §1 / §1a — zero tolerance).
+- ❌ Approve a PR with `page.waitForTimeout` / `sleep` / `setTimeout` as the only synchronization on a new test (`frontend-automation.rules` *Wait Handling* — drives **Block**).
+- ❌ Approve a PR that adds specs without updating `testcases/TRACEABILITY.md` in the same change (`automation-architecture.rules` §4).
+- ❌ Approve a PR that adds a new screen / form spec without at least one validation + one error-state case (`frontend-automation.rules` *Test Coverage* + `manual-qa-rules/03`).
+- ❌ Approve a PR that disables Playwright trace / screenshot / video on failure for changed specs.
+- ❌ Approve a PR with `try / catch { /* ignore */ }` around a Playwright action (silenced wait failure).
+- ❌ Accept `console.log(...)` or unredacted sensitive headers in tracked source / logs / traces.
+- ❌ Accept brittle absolute / positional XPath in a new locator file.
+- ❌ Generate the fix patch inside the review file — point at the location and rule, then stop.
+- ❌ Use the Sonar suppression mechanisms (`// NOSONAR`, `eslint-disable`) as a "fix" recommendation; the only acceptable fix is the code change.
+- ❌ Read base behavior from a screenshot / commit message / PR description when the diff is available — diff first.
+- ❌ Embed any secret, token, signed URL, or `.env` value in the deliverable.
+- ❌ Mark a finding *Resolved* in a re-review without a commit SHA + line that no longer matches the violation.
+
+# ================================

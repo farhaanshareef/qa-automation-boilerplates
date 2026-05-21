@@ -1,0 +1,61 @@
+---
+description: >-
+  Framework-agnostic automation architecture — layered locators/data/actions,
+  execution stability (N-pass, waits, clear-before-input), Type/Module/Feature
+  layout, TC-ID traceability. No vendor CLIs or project-specific paths.
+alwaysApply: true
+---
+
+# Universal automation architecture (framework-agnostic)
+
+These norms apply to **any** test stack (e.g. HTTP clients, browser drivers, mobile drivers). They define **layering**, **stable execution**, **predictable folder semantics**, and **traceability** without prescribing a single tool or repository path.
+
+## 1) Layered architecture — separate locators, data, and actions
+
+**Intent:** Changing a selector, URL fragment, or credential should not require editing every test file.
+
+| Layer | Holds | Rules |
+|-------|--------|--------|
+| **Selectors / contracts** | Locator maps, accessibility identifiers, API path templates, schema references | **Group by module and surface** (e.g. one screen or one API resource family per file). **Do not** mix unrelated surfaces in one file. **Do not** hardcode selectors or URLs in test bodies when this layer exists. |
+| **Test data** | Credentials, payloads, enums, factories | **Externalize** from orchestration: dedicated data modules, fixtures, or files. Organize by **module** and **feature** like selectors. |
+| **Interaction layer** | “Page”, “screen”, or “client” objects — actions built from selectors + data | **One cohesive UI surface or API client per unit.** Multi-step flows reused across tests belong here (or in shared helpers), **not** copy-pasted in specs. |
+| **Tests** | **Orchestration + assertions** only | Call the interaction layer; use **Arrange → Act → Assert**; assert **observable** outcomes aligned to the manual case. |
+
+**Shared helpers (“utils”):** Generic patterns — **wait for a condition**, **clear then enter text**, **bounded retry for infrastructure only** — live in helpers with **parameters**, not embedded constants for a specific screen.
+
+## 2) Execution stability
+
+- **Condition-based waits:** Prefer waits tied to **ready states** (element ready, request completed, stable UI) supported by your runner. **Avoid fixed sleeps** unless unavoidable; if used, add a **brief comment** explaining why a condition-based wait is not available.
+- **Clear before input:** For inputs that may retain state (especially **auth and forms**), **clear or reset** fields before entering new values so runs do not **append** or reuse **stale** text.
+- **Stabilization runs (N-pass):** After **new** or **materially changed** automation for a case, run and fix until **three consecutive successful runs** for that case, **or** until the team’s documented policy sets a different gate. If the environment blocks this, record the limitation.
+- **Sequential verification while stabilizing:** Prefer **one case (or shard) at a time** so pass/fail maps cleanly to a **single TC-ID**. Wider parallelism is acceptable **after** stabilization and where policy allows.
+- **Optional chained suites:** Multi-case scripts are allowed **after** included cases are stable **or** prerequisites are written down. **Document** order and which **TC-ID** each segment represents; failures must remain attributable to a segment.
+
+## 3) Folder hierarchy and naming — Type / Module / Feature
+
+Organize automated assets so navigation follows **test level → product module → feature or surface**.
+
+- **`{Type}`** — e.g. Smoke, Sanity, Regression, Integration (match project taxonomy).
+- **`{Module}`** — product area or bounded context.
+- **`{Feature}`** — user journey, screen group, or API feature under that module.
+
+Map this pattern to the repository’s real tree (`tests/`, `e2e/`, `specs/`, etc.) using the project’s **existing** naming convention (kebab-case, snake_case, or PascalCase) **consistently**.
+
+## 4) Traceability — TC-ID mapping
+
+- Each automated test must reference the **same Test Case ID** as **`testcases/`** and **`TRACEABILITY.md`** (via title, marker, annotation, docstring, or tag — whatever the stack supports).
+- **No duplicate** automation for the same **TC-ID** unless **parameterized** variants are explicit.
+- **Update** traceability in the **same change** as new or renamed automated tests.
+
+## 5) Reuse and prerequisites
+
+- **Search** for existing locators, clients, data, and tests before adding files.
+- **Before** a new feature area, confirm **prerequisites** once (accounts, seed data, environments, flags); record per project convention (e.g. **`documents/input/PREREQUISITES-*.md`**).
+
+## Cursor enforcement
+
+- Reject tests that **inline** selectors or base URLs when a central locator or client layer exists for that module.
+- Flag missing **TC-ID** linkage when the project is testcase-driven.
+- Suggest helper extraction when the **same multi-step sequence** appears in more than one test without parameterization.
+
+# ================================

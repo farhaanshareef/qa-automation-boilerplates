@@ -12,6 +12,15 @@ export const PATCH_USER_PAYLOAD = {
   job: 'zion resident'
 };
 
+export const PATCH_USER_MULTI_FIELD_PAYLOAD = {
+  name: 'morpheus',
+  job: 'freed mind'
+};
+
+export const PATCH_USER_EMPTY_PAYLOAD = {};
+
+export const USER_ATTRIBUTE_KEYS = ['name', 'job'];
+
 export const REGISTER_VALID = {
   email: 'eve.holt@reqres.in',
   password: 'pistol'

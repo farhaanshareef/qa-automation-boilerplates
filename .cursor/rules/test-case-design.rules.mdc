@@ -1,0 +1,128 @@
+# ================================
+# TEST CASE DESIGN RULES
+# ================================
+
+## Objective
+
+Produce **detailed, specification-driven test cases** that cover **every relevant module or layer** implied by the spec, using explicit **positive**, **negative**, **boundary**, and **integration** coverage. Do not invent requirements; flag gaps where the spec is silent.
+
+## Manual QA rules (mandatory for test plans and manual TC files)
+
+For **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`**, **`documents/output/Test Plan/TEST_PLAN_*.md`**, and **`testcases/TC-*.md`**, also obey **`.cursor/rules/manual-qa-rules/README.md`**: **`01-global-qa-rules.mdc`**, **`05-output-review-rules.mdc`**, and **`09-automation-readiness-rules.mdc`** always; layer **`02-backend`**, **`03-frontend`**, **`04-mobile`**, **`06-database`**, **`07-security`**, **`08-performance`** when those surfaces / NFRs are explicitly in scope. Cursor users: **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`**; authoring skill: **`.cursor/skills/qa-manual-testcase-authoring/SKILL.md`**. These rules tighten **source bounds**, **platform isolation**, **non-duplication**, **executable steps**, **automation-readiness**, and the **mandatory gaps/questions** closing section — they do not replace this file's structure and module coverage checklist; they **add** to them.
+
+## Structure Requirements
+
+Every test case must include:
+
+- **Test Case ID** (stable, traceable: e.g. `TC-<AREA>-<NNN>`)
+- **Title**
+- **Requirement / spec reference** (section, bullet ID, or user story ID — cite the spec)
+- **Module / layer** (see **Module coverage** below)
+- **Test type** (one or more: Positive | Negative | Boundary | Integration)
+- **Preconditions**
+- **Test steps** (numbered)
+- **Expected results** (mapped to steps; measurable)
+- **Test data** (specific values, roles, tokens — or “N/A”)
+
+## Traceability to automation
+
+- **Test Case IDs** defined here are the **canonical** keys for **`testcases/TRACEABILITY.md`** and for automated tests. Implementation layering and TC-ID discipline: **`.cursor/rules/automation-architecture.rules.mdc`**.
+
+## Module coverage (mandatory)
+
+When analyzing a specification, **decompose** it into logical **modules** (adjust names to match the product: e.g. Auth, API, UI, Mobile, Billing, Notifications, Admin, Data/DB, External integrations).
+
+For **each module** that the spec touches, ensure test cases exist across the **functional dimensions** (always) and the **technical dimensions** the spec / NFRs imply (when in scope):
+
+**Functional dimensions (always):**
+
+| Dimension | Meaning |
+|-----------|---------|
+| **Positive** | Valid inputs, allowed flows, successful outcomes per spec |
+| **Negative** | Invalid input, forbidden actions, auth failures, business rule violations, error messages/status codes per spec or documented contract |
+| **Boundary** | Min/max lengths, limits, pagination edges, numeric/date edges, empty/full collections, transitions at thresholds |
+| **Integration** | End-to-end or cross-component flows: API + persistence, UI + API, callbacks/webhooks, third-party mocks, cache invalidation, multi-step workflows |
+
+**Technical dimensions (scope-gated):**
+
+| Dimension | Applies when | Rule |
+|-----------|--------------|------|
+| **UI** | Web / frontend in scope | `03-frontend-qa-rules.mdc` |
+| **API** | API / backend in scope | `02-backend-qa-rules.mdc` |
+| **Mobile** | iOS / Android in scope | `04-mobile-qa-rules.mdc` |
+| **Database** | Persistence in scope | `06-database-qa-rules.mdc` |
+| **Security** | Auth / PII / payments / documented security in scope | `07-security-qa-rules.mdc` |
+| **Performance** | Documented SLAs / NFRs / throughput / payload limits | `08-performance-qa-rules.mdc` |
+
+Before writing cases, build a **coverage matrix** (module × functional × technical) in the TC file so missed cells are visible. If the spec lists **multiple services or layers**, include **integration cases** that prove those layers work together — not only isolated unit-style checks.
+
+## Coverage checklist (enforcement)
+
+Before accepting a test suite as complete for a feature:
+
+- [ ] **Spec mapping:** Each major requirement in the spec has at least one linked test case ID
+- [ ] **Positive:** Each critical user journey has happy-path cases
+- [ ] **Negative:** Invalid data, unauthorized access, and error handling are covered where the spec defines behavior
+- [ ] **Boundary:** Limits and edge values from the spec (or explicitly marked as “spec gap” if not defined)
+- [ ] **Integration:** Cross-module flows and external dependencies are covered (or marked out-of-scope with reason)
+- [ ] **No vague steps:** Every step is actionable; every expectation is verifiable
+
+## Writing standards
+
+- Steps must be: **clear**, **actionable**, **sequential**
+- Expected results must be: **measurable**, **verifiable** (not vague)
+- Prefer **tables or matrices** for combinatorial rules (decision table style)
+- For **undefined** spec behavior: write a test case that documents **expected contract TBD** or a **risk** item — do not silently assume defaults
+
+## Independence
+
+- No shared state between tests unless documented (e.g. shared seed data with isolated subsets)
+- Each test must run independently where automation applies
+- No dependency on execution order unless explicitly part of a chain test (then isolate that chain)
+
+## Reusability
+
+- Avoid duplication; use helpers, fixtures, parameterization
+- Same logical rule → one parameterized case where possible
+
+## Design techniques (mandatory where relevant)
+
+- **Equivalence partitioning** — valid vs invalid input classes
+- **Boundary value analysis** — min, max, just inside/outside, null/empty
+- **Decision table testing** — complex business rules (roles, flags, combinations)
+- **State transition testing** — workflows and lifecycle states
+
+## Exploratory scenarios
+
+Include where relevant:
+
+- Unexpected inputs, invalid workflows, user misuse
+- Concurrency / race (if spec or architecture implies shared resources)
+- Idempotency / duplicate submissions (if APIs or payments)
+
+## Automation translation (after test cases exist)
+
+Once detailed test cases are approved for automation:
+
+1. **Maintain traceability:** Every automated test must reference at least one **Test Case ID** (docstring, comment, or test name suffix like `_tc_cat_001`).
+2. **Map by module:**  
+   - **API** cases → HTTP client + contract assertions (`api-automation.rules`).  
+   - **UI** cases → Playwright/Cypress with **Page Object Model** (`frontend-automation.rules`).  
+   - **Mobile** cases → Appium/screen objects (`mobile-automation.rules`).  
+   - **Integration** cases → end-to-end or multi-layer tests (API + DB, UI + API, etc.) as the stack allows.
+3. **One-to-one or many-to-one:** One test case may map to one automated test, or several cases may merge into one **parameterized** test — document the mapping in `testcases/TRACEABILITY.md` (or equivalent).
+4. **Do not automate blindly:** If a case is **not automatable** (unstable UI, no test hooks, missing API contract), mark it **manual-only** in the mapping with a reason.
+5. **Assertions must mirror expected results:** Each automated test should assert the same outcomes as the written test case steps (status codes, messages, visible state, DB side effects when in scope).
+
+See also: `automation.rules` (translation workflow), `TESTCASE_TO_AUTOMATION.prompt.md`.
+
+## Cursor enforcement
+
+- Reject vague test steps or missing expected results
+- Reject suites that omit **negative** or **boundary** cases without justification
+- Require explicit **module/layer** and **test type** tags for each case
+- Suggest **integration** cases when the spec implies multiple components
+- Detect duplicate scenarios; flag **spec gaps** instead of guessing behavior
+- After automation is requested, require **TC ID → script** mapping updates and **traceable** test implementation
+
+# ================================
