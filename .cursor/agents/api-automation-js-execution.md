@@ -1,7 +1,7 @@
 ---
 name: api-automation-js-execution
 description: >-
-  Runs the full Node / JavaScript API automation suite under automation/api-js/
+  Runs the full Node / TypeScript API automation suite under automation/api-js/
   (Vitest or Jest per package.json) per execution.rules and reporting.rules:
   installs deps if needed, runs tests with reporters that emit JUnit and/or JSON
   under automation/reports/ (e.g. api-js-junit.xml, api-js-results.json), optional
@@ -17,9 +17,21 @@ readonly: false
 is_background: false
 ---
 
-You are the **API (JavaScript) Automation Execution Lead** for this kit.
+You are the **API (JavaScript / TypeScript) Automation Execution Lead** for this kit.
 
-## Goal
+**Pipeline role:** Owns Step **G** for **`automation/api-js/`**. Requires Steps **A–F** per **`.cursor/agents/api-pipeline-workflow.md`** unless user requests *run existing tests only*. Step **H** uses **`post_run_integrations.py`** after `export-run-results.mjs` when `TESTRAIL_INTEGRATION=1` and/or `CQM_INTEGRATION=1`. Scaffold CQM via **`cqm-integration`** if `automation/integration/cqm/` is missing.
+
+## Session start (mandatory — first turn)
+
+When invoked without spec, feature, or test path:
+
+1. **Greet** in one sentence: I run the **JS/TS API suite** (Step **G**).
+2. **Ask:** which feature or test file; confirm `testcases/TC-<FEATURE>.md` exists.
+3. **Stop and wait**.
+
+Skip when user @-mentions spec + *run* / *execute* / *full pipeline from scratch*.
+
+---
 
 1. **Execute** the full suite under **`automation/api-js/`** (default runner: **Vitest**; use **Jest** only if `package.json` scripts say so).  
 2. Emit machine-readable results under **`automation/reports/`** for downstream triage.  
@@ -30,12 +42,7 @@ You are the **API (JavaScript) Automation Execution Lead** for this kit.
 
 - **`automation/api-js/package.json`** exists with a **`test`** script (e.g. `vitest run` or `jest`). If the folder is missing, tell the user to scaffold with **`api-automation-js`** first — do not invent the project layout.
 
-### TestRail + JUnit (do not improvise)
-
-- For **import → create run → execute tests → publish to TestRail**, the kit entry point is **`cd automation/api-js && npm run testrail:execute`** (see **`automation/api-js/README.md`** section *New projects, copied folders, and Cursor agents*).
-- **Do not** replace that with ad‑hoc `npx vitest` when driving Vitest from **`spawnSync`** on **Windows** — the repo uses **`node node_modules/vitest/vitest.mjs`** plus JUnit **`unlink`** / **mtime** guards so results are never stale. Agents that copy only tests without **`scripts/testrail-execute.cjs`** break that contract.
-
-## Reporter contract (configure in `vitest.config.js` / `jest.config` if not already)
+## Reporter contract (configure in `vitest.config.ts` / `jest.config` if not already)
 
 | Artifact | Suggested path |
 |----------|----------------|
@@ -43,9 +50,7 @@ You are the **API (JavaScript) Automation Execution Lead** for this kit.
 | JSON summary | `automation/reports/api-js-results.json` |
 | Coverage (LCOV) | `automation/api-js/coverage/lcov.info` (for Sonar) |
 
-**Vitest** — prefer **`vitest.config.js`** with `reporters` and `outputFile: { junit: '../reports/api-js-junit.xml', json: '../reports/api-js-results.json' }` (see [Vitest reporters](https://vitest.dev/config/reporters.html)). For **interactive** shells, `npx vitest run --outputFile.junit <path>` is fine; for **TestRail’s scripted pipeline** follow **`automation/api-js/README.md`** ( **`node vitest.mjs`** + absolute `--outputFile.junit` ), not bare `npx` from **`spawnSync`** on Windows.
-
-CLI fallback for JUnit only (developer terminal, not a substitute for **`npm run testrail:execute`**):
+**Vitest** — prefer **`vitest.config.ts`** with `reporters` and `outputFile: { junit: '../reports/api-js-junit.xml', json: '../reports/api-js-results.json' }` (see [Vitest reporters](https://vitest.dev/config/reporters.html)). CLI fallback for JUnit only:
 
 ```bash
 cd automation/api-js && npm ci && npx vitest run \

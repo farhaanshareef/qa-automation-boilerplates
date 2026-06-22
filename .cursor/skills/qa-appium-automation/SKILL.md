@@ -10,7 +10,8 @@ description: >-
   Use when the user asks for Appium, Android/iOS UI automation, mobile smoke
   tests, TC-MOB-* coverage, RUN_APPIUM gating, mobile flakiness, gesture
   helpers, or when documents/input/PROJECT_CONTEXT.md §2 primary surface is
-  Mobile or Mixed with mobile.
+  Mobile or Mixed with mobile. Applies .cursor/rules/sonar-cloud.rules.mdc at
+  authoring (≥80% coverage on screens/gestures/utils, no print, no broad except).
 ---
 
 # Appium QA — this repository
@@ -56,6 +57,7 @@ Every mobile test the agent or a human writes here **must** honor these. Violati
 6. **Cover positive + negative + boundary** cases per `manual-qa-rules/01-global-qa-rules.mdc` §6. For every protected screen include an unauthenticated-access case; for every input include an invalid / boundary case.
 7. **Capture a screenshot + page source on failure** — `pytest_runtest_makereport` hook in `conftest.py` writing to `automation/reports/mobile/<TC-ID>__<phase>.png` and `.xml`. Strip headers like `Authorization` from any logged request before saving.
 8. **Run via the orchestrator** for full pipelines: `cd automation && python3 scripts/run_sequential_and_report.py` with `RUN_APPIUM=1`. Confirm `automation/reports/last_run.json` and the per-layer junit / pytest-html exist before handing off (see `execution.rules.mdc`).
+9. **Satisfy SonarCloud best practices at authoring** — every change under `automation/mobile/` must comply with **`.cursor/rules/sonar-cloud.rules.mdc`** before handoff (not only after CI fails). See **Sonar pre-handoff** below and **`.cursor/skills/sonar-cloud-skill/SKILL.md`** § *Mandatory clean-code skills*.
 
 ### WON'T DO
 
@@ -66,6 +68,30 @@ Every mobile test the agent or a human writes here **must** honor these. Violati
 - ❌ Catch broad `except Exception:` without re-raise / assertion — Sonar critical (`sonar-cloud.rules.mdc` §3 #7). Let pytest surface the real failure.
 - ❌ `print(...)` — use `logging.getLogger(__name__)`.
 - ❌ Wire Allure or any reporting tool not in this kit. The kit ships `pytest-html` + the orchestrator's Markdown summary in `automation/reports/`.
+- ❌ Ship Sonar violations — no `print`, no broad `except Exception:`, no hardcoded `APPIUM_URL` / app paths, no duplicated screen-object logic, no public helper without type hints, no unjustified `# NOSONAR`.
+
+## Sonar pre-handoff (every new or changed test)
+
+Before declaring mobile automation done:
+
+- [ ] Secrets & capabilities via `settings.py` + `.env.example` updated for new vars.
+- [ ] Screen objects / gestures / utils layered; `tests/` orchestrate only.
+- [ ] `logging.getLogger(__name__)` — not `print`; redact auth in failure artifacts.
+- [ ] No broad `except Exception:`; type hints on new public methods.
+- [ ] Extract duplication (3+ lines) into `screens/` / `gestures/` / `utils/`.
+- [ ] Coverage when support code changed:
+
+  ```bash
+  cd automation/mobile && RUN_APPIUM=0 pytest \
+    --cov=screens --cov=gestures \
+    --cov-report=term-missing \
+    --cov-report=xml:coverage.xml \
+    --junitxml=../reports/mobile-junit.xml
+  ```
+
+- [ ] TC-ID + `testcases/TRACEABILITY.md` in the same change.
+
+Gate failures on an existing PR → **`.cursor/skills/sonar-cloud-skill/SKILL.md`**.
 
 ## Driver fixture — canonical pattern
 

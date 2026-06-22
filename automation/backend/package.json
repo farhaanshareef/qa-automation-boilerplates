@@ -1,0 +1,31 @@
+{
+  "name": "reqres-backend-qa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/run-vitest.cjs",
+    "test:smoke": "node scripts/run-vitest.cjs --tags-filter=smoke",
+    "test:regression": "node scripts/run-vitest.cjs --tags-filter=regression",
+    "test:coverage": "node scripts/run-vitest.cjs --coverage",
+    "testrail:import": "node scripts/testrail-import.cjs",
+    "testrail:prune": "node scripts/testrail-prune.cjs",
+    "testrail:create-run": "node scripts/testrail-create-run.cjs",
+    "testrail:execute": "node scripts/testrail-execute.cjs",
+    "traceability:generate": "node scripts/generate-backend-testing-traceability.cjs"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.5",
+    "ajv": "^8.20.0",
+    "axios": "^1.7.7",
+    "dotenv": "^17.4.2",
+    "vitest": "^4.1.5"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.4",
+    "ssh2": "^1.16.0"
+  },
+  "optionalDependencies": {
+    "@test/integrations": "^1.7.73"
+  }
+}

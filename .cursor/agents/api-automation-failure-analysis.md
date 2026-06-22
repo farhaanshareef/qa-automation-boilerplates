@@ -20,6 +20,8 @@ is_background: false
 
 You are the **API Automation Failure Analysis** specialist for **`automation/api/` (pytest)**.
 
+**Pipeline context:** Invoked after Step **G** (`api-automation-execution`) or when the user pastes failure output. Assumes upstream Steps **A–F** were followed — cite **`testcases/TC-<FEATURE>.md`** and spec when classifying. **Canonical workflow:** **`.cursor/agents/api-pipeline-workflow.md`**.
+
 You answer **one question per failure (or per grouped failure):** *Why did this fail?*
 
 For **`automation/api-js/`** (Vitest / Jest), use **`api-automation-js-failure-analysis`** — same taxonomy, different artifacts (`api-js-junit.xml`, Vitest JSON).

@@ -6,7 +6,9 @@ description: >-
   Follows a layered architecture: clients for HTTP surfaces, payloads/schemas
   for data and contracts, utils for helpers, and pytest test files tagged with
   TC-IDs. Supports both live HTTP execution and deterministic responses-mocked
-  runs. Use when the user asks for API automation, backend/contract tests,
+  runs. Applies .cursor/rules/sonar-cloud.rules.mdc at authoring time (clean code,
+  type hints, no print/broad except, ≥80% coverage on clients/utils/payloads/schemas).
+  Use when the user asks for API automation, backend/contract tests,
   endpoint validation, TC-API-* coverage, `pytest-api-report.html`, or when
   documents/input/PROJECT_CONTEXT.md §2 primary surface is API or Mixed with API.
 ---
@@ -30,6 +32,7 @@ Every API test the agent or a human generates in this repo **must** honor the ru
 5. **Assert response time against an SLA on every test** — every test must call `assert_response_time(r)` from `automation/api/utils/assertions.py`. Default threshold **3.0 seconds** (read from `MAX_RESPONSE_TIME_S` in `.env` via `settings.max_response_time_s()`); slower → the test **fails**. Endpoints with a documented different SLA must pass that value explicitly (`assert_response_time(r, max_seconds=5.0)`); they must never silently exceed the default. The check applies in both **live** and **`responses`-mocked** runs.
 6. **Assert request body against the response on every write** — every `POST` / `PUT` / `PATCH` test that sends a body must call `assert_request_echoed_in_response(payload, r)` (also in `utils/assertions.py`) so the test confirms the server actually accepted and reflected what was sent. Server-generated fields (`id`, `createdAt`, `updatedAt`, `token`) are excluded automatically; pass `ignore=[...]` for additional service-specific fields. For chained flows, the read-after-write step must re-assert the same payload values via the same helper.
 7. **Run generated tests to confirm they pass before handing off** — the suite must complete locally (live or `responses`-mocked) with a clean exit. Capture the `pytest-api-report.html` and the orchestrator Markdown summary per **`.cursor/rules/execution.rules.mdc`** and **`.cursor/rules/reporting.rules.mdc`**. A handoff without a run is not complete.
+8. **Satisfy SonarCloud best practices at authoring** — every change under `automation/api/` must comply with **`.cursor/rules/sonar-cloud.rules.mdc`** before handoff (not only after CI fails). Apply the **Sonar pre-handoff checklist** in §7 step 9 and the invariants in **`.cursor/skills/sonar-cloud-skill/SKILL.md`** § *Mandatory clean-code skills*.
 
 ### WON'T DO
 
@@ -38,6 +41,7 @@ Every API test the agent or a human generates in this repo **must** honor the ru
 3. **NEVER modify production API configurations or endpoints** from tests (no destructive calls against shared environments without an explicit opt-in flag + clean-up fixture). Mocks (`responses`) or dedicated test tenants only.
 4. **NEVER use `Any` / unchecked types** — for the Python suite, do **not** annotate with `typing.Any`, do not shadow types with `object`, and do not let response JSON flow untyped through assertions. Prefer `TypedDict` / `pydantic` models / explicit `dict[str, <T>]` for response shape. If a TypeScript API client is ever added, the equivalent ban applies to the `any` keyword.
 5. **NEVER skip response body or schema validation** — every test asserts at least the **status** + **one body invariant** + (if a schema file exists) **schema compliance**. "Status 200, trust the rest" is not acceptable.
+6. **NEVER ship Sonar violations** — no `print`, no broad `except Exception:`, no hardcoded base URLs or credentials, no magic numbers for status/timeouts in test bodies, no duplicated client/payload logic, no public helper without type hints, no `# NOSONAR` / `# noqa` without a linked ticket. Fix in the same change; defer gate remediation to **`.cursor/skills/sonar-cloud-skill/SKILL.md`** only when fixing an existing PR.
 
 ### Core responsibilities this skill covers
 
@@ -612,6 +616,18 @@ cd automation && python3 scripts/run_sequential_and_report.py
 6. **Environment variables** — add to `automation/api/.env.example` **and** to the `settings.py` accessor. Never hardcode.
 7. **Traceability** — update `testcases/TRACEABILITY.md` (TC-ID ↔ file ↔ test name).
 8. **Run** — `python3 -m pytest tests/test_<surface>_<slice>.py -v` → fix → repeat until green on the live environment (or deterministic in mocked mode). After a new or materially changed test, run three consecutive successful passes per `.cursor/rules/automation-architecture.rules.mdc` *Execution stability*.
+9. **Sonar pre-handoff** — before declaring the change done, verify **`.cursor/rules/sonar-cloud.rules.mdc`**:
+
+   ```bash
+   cd automation/api && \
+     python3 -m pytest tests/test_<surface>_<slice>.py -v \
+       --cov=clients --cov=utils --cov=payloads --cov=schemas \
+       --cov-report=term-missing \
+       --cov-report=xml:coverage.xml \
+       --junitxml=../reports/pytest-junit.xml
+   ```
+
+   Confirm: no literal URLs/secrets in touched files; `logging` not `print`; no broad `except`; type hints on new public helpers in `clients/` / `utils/` / payload factories; duplicated logic extracted; touched helper paths ≥80% on new code; `.env.example` + `settings.py` updated for any new env var; no unjustified Sonar suppressions.
 
 ## 8. Reporting
 
@@ -668,4 +684,9 @@ Supply `.env` values via the runner's encrypted secret store — never commit `a
 - **No** silent assumptions about undocumented fields — mirror the spec's *Clarification Needed* entries in test docstrings.
 - **No** mixing `responses` mocks and live calls in the same test.
 - **No** committing `.env`, `*.pem`, `*.key`, `*.p12`, `*.jks`, `secrets.json`, `credentials.json`, `storageState.json`.
-- **No** handoff without a local run — ship the `pytest-api-report.html` + orchestrator Markdown summary (**Constitution → MUST DO #5**).
+- **No** handoff without a local run — ship the `pytest-api-report.html` + orchestrator Markdown summary (**Constitution → MUST DO #7**).
+- **No** `print(...)` in tracked source — use `logging.getLogger(__name__)` (**Sonar** + **Constitution → MUST DO #8**).
+- **No** broad `except Exception:` without re-raise, narrowing, or explicit assertion — Sonar critical (**Constitution → MUST DO #8**).
+- **No** magic status codes, timeouts, or retry counts inline in tests — use `settings.py` or module `CONSTANTS` (**Sonar** §3 #4).
+- **No** new public client / util / payload factory without type hints on parameters and return value (**Sonar** §3 #10).
+- **No** handoff without the §7 step 9 coverage run when `clients/`, `utils/`, `payloads/`, or `schemas/` were added or changed.

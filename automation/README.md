@@ -1,51 +1,29 @@
-# QA Automation — Product Catalog
+# QA Automation — Backend (JavaScript / Vitest)
 
 ## Layout
 
 ```
 automation/
-  shared/config/env.example    # Environment template
-  shared/constants/endpoints.py
-  shared/utils/logger.py
-  api/                           # pytest + requests + responses
-  frontend/                      # Playwright (TypeScript)
-  mobile/                        # Appium (Python) — optional
+  backend/                     # API contract tests (reqres.in reference suite)
+  shared/config/env.example    # optional cross-suite env template
   scripts/run_sequential_and_report.py
-  reports/                       # Generated execution reports
+  reports/                     # generated after runs (git-ignored)
 ```
+
+See **`automation/backend/README.md`** for the full folder tree, TestRail, and CQM commands.
 
 ## Quick start
 
-### API
-
 ```bash
-cd automation/api
-python3 -m pip install -r requirements.txt
-python3 -m pytest tests/ -v
-```
-
-### Frontend (Playwright)
-
-```bash
-cd automation/frontend
+cd automation/backend
+cp .env.example .env          # REQRES_BASE_URL + REQRES_API_KEY
 npm install
-npx playwright install chromium
-npx playwright test --workers=1
+npm test                      # all (smoke + regression)
+npm run test:smoke            # smoke only
+npm run test:regression       # regression only
 ```
 
-`frontend/.npmrc` pins the public npm registry for `@playwright/test`.
-
-### Mobile (Appium)
-
-```bash
-cd automation/mobile
-python3 -m pip install -r requirements.txt
-export APPIUM_URL=http://127.0.0.1:4723
-export RUN_APPIUM=1
-python3 -m pytest tests/ -v
-```
-
-Without `RUN_APPIUM=1`, tests **skip** (documented).
+Open **`automation/reports/backend-report.html`** for per-test **payload**, **response**, and **assertions**.
 
 ### Full sequential run + reports
 
@@ -54,9 +32,7 @@ cd automation
 python3 scripts/run_sequential_and_report.py
 ```
 
-Reports: `reports/EXECUTION_SUMMARY.md`, `DETAILED_REPORT.md`, `COVERAGE_REPORT.md`, `last_run.json`, **`playwright-html/`** (Playwright HTML — primary UI report), **`pytest-api-report.html`** (API layer when pytest-html runs). The orchestrator **flushes** these (and Playwright JSON under `frontend/reports/`) **at the start** of each run so artifacts are never mixed across executions (**`rules/execution.rules`**). When **describing** run outcomes (especially failures), follow **`../rules/reporting.rules`** (totals, expected vs actual, evidence).
-
-Run the script in the same environment where Playwright browsers are installed (`npx playwright install`), or set `PLAYWRIGHT_BROWSERS_PATH` accordingly.
+**Reports:** `EXECUTION_SUMMARY.md`, `DETAILED_REPORT.md`, `last_run.json`, `backend-junit.xml`, **`backend-report.html`**.
 
 ## Traceability
 
