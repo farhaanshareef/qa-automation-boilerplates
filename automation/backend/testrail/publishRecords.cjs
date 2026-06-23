@@ -177,6 +177,7 @@ async function markCasesAutomated(client, resultsByCaseId, mapping, customAutoma
     return;
   }
 
+  let updated = 0;
   for (const automationId of resultsByCaseId.keys()) {
     const testRailCaseId = mapping[automationId];
     if (!testRailCaseId) {
@@ -184,6 +185,12 @@ async function markCasesAutomated(client, resultsByCaseId, mapping, customAutoma
     }
 
     await client.updateCase(testRailCaseId, { custom_automated: customAutomatedYes });
+    updated += 1;
+  }
+
+  if (updated > 0) {
+    // eslint-disable-next-line no-console
+    console.log(`[TestRail] Set custom_automated=Yes on ${updated} executed case(s).`);
   }
 }
 

@@ -65,8 +65,9 @@ const env = {
     templateId: optionalNaturalNumber('TESTRAIL_TEMPLATE_ID'),
     customExecutionernameId: optionalNaturalNumber('TESTRAIL_CUSTOM_EXECUTIONERNAME'),
     apiTypeId: optionalNaturalNumber('TESTRAIL_API_TYPE_ID') ?? 15,
-    customAutomatedNo: optionalNaturalNumber('TESTRAIL_CUSTOM_AUTOMATED_NO'),
-    customAutomatedYes: optionalNaturalNumber('TESTRAIL_CUSTOM_AUTOMATED_YES')
+    // Checkbox-style Automated field defaults: 0 = No, 1 = Yes (override per project via env).
+    customAutomatedNo: optionalNaturalNumber('TESTRAIL_CUSTOM_AUTOMATED_NO') ?? 0,
+    customAutomatedYes: optionalNaturalNumber('TESTRAIL_CUSTOM_AUTOMATED_YES') ?? 1
   },
   cqm: {
     enabled: asBool(process.env.CQM_INTEGRATION)

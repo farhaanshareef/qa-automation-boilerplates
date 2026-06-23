@@ -31,11 +31,16 @@ class CaseImporter {
     const sections = await this.ensureSections(testCases);
     const existingCases = await this.client.getCases(this.projectId);
     const mapping = this.mappingStore.loadMapping();
+    let automatedYesCount = 0;
 
     for (const testCase of testCases) {
       const section = sections.get(testCase.module);
       const existingCase = this.findExistingCase(existingCases, testCase, section.id);
       const payload = this.toTestRailPayload(testCase);
+
+      if (payload.custom_automated === this.customAutomatedYes) {
+        automatedYesCount += 1;
+      }
 
       if (existingCase) {
         const updatedCase = await this.client.updateCase(existingCase.id, payload);
@@ -48,6 +53,7 @@ class CaseImporter {
     }
 
     this.mappingStore.saveMapping(mapping);
+    this.lastAutomatedYesCount = automatedYesCount;
     return mapping;
   }
 

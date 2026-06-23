@@ -23,7 +23,7 @@ async function main() {
 
   const client = new TestRailClient(testRailConfig);
   const mappingStore = new MappingStore(testRailConfig.mappingFile, testRailConfig.runContextFile);
-  const automatedCaseIds = loadAutomatedCaseIds(defaultTraceabilityPath(layerRoot));
+  const automatedCaseIds = loadAutomatedCaseIds(defaultTraceabilityPath(layerRoot), layerRoot);
   const importer = new CaseImporter({
     client,
     projectId: testRailConfig.projectId,
@@ -37,7 +37,11 @@ async function main() {
   });
 
   const mapping = await importer.importCases(testCases);
-  console.log(`[TestRail] Imported ${Object.keys(mapping).length} case mapping(s).`);
+  const yesCount = importer.lastAutomatedYesCount ?? 0;
+  console.log(
+    `[TestRail] Imported ${Object.keys(mapping).length} case mapping(s); ` +
+      `${yesCount} marked custom_automated=Yes (automated in test-suites/ or TRACEABILITY.md).`
+  );
 }
 
 function validateConfig() {
