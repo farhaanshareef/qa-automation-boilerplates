@@ -1,16 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterEach } from 'vitest';
+import { evidenceDir } from '../config/reportPaths.js';
 import { getEvidence, resetEvidence } from '../utils/evidence/testEvidence.js';
 
-const EVIDENCE_DIR = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '..',
-  '..',
-  'reports',
-  'backend-evidence'
-);
+const EVIDENCE_DIR = evidenceDir();
 
 function slugify(name) {
   return String(name)

@@ -1,11 +1,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const {
+  REPORTS_ROOT,
+  evidenceDir,
+  htmlReportPath,
+  htmlReportDir
+} = require('../config/reportPaths.cjs');
 
-const LAYER_ROOT = path.resolve(__dirname, '..');
-const REPORTS_ROOT = path.resolve(LAYER_ROOT, '..', 'reports');
-const EVIDENCE_DIR = path.resolve(REPORTS_ROOT, 'backend-evidence');
-const HTML_REPORT = path.resolve(REPORTS_ROOT, 'backend-report.html');
-const HTML_DIR = path.resolve(REPORTS_ROOT, 'backend-html');
+const EVIDENCE_DIR = evidenceDir();
+const HTML_REPORT = htmlReportPath();
+const HTML_DIR = htmlReportDir();
 
 function escapeHtml(value) {
   return String(value)
