@@ -19,7 +19,7 @@ DEFAULT_RUN_CONTEXT_FILE: Final[pathlib.Path] = MAPPING_STORE_DIR / "runContext.
 DEFAULT_PROJECT_NAME = "Reqres API Automation"
 DEFAULT_RUN_NAME = "Reqres pytest Automated Run"
 DEFAULT_ENVIRONMENT = "local"
-DEFAULT_TESTCASES_FILE = "testcases.md"
+DEFAULT_TESTCASES_FILE = "testrail/testcases.md"
 
 
 def _trimmed(name: str) -> str:

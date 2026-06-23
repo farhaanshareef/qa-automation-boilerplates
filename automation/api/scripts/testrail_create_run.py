@@ -3,7 +3,7 @@
 Two modes:
 
 * **Default** (no flag) — *live* mode behaviour. Scans
-  ``automation/api/tests/*.py`` for ``TC-REQRES-NNN`` ids and creates a
+  ``automation/api/tests/**/*.py`` for ``TC-REQRES-NNN`` ids and creates a
   run that includes every active mapping. This mirrors the JS layer.
 
 * ``--from-junit`` — *report* mode behaviour. Reads the pytest JUnit
@@ -43,7 +43,7 @@ def collect_active_tc_ids(tests_dir: pathlib.Path) -> list[str]:
     if not tests_dir.is_dir():
         return []
     found: set[str] = set()
-    for path in sorted(tests_dir.glob("*.py")):
+    for path in sorted(tests_dir.rglob("*.py")):
         if path.name.startswith("__"):
             continue
         text = path.read_text(encoding="utf-8")
