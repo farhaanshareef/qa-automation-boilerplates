@@ -1,0 +1,5 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/automation/api/.venv/bin/python",
+  "python.analysis.extraPaths": ["${workspaceFolder}/automation/api"],
+  "python.analysis.diagnosticMode": "workspace"
+}

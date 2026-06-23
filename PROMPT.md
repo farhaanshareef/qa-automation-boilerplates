@@ -1,78 +1,69 @@
-# Copy-paste prompts — QA Automation Agent
+# Copy-paste prompts — API automation (Python)
 
-**Adopting the kit:** Create **`documents/input/PROJECT_CONTEXT.md`** from **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`documents/input/SPEC-<FEATURE>.md`** from **`templates/SPEC_TEMPLATE.md`**; then use the prompts below. Details: **`AGENTS.md`** — *Kit prerequisites*.
+**Branch:** `BE-Automation-Python` — **`automation/api/`** only (pytest).
 
-> **Canonical rule paths:** Normative rules live under **`.cursor/rules/*.rules.mdc`**. The legacy `rules/` folder at the repo root is a partial mirror — any `rules/<name>.rules` reference in this file is shorthand for **`.cursor/rules/<name>.rules.mdc`**.
+**Adopting:** Create **`documents/input/PROJECT_CONTEXT.md`** (§2 = `API`) and **`documents/input/SPEC-<FEATURE>.md`**. Details: **`AGENTS.md`**.
 
-## Complete pipeline (manual → automation → execute → reports)
-
-**Use this for a single end-to-end run** (create cases, map, code, **run tests sequentially**, **generate reports**):
+## Complete pipeline
 
 | File | Purpose |
 |------|---------|
-| **`prompts/00-complete-qa-pipeline.md`** | **Readymade full prompt** — all phases + `run_sequential_and_report.py` + `automation/reports/` + **`.cursor/rules/reporting.rules.mdc`** for how to state results |
-
-Open that file and copy the **“Copy-paste — full instruction block”** section, then paste your spec at `INPUT:`.
+| **`prompts/00-complete-qa-pipeline.md`** | Full lifecycle + orchestrator + reports |
 
 **One-liner:**
 
 ```text
-Execute the full QA pipeline per prompts/00-complete-qa-pipeline.md: manual test cases, TRACEABILITY.md, automation under automation/, run cd automation && python3 scripts/run_sequential_and_report.py, verify automation/reports/.
+Execute the full QA pipeline per prompts/00-complete-qa-pipeline.md: API manual cases, TRACEABILITY.md, automation under automation/api/, run cd automation && python3 scripts/run_sequential_and_report.py, verify automation/reports/.
 ```
 
----
+## Focused prompts
 
-## Focused generation (`prompts/`)
-
-See **`prompts/README.md`** for:
+See **`prompts/README.md`**:
 
 - Backend manual generation (`01`)
-- Backend / API automation **scaffold + code** (pytest, `automation/api/`) (`02`–`03`)
-- Frontend manual / Playwright scaffold / code (`04`–`06`)
+- API automation scaffold + code — pytest, `automation/api/` (`02`–`03`)
 - Five-lens coverage (`07`)
 
----
-
-## Spec-driven kit (document-first, this repo layout)
+## Spec-driven blocks
 
 | Goal | File |
 |------|------|
-| Detailed cases from a **written spec** | **`.cursor/rules/TESTCASE_FROM_SPEC.prompt.md`** |
-| Cases → **pytest + Playwright** in `automation/` | **`.cursor/rules/TESTCASE_TO_AUTOMATION.prompt.md`** |
+| Spec → detailed API cases | **`.cursor/rules/TESTCASE_FROM_SPEC.prompt.md`** |
+| Cases → pytest in `automation/api/` | **`.cursor/rules/TESTCASE_TO_AUTOMATION.prompt.md`** |
 
-Blocks for those live below (optional if you use prompt **00** only).
+### Spec → test cases
 
-### Spec → detailed test cases
-
-```
-You are the Senior QA Automation Lead. Follow AGENTS.md, .cursor/rules/manual-qa-rules/README.md (test plan + manual TC), .cursor/rules/test-case-design.rules.mdc, .cursor/rules/TESTCASE_FROM_SPEC.prompt.md.
+```text
+You are the Senior QA Automation Lead. Follow AGENTS.md, .cursor/rules/manual-qa-rules/README.md, .cursor/rules/test-case-design.rules.mdc, .cursor/rules/TESTCASE_FROM_SPEC.prompt.md.
 
 SPECIFICATION:
 ---
 <paste spec>
 ---
 
-Produce testcases/TC-<FEATURE>.md with Req matrix, API request/response detail, UI steps/selectors, boundary matrices, spec gaps.
+Produce testcases/TC-<FEATURE>.md with API request/response detail, boundary matrices, spec gaps. API layer only — no UI or mobile cases.
 ```
 
-### Cases → automation (`automation/`)
+### Cases → automation
 
-```
-Follow .cursor/rules/TESTCASE_TO_AUTOMATION.prompt.md and .cursor/rules/automation.rules.mdc. Map TC-IDs in testcases/TRACEABILITY.md; implement under automation/api and automation/frontend. Secrets per .cursor/rules/secrets-and-env.rules.mdc.
+```text
+Follow .cursor/rules/TESTCASE_TO_AUTOMATION.prompt.md and .cursor/rules/api-automation.rules.mdc. Map TC-IDs in testcases/TRACEABILITY.md; implement under automation/api/ only. Secrets per .cursor/rules/secrets-and-env.rules.mdc.
 ```
 
-### Run tests only
+## Run tests only
 
 ```bash
 cd automation && python3 scripts/run_sequential_and_report.py
 ```
 
-Or: `cd automation/api && python3 -m pytest tests/ -v` · `cd automation/frontend && npx playwright test --workers=1`
+Or:
 
----
+```bash
+cd automation/api && python3 -m pytest tests/ -v
+```
 
-## Stack note
+Optional Mingleat suite:
 
-- Prompt **00** and **`automation/scripts/run_sequential_and_report.py`** target this repo's **`automation/`** (Python API + Playwright TS).
-- Prompts **02–03** target the kit's **pytest** API stack at **`automation/api/`** (see **`.cursor/skills/qa-api-automation/SKILL.md`**).
-- Prompts **05–06** target the kit's **Playwright TypeScript** UI stack at **`automation/frontend/`** (see **`.cursor/skills/qa-playwright-automation/SKILL.md`**). Legacy JavaScript / `frontend-automation/` / actor-folder layouts are deprecated.
+```bash
+cd automation/api && RUN_MINGLEAT=1 python3 -m pytest tests/mingleat/ -v
+```

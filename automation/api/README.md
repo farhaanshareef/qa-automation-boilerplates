@@ -55,10 +55,18 @@ automation/api/
 
 ```bash
 cd automation/api
-python3 -m pip install -r requirements.txt
-cp .env.example .env    # REQRES_BASE_URL + REQRES_API_KEY; optional Mingleat block
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pip install -e .                   # editable install — fixes PyCharm / IDE imports
+cp .env.example .env
 python3 -m pytest tests/ -v
 ```
+
+### PyCharm (repo opened at root)
+
+1. **Interpreter:** Settings → Project → Python Interpreter → add **`automation/api/.venv/bin/python`**.
+2. After `pip install -e .`, red underlines on `pytest`, `config`, `helpers`, and `utils` should clear. If not: **File → Invalidate Caches → Restart**.
 
 | Marker / gate | What runs |
 |---------------|-----------|

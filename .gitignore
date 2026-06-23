@@ -69,6 +69,7 @@ automation/api-js/testrail/mappingStore/runContext.json
 # Python bytecode + caches
 **/__pycache__/
 **/.pytest_cache/
+**/.venv/
 # Per-machine TestRail run state for the Python layer (mirrors the JS layer)
 automation/api/testrail/mappingStore/runContext.json
 tmp-*.txt
