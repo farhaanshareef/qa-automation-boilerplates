@@ -1,6 +1,5 @@
 """Parse a pytest JUnit XML report and publish each result to TestRail.
 
-Python equivalent of ``automation/api-js/scripts/testrail-publish-from-junit.cjs``.
 Used as a fallback (or in CI splits) where the live ``conftest.py`` hook did
 not run — for example when only a JUnit artifact is available.
 """

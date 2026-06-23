@@ -1,56 +1,80 @@
-# Reqres.in API automation (Python / pytest)
+# API automation (Python / pytest)
 
-This is the **API** layer for the Reqres.in test API. It is the canonical
-Python port of the legacy `automation/api-js/` Vitest layer and runs under
-**pytest** with **requests**, **responses** (HTTP mocks), **python-dotenv**,
-plus first-class TestRail and CQM (Sonar) publishers.
+Layer root for **reqres.in** and optional **Mingleat** contract tests. Layout mirrors the kit's layered backend scaffold (config, endpoints, helpers, payloads, schemas, utils, tests).
 
 ```
 automation/api/
-├── clients/                   # ReqresClient (HTTP wrapper)
-├── payloads/                  # Static + factory payloads (faker-driven)
-├── schemas/                   # Per-endpoint JSON schemas (jsonschema contract tests)
-├── utils/                     # Assertions, schema loader, env helpers, publish_mode toggle
-├── settings.py                # Typed env accessor (.env reader)
-├── conftest.py                # .env loader + pytest hooks (TestRail + CQM live publish)
-├── pytest.ini                 # markers, junit path, ini options
-├── requirements.txt
-├── tests/                     # test_*.py — TC-REQRES-* in the docstring
-├── testrail/
-│   ├── client.py              # TestRail v2 HTTP client
-│   ├── parser.py              # markdown TC parser (mirrors api-js/markdownTestCaseParser.cjs)
-│   ├── validator.py           # TC schema validator
-│   ├── mapping_store.py       # caseMapping.json + runContext.json read/write
-│   ├── importer.py            # creates / updates TestRail sections + cases
-│   ├── run_creator.py         # creates a fresh TestRail run for active mappings
-│   ├── publisher.py           # add_results_for_cases wrapper
-│   ├── publish.py             # records → TestRail orchestrator (used by conftest)
-│   ├── config.py              # typed accessor for TESTRAIL_* env
-│   ├── testcases.md           # TestRail importer source (mirrors testcases/TC-REQRES_API.md)
-│   └── mappingStore/
-│       └── caseMapping.json   # TC-REQRES-* → TestRail case_id (committed)
+├── .env.example
+├── config/                      # constants + write-chain runtime state
+│   ├── users_constants.py
+│   ├── auth_constants.py
+│   ├── mingleat_users_constants.py
+│   └── users_runtime.py
+├── all_endpoints/               # path constants only
+│   ├── users_endpoints.py
+│   ├── auth_endpoints.py
+│   └── mingleat_endpoints.py
+├── payloads/
+│   ├── auth.py
+│   └── user_management.py
+├── schemas/                     # JSON Schema per module
+│   ├── auth/
+│   ├── users/
+│   └── mingleat/
+├── helpers/                     # path builders + query helpers
+│   ├── users_helpers.py
+│   └── mingleat_users_helpers.py
+├── utils/
+│   ├── http/
+│   │   ├── request_handler.py   # Reqres transport
+│   │   └── mingleat_request_handler.py
+│   ├── assertions/
+│   │   ├── core_assertions.py
+│   │   ├── users_assertions.py
+│   │   ├── auth_assertions.py
+│   │   └── mingleat_users_assertions.py
+│   ├── users_list_helpers.py
+│   ├── mingleat_users_list_helpers.py
+│   └── schema_catalog.py
+├── tests/
+│   ├── reqres/
+│   │   ├── test_users.py        # TC-REQRES-001..015
+│   │   └── test_auth.py         # TC-REQRES-020
+│   └── mingleat/
+│       └── test_users_list.py   # TC-MING-001..014
+├── testrail/                    # TestRail + CQM (unchanged)
 ├── cqm/
-│   ├── reporter.py            # Routes AWS path with DIRECT fallback (mirrors cqmReporter.cjs)
-│   ├── aws.py                 # boto3 + sshtunnel + PyMySQL — Secrets Manager path
-│   ├── direct.py              # sshtunnel + PyMySQL — direct DB path
-│   └── utils.py               # env helpers, datetime / commit-id formatters, secret-path resolver
 ├── scripts/
-│   ├── _bootstrap.py          # shared sys.path + .env bootstrap
-│   ├── testrail_import.py     # parse testcases.md → create / update TR cases + caseMapping.json
-│   ├── testrail_create_run.py # create a fresh TR run for every active TC-ID
-│   ├── testrail_prune.py      # delete orphan TR cases + trim caseMapping.json
-│   ├── testrail_publish_from_junit.py  # JUnit XML fallback publisher (TestRail)
-│   ├── cqm_publish_from_junit.py       # JUnit XML fallback publisher (CQM)
-│   ├── testrail_execute.py    # one-shot orchestrator: import → create run → pytest → publish (mode-aware)
-│   ├── _smoke_check.py        # diagnostic: imports + parser + config routing
-│   └── _publish_mode_smoke.py # diagnostic: PUBLISH_MODE toggle + report-mode JUnit pipeline
-└── logs/                      # per-run diagnostic logs — git-ignored
+├── conftest.py
+├── settings.py
+├── pytest.ini
+└── requirements.txt
 ```
 
-The `automation/api/` layer is the only API stack the orchestrator
-(`automation/scripts/run_sequential_and_report.py`) drives — there is no
-parallel JS layer to keep in sync.
+## Quick start
 
+```bash
+cd automation/api
+python3 -m pip install -r requirements.txt
+cp .env.example .env    # REQRES_BASE_URL + REQRES_API_KEY; optional Mingleat block
+python3 -m pytest tests/ -v
+```
+
+| Marker / gate | What runs |
+|---------------|-----------|
+| `@pytest.mark.live` | Reqres tests (skipped when API key missing or host unreachable) |
+| `RUN_MINGLEAT=1` + `MINGLEAT_*` in `.env` | Mingleat server-side list/sort/search suite |
+| `@pytest.mark.smoke` | TC-REQRES-001, 005, 020; TC-MING-001 |
+| `@pytest.mark.regression` | Remaining cases |
+
+```bash
+python3 -m pytest tests/ -m smoke
+python3 -m pytest tests/reqres -m regression
+python3 -m pytest tests/mingleat -m mingleat   # requires RUN_MINGLEAT=1
+python3 -m pytest tests/ --cov=config --cov=helpers --cov=utils --cov=payloads
+```
+
+TestRail, CQM, and `PUBLISH_MODE` behaviour are unchanged — see sections below in this README.
 ## Prerequisites
 
 - **Python 3.10+** (tested on 3.12).
@@ -169,8 +193,7 @@ The orchestrator picks one of two flows based on `PUBLISH_MODE` (see the
 3. **Prepare JUnit output** — deletes `automation/reports/pytest-api-junit.xml`
    and sets `TESTRAIL_JUNIT_MIN_MTIME_MS` so the JUnit-based fallback in
    step 5 cannot accidentally publish a **stale** XML from an earlier
-   pytest run (mirrors the same guarantee the JS pipeline gives — see the
-   *JUnit must match this run* row in `automation/api-js/README.md`).
+   pytest run (see *JUnit must match this run* in the TestRail section below).
 4. **pytest** — runs `python -m pytest --junitxml=<abs-path>` with
    `TESTRAIL_INTEGRATION=true` and `PYTEST_TESTRAIL_PUBLISH=1`. The live
    `conftest.py` `pytest_sessionfinish` hook collects per-test
@@ -268,8 +291,7 @@ The CQM publish hook is **off by default** (`CQM_INTEGRATION=0`). With
 `cqm.reporter.publish_records_to_cqm` after the test session ends.
 Output banner: `================ CQM REPORT ================`.
 
-Routing precedence (1:1 with `automation/api-js/reporters/cqmReporter.cjs`
-`decideCqmPath()`):
+Routing precedence (see `cqm/reporter.py` `decide_cqm_path()`):
 
 | Env | Behaviour |
 |---|---|

@@ -1,18 +1,21 @@
-"""JSON Schema validation helper."""
+"""Backward-compatible schema validation helper."""
 from __future__ import annotations
 
-import json
-import pathlib
 from typing import Any
 
-import jsonschema
+from utils.assertions.core_assertions import validate_schema as _validate_schema
+from utils.schema_catalog import load_schema
 
-_SCHEMAS_DIR = pathlib.Path(__file__).resolve().parent.parent / "schemas"
+_LEGACY_MAP = {
+    "reqres_users_list.schema.json": "users/reqres_users_list.schema.json",
+    "reqres_user_get.schema.json": "users/reqres_user_get.schema.json",
+    "reqres_user_create.schema.json": "users/reqres_user_create.schema.json",
+    "reqres_user_update.schema.json": "users/reqres_user_update.schema.json",
+    "reqres_register_success.schema.json": "auth/reqres_auth_success.schema.json",
+    "reqres_login_success.schema.json": "auth/reqres_auth_success.schema.json",
+}
 
 
-def validate_schema(instance: Any, schema_filename: str) -> None:
-    """Validate *instance* against a schema file under ``automation/api/schemas/``."""
-    schema_path = _SCHEMAS_DIR / schema_filename
-    with schema_path.open() as fh:
-        schema = json.load(fh)
-    jsonschema.validate(instance=instance, schema=schema)
+def validate_schema(body: Any, schema_filename: str) -> None:
+    relative = _LEGACY_MAP.get(schema_filename, schema_filename)
+    _validate_schema(body, load_schema(relative))

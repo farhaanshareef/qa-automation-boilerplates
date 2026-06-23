@@ -38,7 +38,43 @@ for candidate in _env_candidates:
         dotenv.load_dotenv(candidate)
         break
 
+import requests
+
+from settings import has_reqres_api_key, reqres_api_key, reqres_base_url
+
 logger = logging.getLogger(__name__)
+
+
+def _probe_live_reqres() -> tuple[bool, str]:
+    if not has_reqres_api_key():
+        return False, "REQRES_API_KEY is not set in automation/api/.env"
+    try:
+        base = reqres_base_url()
+    except Exception as exc:
+        return False, str(exc)
+    try:
+        response = requests.get(
+            f"{base}/api/users/2",
+            timeout=5,
+            headers={"x-api-key": reqres_api_key()},
+        )
+    except requests.RequestException as exc:
+        return False, f"unreachable: {exc.__class__.__name__}: {exc}"
+    if response.status_code == 401:
+        return False, "401 — API key rejected"
+    return True, "ok"
+
+
+_LIVE_OK, _LIVE_REASON = _probe_live_reqres()
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    if _LIVE_OK:
+        return
+    skip_live = pytest.mark.skip(reason=f"live reqres.in unavailable ({_LIVE_REASON})")
+    for item in items:
+        if "live" in item.keywords:
+            item.add_marker(skip_live)
 
 
 @dataclass

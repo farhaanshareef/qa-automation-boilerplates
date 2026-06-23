@@ -1,7 +1,4 @@
-"""Import / update TestRail cases from ``automation/api/testcases.md``.
-
-Python equivalent of ``automation/api-js/scripts/testrail-import.cjs``.
-"""
+"""Import / update TestRail cases from ``automation/api/testcases.md``."""
 from __future__ import annotations
 
 import logging

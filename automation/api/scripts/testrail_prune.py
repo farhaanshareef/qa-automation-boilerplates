@@ -1,7 +1,4 @@
-"""Drop orphan TC mappings + delete the TestRail cases when permitted.
-
-Python equivalent of ``automation/api-js/scripts/testrail-prune.cjs``.
-"""
+"""Drop orphan TC mappings + delete the TestRail cases when permitted."""
 from __future__ import annotations
 
 import logging
