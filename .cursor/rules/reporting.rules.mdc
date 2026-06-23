@@ -2,14 +2,14 @@
 # TEST REPORTING RULES
 # ================================
 
-Normative rules for **execution summaries**, **HTML/Markdown reports**, **CI artifacts**, and **any narrative the agent produces after a test run**. Complements **`rules/execution.rules`** (how runs are orchestrated) and **`rules/bug-reporting.rules`** (when a defect is filed from a failure). For the **QA Lead Kit** end-to-end flow, use **`.cursor/skills/qa-test-plan-and-reporting/SKILL.md`** with this file after automation runs (**`AGENTS.md`** — *Kit prerequisites*).
+Normative rules for **execution summaries**, **HTML/Markdown reports**, **CI artifacts**, and **any narrative the agent produces after a test run**. Complements **`.cursor/rules/execution.rules.mdc`** (how runs are orchestrated) and **`.cursor/rules/bug-reporting.rules.mdc`** (when a defect is filed from a failure). For the **QA Lead Kit** end-to-end flow, use **`.cursor/skills/qa-test-plan-and-reporting/SKILL.md`** with this file after automation runs (**`.cursor/rules/qa-automation-agent.mdc`** — *Kit prerequisites*).
 
 ---
 
 ## 0. Flush before every execution (mandatory)
 
 - **Do not** publish or review a “latest run” that mixes files from **different** executions. Before each run that produces kit reports, **delete** the prior **Playwright HTML** output directory (**`automation/reports/playwright-html/`**), prior **pytest-html** file (**`automation/reports/pytest-api-report.html`** when applicable), prior orchestrator **Markdown** / **`last_run.json`**, and stale **`automation/frontend/reports/last-run.json`** — then let the tools **recreate** them in full.
-- **Implemented by:** **`automation/scripts/run_sequential_and_report.py`** at run **start**, and **`npm test`** / **`npm run test:headed`** (which run **`npm run clean:reports`**) under **`automation/frontend/package.json`** (see **`rules/execution.rules`**).
+- **Implemented by:** **`automation/scripts/run_sequential_and_report.py`** at run **start**, and **`npm test`** / **`npm run test:headed`** (which run **`npm run clean:reports`**) under **`automation/frontend/package.json`** (see **`.cursor/rules/execution.rules.mdc`**).
 - **Agents / CI** that call **`playwright test`** without **`npm test`** must perform the **same deletes** (or an equivalent `rm -rf`) **before** the command.
 
 ---
@@ -45,7 +45,7 @@ If expected/actual cannot be determined because the manual case is missing, **st
 ## 3. Skipped vs failed (clarity)
 
 - **Skipped** (environment not available, `xfail`, intentional skip) must **not** be counted or presented as **Failed** without explanation.
-- If the runner collapses “skipped inside suite” into one row, the report must **say so** (see orchestrator notes in **`rules/execution.rules`**).
+- If the runner collapses “skipped inside suite” into one row, the report must **say so** (see orchestrator notes in **`.cursor/rules/execution.rules.mdc`**).
 
 ---
 
@@ -62,7 +62,7 @@ Whenever results are published outside a throwaway chat message, include:
 ## 5. Orchestrator Markdown vs layered HTML
 
 - **`automation/reports/EXECUTION_SUMMARY.md`**, **`DETAILED_REPORT.md`**, and **`last_run.json`** must stay **consistent** with each other for the same orchestrator run (same pass/fail/skip totals per scope). **§0 flush** guarantees those files and HTML folders belong to **one** execution only.
-- **Layered HTML** (**Playwright** `playwright-html/`, **pytest-html** `pytest-api-report.html**) holds per-test detail; human summaries should **cite** those paths when triaging failures (see **`rules/execution.rules`**).
+- **Layered HTML** (**Playwright** `playwright-html/`, **pytest-html** `pytest-api-report.html**) holds per-test detail; human summaries should **cite** those paths when triaging failures (see **`.cursor/rules/execution.rules.mdc`**).
 
 ---
 
@@ -83,7 +83,7 @@ Whenever results are published outside a throwaway chat message, include:
 
 ## 8. From run failure to defect (optional handoff)
 
-When a failure is triaged as a product bug, follow **`rules/bug-reporting.rules`** and carry over **Expected** and **Actual** plus **Evidence** into the bug ticket.
+When a failure is triaged as a product bug, follow **`.cursor/rules/bug-reporting.rules.mdc`** and carry over **Expected** and **Actual** plus **Evidence** into the bug ticket.
 
 ---
 

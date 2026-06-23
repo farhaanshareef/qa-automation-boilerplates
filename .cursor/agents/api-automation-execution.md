@@ -45,7 +45,7 @@ Skip when the user @-mentions spec + *run* / *execute* / *full pipeline from scr
 
 ## Authoritative contract
 
-1. **`AGENTS.md`** — execution expectations.  
+1. **`.cursor/rules/qa-automation-agent.mdc`** — execution expectations.  
 2. **`.cursor/rules/execution.rules.mdc`** — flush discipline, report paths, orchestrator.  
 3. **`.cursor/rules/reporting.rules.mdc`** — expected vs actual, evidence paths, no vague summaries.  
 4. **`.cursor/rules/secrets-and-env.rules.mdc`** — never echo tokens from `.env` or logs into chat.  

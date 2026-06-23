@@ -27,8 +27,8 @@
 ## Reporting
 
 - Track passed, failed, and skipped tests; generate execution summaries under **`automation/reports/`** when using the kit orchestrator.
-- **Mandatory content** for counts, failed-case **expected vs actual**, evidence, and environment metadata: **`rules/reporting.rules`** (this file covers orchestration paths and HTML layout only).
-- **QA Kit:** For human-facing **test-plan and execution reporting** narratives, also follow **`.cursor/skills/qa-test-plan-and-reporting/SKILL.md`** alongside **`rules/reporting.rules`** (see **`AGENTS.md`** — *Kit prerequisites*).
+- **Mandatory content** for counts, failed-case **expected vs actual**, evidence, and environment metadata: **`.cursor/rules/reporting.rules.mdc`** (this file covers orchestration paths and HTML layout only).
+- **QA Kit:** For human-facing **test-plan and execution reporting** narratives, also follow **`.cursor/skills/qa-test-plan-and-reporting/SKILL.md`** alongside **`.cursor/rules/reporting.rules.mdc`** (see **`.cursor/rules/qa-automation-agent.mdc`** — *Kit prerequisites*).
 
 ### Flush reports before every execution (mandatory)
 
@@ -43,17 +43,17 @@
 
 - **First execution (project only):** When **`documents/input/PROJECT_CONTEX.md`** or **`documents/input/PROJECT_CONTEXT.md`** exists and **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** does **not**, create **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** from **`templates/PROJECT_TEST_PLAN_TEMPLATE.md`** (identity, §2 automation surface, environments, roles, reporting hooks — **no feature spec required**). This is **once per repo** unless the team deletes or renames that file intentionally.
 - **Feature intake (context + spec):** When a project context file and **`documents/input/SPEC*.md`** for the feature are both in scope, the **first feature deliverable** is **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** (from **`templates/TEST_PLAN_TEMPLATE.md`**): scope, objectives, environments, risks, entry/exit, high-level requirement → planned TC-ID trace. **Do not** skip this in favor of jumping straight to **`testcases/`** unless the user explicitly opts out.
-- **Manual QA rules:** Every test plan must respect **`rules/manual-qa-rules/01-global-qa-rules.mdc`** (source-bounded, scope gating, traceability) and **`05-output-review-rules.mdc`** (clear structure, mandatory **gaps / questions** closing section).
+- **Manual QA rules:** Every test plan must respect **.cursor/rules/manual-qa-rules/01-global-qa-rules.mdc`** (source-bounded, scope gating, traceability) and **`05-output-review-rules.mdc`** (clear structure, mandatory **gaps / questions** closing section).
 
 ### Manual test cases (before automation)
 
-- **`testcases/TC-*.md`** must comply with **`rules/manual-qa-rules/README.md`**: **`01`** + **`05`** always; **`02`**, **`03`**, **`04`** per in-scope platforms/modules. Combine with **`rules/test-case-design.rules`**; **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** enforces the binding in Cursor.
+- **`testcases/TC-*.md`** must comply with **.cursor/rules/manual-qa-rules/README.md`**: **`01`** + **`05`** always; **`02`**, **`03`**, **`04`** per in-scope platforms/modules. Combine with **`.cursor/rules/test-case-design.rules.mdc`**; **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** enforces the binding in Cursor.
 
 ### HTML reporting (every full orchestrator run)
 
 - **Playwright:** HTML output under **`automation/reports/playwright-html/`** — **new tree each run** after the mandatory flush above (Playwright built-in reporter in **`automation/frontend/playwright.config.ts`**; `open: 'never'` in CI). Open **`index.html`** after a run for the interactive report.
 - **API (pytest):** Self-contained **`automation/reports/pytest-api-report.html`** when API tests run with **`pytest-html`** (orchestrator / **`automation/api/pytest.ini`**).
-- **Markdown / JSON:** **`EXECUTION_SUMMARY.md`**, **`DETAILED_REPORT.md`**, **`last_run.json`** under **`automation/reports/`** from the orchestrator — keep totals aligned with HTML where the same run produced both (**`rules/reporting.rules`**).
+- **Markdown / JSON:** **`EXECUTION_SUMMARY.md`**, **`DETAILED_REPORT.md`**, **`last_run.json`** under **`automation/reports/`** from the orchestrator — keep totals aligned with HTML where the same run produced both (**`.cursor/rules/reporting.rules.mdc`**).
 
 ## Failure Handling
 

@@ -1,6 +1,6 @@
 # Prompt library
 
-Project rules: **`AGENTS.md`** (**Kit prerequisites:** **`templates/PROJECT_CONTEXT_TEMPLATE.md`** + **`templates/SPEC_TEMPLATE.md`** → **`documents/input/`**, then **`documents/output/`** + **`testcases/`** + **`automation/`** + **`.cursor/skills/`**), **`.cursor/rules/manual-qa-rules/README.md`** (manual test plan + TC), **`.cursor/rules/test-case-design.rules.mdc`**, **`.cursor/rules/automation.rules.mdc`**, **`.cursor/rules/reporting.rules.mdc`** (run summaries and failure narratives), **`.cursor/rules/secrets-and-env.rules.mdc`** (`.env` policy — always-on).
+Project rules: **`.cursor/rules/qa-automation-agent.mdc`** (**Kit prerequisites:** **`templates/PROJECT_CONTEXT_TEMPLATE.md`** + **`templates/SPEC_TEMPLATE.md`** → **`documents/input/`**, then **`documents/output/`** + **`testcases/`** + **`automation/`** + **`.cursor/skills/`**), **`.cursor/rules/manual-qa-rules/README.md`** (manual test plan + TC), **`.cursor/rules/test-case-design.rules.mdc`**, **`.cursor/rules/automation.rules.mdc`**, **`.cursor/rules/reporting.rules.mdc`** (run summaries and failure narratives), **`.cursor/rules/secrets-and-env.rules.mdc`** (`.env` policy — always-on).
 
 > **Canonical rule paths:** Normative rules live under **`.cursor/rules/*.rules.mdc`**. Any `rules/<name>.rules` citation in this kit is shorthand for **`.cursor/rules/<name>.rules.mdc`**.
 
@@ -33,5 +33,5 @@ Project rules: **`AGENTS.md`** (**Kit prerequisites:** **`templates/PROJECT_CONT
 
 ## Quick links
 
-- **`PROMPT.md`** (repo root) — index + one-liners  
+- **`prompts/README.md`** — index + one-liners  
 - **Execution script:** `automation/scripts/run_sequential_and_report.py` (referenced by prompt **00**)

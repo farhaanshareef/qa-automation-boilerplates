@@ -6,7 +6,7 @@
 
 Applies to all UI automation tests for web applications.
 
-**QA Kit:** Intake comes from **`documents/input/`** (see **`AGENTS.md`** — *Kit prerequisites*). When project context **§2** includes **`Web`**, use **Playwright** in **`automation/frontend/`** and follow **`.cursor/skills/qa-playwright-automation/SKILL.md`** with **`rules/automation.rules`**.
+**QA Kit:** Intake comes from **`documents/input/`** (see **`.cursor/rules/qa-automation-agent.mdc`** — *Kit prerequisites*). When project context **§2** includes **`Web`**, use **Playwright** in **`automation/frontend/`** and follow **`.cursor/skills/qa-playwright-automation/SKILL.md`** with **`.cursor/rules/automation.rules.mdc`**.
 
 ## Core Principles
 

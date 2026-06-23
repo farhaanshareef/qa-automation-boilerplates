@@ -2,7 +2,7 @@
 # BUG REPORTING RULES
 # ================================
 
-After automated or manual runs, **expected vs actual** and **evidence** for failures align with **`rules/reporting.rules`** before escalation to a defect record below.
+After automated or manual runs, **expected vs actual** and **evidence** for failures align with **`.cursor/rules/reporting.rules.mdc`** before escalation to a defect record below.
 
 ## Required Fields
 

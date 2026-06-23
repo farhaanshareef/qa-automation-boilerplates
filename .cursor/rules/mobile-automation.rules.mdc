@@ -11,7 +11,7 @@ alwaysApply: true
 
 Applies to every Android and iOS test, screen object, gesture helper, fixture, and config file under **`automation/mobile/`**. Stack: **Appium-Python-Client ≥ 2.x** against **Appium Server 2** (no `/wd/hub` suffix), **pytest**, **pytest-html**, **python-dotenv**.
 
-**QA Kit:** Intake from **`documents/input/`** (see **`AGENTS.md`** — *Kit prerequisites*). When project context **§2** includes **`Mobile`** or **`Mixed`** with mobile, implement and extend tests using the **`.cursor/skills/qa-appium-automation/SKILL.md`** skill (the *how-to*) on top of this rule (the *what*).
+**QA Kit:** Intake from **`documents/input/`** (see **`.cursor/rules/qa-automation-agent.mdc`** — *Kit prerequisites*). When project context **§2** includes **`Mobile`** or **`Mixed`** with mobile, implement and extend tests using the **`.cursor/skills/qa-appium-automation/SKILL.md`** skill (the *how-to*) on top of this rule (the *what*).
 
 **Authoritative companions (do not duplicate; defer):**
 
@@ -124,7 +124,7 @@ Sonar / code review will flag any `TODO_LOCATOR_*` older than the team's documen
 - **Every test** carries its `TC-MOB-NNN` id on the **first line of the function docstring** (kit convention used by `automation/mobile/tests/test_smoke.py`):
   ```python
   def test_tc_mob_007_login_with_valid_credentials(driver):
-      """TC-MOB-007 — happy path login (rules/mobile-automation.rules)"""
+      """TC-MOB-007 — happy path login (.cursor/rules/mobile-automation.rules.mdc)"""
   ```
   This is the same convention the API and frontend layers use; it lets `pytest -k tc_mob_007`, `grep "TC-MOB-007"`, and the orchestrator's TC-ID extractor all work without a custom marker.
 - **Every new or renamed test** updates `testcases/TRACEABILITY.md` (TC-ID ↔ `automation/mobile/tests/test_<feature>.py::test_*`) **in the same change** (`automation-architecture.rules.mdc` §4).

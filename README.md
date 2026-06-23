@@ -49,8 +49,8 @@ Verify with `/api-automation-js` — it should reference `documents/input/PROJEC
 
 ### Step 0 — Open the project in Cursor
 
-- Open this folder in **Cursor** (reads `AGENTS.md`, `.cursorrules`, `.cursor/rules/qa-automation-agent.mdc` automatically).
-- Canonical contracts: **`AGENTS.md`**, **`.cursorrules`**, **`.cursor/skills/`**, **`.cursor/rules/`**.
+- Open this folder in **Cursor** (reads `.cursorrules` and `.cursor/rules/qa-automation-agent.mdc` automatically).
+- Canonical contracts: **`.cursorrules`**, **`.cursor/skills/`**, **`.cursor/rules/`**.
 
 ### Step 1 — Required inputs
 
@@ -73,7 +73,7 @@ Verify with `/api-automation-js` — it should reference `documents/input/PROJEC
 Example:
 
 ```text
-Follow AGENTS.md. Read documents/input/PROJECT_CONTEXT.md and documents/input/SPEC-<FEATURE>.md,
+Follow .cursor/rules/qa-automation-agent.mdc. Read documents/input/PROJECT_CONTEXT.md and documents/input/SPEC-<FEATURE>.md,
 then run the full pipeline: test plans, testcases + TRACEABILITY, automation under automation/backend/, run, report.
 ```
 
@@ -168,9 +168,9 @@ See **`automation/README.md`** and **`automation/backend/README.md`** for TestRa
 | **`documents/output/`** | Agent-generated test plans and reviews. |
 | **`testcases/`** | `TC-*.md`, `TRACEABILITY.md`. |
 | **`templates/`** | Intake and test-plan templates. |
-| **`prompts/`**, **`rules/`** | Copy-paste prompts and normative rules (canonical: `.cursor/rules/*.rules.mdc`). |
+| **`prompts/`** | Copy-paste pipeline prompts. |
 
-**Root files:** **`AGENTS.md`** (primary contract), **`PROMPT.md`** (quick links), **`README.md`** (this file).
+**Root files:** **`.cursorrules`**, **`README.md`** (this file).
 
 ---
 
@@ -227,8 +227,7 @@ documents/input/PROJECT_CONTEXT.md + SPEC-<FEATURE>.md
 
 Copy or sync:
 
-- `AGENTS.md`, `README.md`, `.cursorrules`, `.cursor/`
-- `rules/` (or rely on `.cursor/rules/` only)
+- `README.md`, `.cursorrules`, `.cursor/`
 - `templates/`, `documents/README.md`, `testcases/README.md`
 - `automation/backend/` skeleton (or regenerate from test cases)
 
@@ -238,4 +237,4 @@ Do **not** copy `node_modules/`, `.env`, `automation/reports/`, or `**/logs/`.
 
 ## Rule index
 
-See **`rules/README.md`** and **`.cursor/rules/README.md`**.
+See **`.cursor/rules/README.md`**.

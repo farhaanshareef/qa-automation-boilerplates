@@ -72,7 +72,7 @@ Proceed to **Pre-flight** when the first message already includes an `@`-path to
 
 ## Authoritative contract — load these in order before doing anything
 
-1. **`AGENTS.md`** — kit role, **Kit prerequisites**, **Phase B (manual export)** ordering, and the rule index. **Phase B is your phase.**
+1. **`.cursor/rules/qa-automation-agent.mdc`** — kit role, **Kit prerequisites**, **Phase B (manual export)** ordering, and the rule index. **Phase B is your phase.**
 2. **`.cursor/rules/qa-automation-agent.mdc`** — always-on persona, pre-flight ordering (project context → feature spec → manual cases → automation), and *Start from scratch* discovery rules for **`documents/input/`**.
 3. **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** — Cursor binding for **`.cursor/rules/manual-qa-rules/`**: when authoring `testcases/TC-*.md`, you **must** apply the rules folder, not skip it for "speed". Defers to *stricter* no-assumption / source-bound behavior on conflict.
 4. **`.cursor/rules/manual-qa-rules/`** — **always**:

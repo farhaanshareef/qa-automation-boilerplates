@@ -46,7 +46,7 @@ The review is invalid without all four (per the rule §1):
 
 1. **User story / spec** — `documents/input/SPEC-<FEATURE>.md` or a path the user @-mentions, or pasted text in chat. Must include or link to **acceptance criteria**.
 2. **Figma source** — a `figma.com/design/...` URL (or `figma.com/board/...` for FigJam, `figma.com/make/...` for Make). Parse `fileKey` and `nodeId` per the MCP server's URL parsing rules.
-3. **Active project context** — `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (`AGENTS.md` precedence). Use **§2** to know whether responsive / native-app expectations apply.
+3. **Active project context** — `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (`.cursor/rules/qa-automation-agent.mdc` precedence). Use **§2** to know whether responsive / native-app expectations apply.
 4. **Feature name** — short kebab-case slug used in the deliverable filename and gap IDs (e.g. `profile`, `checkout`, `contact-us`).
 
 If any are missing: **ask once, list which are missing, stop**. Do not synthesize a story or pick a "default" Figma frame.

@@ -21,7 +21,7 @@ The output is **upstream of merge**. Approved fixes should be re-reviewed via th
 | 1 | PR identity | PR number / URL (e.g. `https://github.com/<org>/<repo>/pull/123`), branch, author. The agent will run `gh pr view <PR>` itself. |
 | 2 | Diff scope | Either the PR is open and accessible via `gh`, or paste the full diff in chat. Reviewing only the `tests/` slice when fixtures / clients / `settings.py` also changed produces a false-clean result. |
 | 3 | Linked spec / TC-IDs | `documents/input/SPEC-<FEATURE>.md` for the touched surface, plus `testcases/TC-API-*.md` rows the PR claims to implement. If absent, coverage findings drop to `Confidence: Low` and you'll get a Clarification Question instead of a Critical. |
-| 4 | Project context | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `AGENTS.md`). Used to know the §2 surface and which roles the *Coverage Map* should cross-check. |
+| 4 | Project context | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `.cursor/rules/qa-automation-agent.mdc`). Used to know the §2 surface and which roles the *Coverage Map* should cross-check. |
 
 If any are missing, the agent will ask once and stop — do **not** expect it to invent a spec or guess which PR.
 

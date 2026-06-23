@@ -8,15 +8,15 @@
 
 Before expecting the agent to run the full **QA Lead Kit** pipeline, teams **create intake under `documents/input/`** using **`templates/`**:
 
-- **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** (or maintain **`documents/input/PROJECT_CONTEX.md`** per **`AGENTS.md`** / **`.cursor/rules/qa-automation-agent.mdc`**).
+- **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** (or maintain **`documents/input/PROJECT_CONTEX.md`** per **`.cursor/rules/qa-automation-agent.mdc`** / **`.cursor/rules/qa-automation-agent.mdc`**).
 - **`templates/SPEC_TEMPLATE.md`** → **`documents/input/SPEC-<FEATURE>.md`** (filename **must start with `SPEC`**).
 
-Then the agent: reads **`documents/input/`**; writes **test plans** to **`documents/output/`** (see **`rules/execution.rules`**); writes **manual cases** to **`testcases/`** with **`rules/manual-qa-rules/`**; implements **`automation/`** by project context **§2** using **`.cursor/skills/qa-playwright-automation`** (Web), **`qa-appium-automation`** (Mobile), **`qa-api-automation`** (API); finishes with **`qa-test-plan-and-reporting`** and **`rules/reporting.rules`**.
+Then the agent: reads **`documents/input/`**; writes **test plans** to **`documents/output/`** (see **`.cursor/rules/execution.rules.mdc`**); writes **manual cases** to **`testcases/`** with **.cursor/rules/manual-qa-rules/`**; implements **`automation/`** by project context **§2** using **`.cursor/skills/qa-playwright-automation`** (Web), **`qa-appium-automation`** (Mobile), **`qa-api-automation`** (API); finishes with **`qa-test-plan-and-reporting`** and **`.cursor/rules/reporting.rules.mdc`**.
 
 ## Intake: context + spec
 
-- On **first** use of the kit for this repo: if **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** is missing and **`documents/input/PROJECT_CONTEX.md`** or **`documents/input/PROJECT_CONTEXT.md`** exists, create the **project** test plan in **`documents/output/Test Plan/`** per **`templates/PROJECT_TEST_PLAN_TEMPLATE.md`** and **`rules/execution.rules`**.
-- When work is driven by a project context file (**`PROJECT_CONTEX.md`** or **`PROJECT_CONTEXT.md`**) and **`documents/input/SPEC*.md`** for the feature, create and save **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** first (see **`templates/TEST_PLAN_TEMPLATE.md`** and **`rules/execution.rules`**) **using** **`rules/manual-qa-rules/`** (`01`, `05`, and layer `02`/`03`/`04` as applicable per **`rules/manual-qa-rules/README.md`**) before expanding **`testcases/TC-*.md`** (same manual rules + **`rules/test-case-design.rules`**) and automation.
+- On **first** use of the kit for this repo: if **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** is missing and **`documents/input/PROJECT_CONTEX.md`** or **`documents/input/PROJECT_CONTEXT.md`** exists, create the **project** test plan in **`documents/output/Test Plan/`** per **`templates/PROJECT_TEST_PLAN_TEMPLATE.md`** and **`.cursor/rules/execution.rules.mdc`**.
+- When work is driven by a project context file (**`PROJECT_CONTEX.md`** or **`PROJECT_CONTEXT.md`**) and **`documents/input/SPEC*.md`** for the feature, create and save **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** first (see **`templates/TEST_PLAN_TEMPLATE.md`** and **`.cursor/rules/execution.rules.mdc`**) **using** **.cursor/rules/manual-qa-rules/`** (`01`, `05`, and layer `02`/`03`/`04` as applicable per **.cursor/rules/manual-qa-rules/README.md`**) before expanding **`testcases/TC-*.md`** (same manual rules + **`.cursor/rules/test-case-design.rules.mdc`**) and automation.
 
 ### Start from scratch — context and spec sources only
 
@@ -41,7 +41,7 @@ Automation is derived from **approved detailed test cases** (`test-case-design.r
 4. **Tag traceability:** In code, include the **Test Case ID** (docstring or `@pytest.mark.case_id("TC-...")` / equivalent).
 5. **Update mapping:** Keep `testcases/TRACEABILITY.md` (or project standard) in sync — **Test Case ID ↔ automated test node**.
 6. **Review:** No duplicate automation for the same ID unless parameterized; skip or `xfail` with reason if blocked.
-7. **Execute & report:** Full-stack runs via **`automation/scripts/run_sequential_and_report.py`**; HTML artifacts under **`automation/reports/`** per **`rules/execution.rules`**. Human-facing run summaries and failure notes follow **`rules/reporting.rules`**.
+7. **Execute & report:** Full-stack runs via **`automation/scripts/run_sequential_and_report.py`**; HTML artifacts under **`automation/reports/`** per **`.cursor/rules/execution.rules.mdc`**. Human-facing run summaries and failure notes follow **`.cursor/rules/reporting.rules.mdc`**.
 
 ## Automation scope
 

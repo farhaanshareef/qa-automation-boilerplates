@@ -87,7 +87,7 @@ def main() -> None:
 
     doc.add_heading("Phase 9 — Cursor kit ergonomics (skills and rules)", level=1)
     add_numbered_paragraph(doc, "Add .cursor/skills/<skill-name>/SKILL.md for recurring workflows (full pipeline, API-only run, CI troubleshooting).")
-    add_numbered_paragraph(doc, "Keep .cursor/rules/ for short always-on conventions; link to AGENTS.md and rules/ to avoid duplicating long playbooks.")
+    add_numbered_paragraph(doc, "Keep .cursor/rules/ for short always-on conventions; link to qa-automation-agent.mdc to avoid duplicating long playbooks.")
     add_numbered_paragraph(doc, "Optional: automation/README.md with commands, CI overview, and environment matrix for quick onboarding.")
     add_numbered_paragraph(doc, "Agent-behavior bullets from Phase 10 are merged into .cursor/rules/qa-automation-agent.mdc; split by globs into additional .mdc files only if rules grow large or conflict.")
 
@@ -96,7 +96,7 @@ def main() -> None:
         level=1,
     )
     doc.add_paragraph(
-        "Principles adapted from project-rules.mdc (spec-in, device verification, no duplicate work). "
+        "Principles: spec-in intake, no duplicate work, traceability from spec to automation. "
         "Map Maestro-specific items to this kit: pytest, Playwright, Appium, markdown/TRACEABILITY — not the Vital folder tree unless you adopt that stack. "
         "Core items below are reflected in .cursor/rules/qa-automation-agent.mdc (always-apply rule)."
     )

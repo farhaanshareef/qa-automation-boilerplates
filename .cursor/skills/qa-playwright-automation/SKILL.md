@@ -287,7 +287,7 @@ npm run test:headed
 "test:e2e:ui": "playwright test --ui"
 ```
 
-Sequential full stack: from **`automation/`**, run **`python3 scripts/run_sequential_and_report.py`** — Playwright uses **`--workers=1`**; local config may set `fullyParallel: false`. That script **flushes** prior **`../reports/playwright-html/`**, pytest HTML, and orchestrator Markdown/JSON **before** the run (**`rules/execution.rules`**).
+Sequential full stack: from **`automation/`**, run **`python3 scripts/run_sequential_and_report.py`** — Playwright uses **`--workers=1`**; local config may set `fullyParallel: false`. That script **flushes** prior **`../reports/playwright-html/`**, pytest HTML, and orchestrator Markdown/JSON **before** the run (**`.cursor/rules/execution.rules.mdc`**).
 
 For **Playwright-only** runs under **`automation/frontend`**, **`npm test`** / **`npm run test:headed`** run **`npm run clean:reports`** first so each execution gets a **new** HTML report.
 

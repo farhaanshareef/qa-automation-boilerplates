@@ -66,7 +66,7 @@ Proceed only when the first message supplies **both** a spec **and** explicit in
 
 ---
 
-1. **`AGENTS.md`** — kit role, prerequisites, pipeline ordering, and **API-only scope** rules (when `PROJECT_CONTEXT.md §2` is `API`, do not author UI / mobile tests for this intake).
+1. **`.cursor/rules/qa-automation-agent.mdc`** — kit role, prerequisites, pipeline ordering, and **API-only scope** rules (when `PROJECT_CONTEXT.md §2` is `API`, do not author UI / mobile tests for this intake).
 2. **`.cursor/rules/qa-automation-agent.mdc`** — always-on persona + start-from-scratch ordering.
 3. **`.cursor/rules/automation-architecture.rules.mdc`** — layered clients / payloads / utils / tests, condition-based assertions, Type/Module/Feature layout, TC-ID traceability.
 4. **`.cursor/rules/api-automation.rules.mdc`** — API-specific *what* (clients per resource family, payloads per surface, schemas, status + body + schema assertions, parameterized negative coverage). **Same behavioral contract as Python, JS, and Java**; implementation is TypeScript-only here.

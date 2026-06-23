@@ -1,6 +1,6 @@
 # Prompt: Translate detailed test cases to automation
 
-Use after **detailed test cases** exist (per **`test-case-design.rules`** and **`rules/manual-qa-rules/`** — **`01`**, **`05`**, layer **`02`/`03`/`04`** as used for that feature). Follow **`automation.rules`**, **`api-automation.rules`**, **`frontend-automation.rules`**, and **`mobile-automation.rules`** as applicable.
+Use after **detailed test cases** exist (per **`test-case-design.rules`** and **.cursor/rules/manual-qa-rules/`** — **`01`**, **`05`**, layer **`02`/`03`/`04`** as used for that feature). Follow **`automation.rules`**, **`api-automation.rules`**, **`frontend-automation.rules`**, and **`mobile-automation.rules`** as applicable.
 
 ---
 
@@ -10,9 +10,9 @@ Use after **detailed test cases** exist (per **`test-case-design.rules`** and **
 2. **Tech stack** — e.g. pytest + requests (API), Playwright (web), Appium (mobile).
 3. **Repository layout** — where clients, pages, and tests live.
 
-**Repository intake (this QA kit):** Intake is prepared per **`AGENTS.md`** — *Kit prerequisites* (`templates/` → **`documents/input/`**). Before implementing, read **`documents/input/PROJECT_CONTEX.md`** if present, else **`documents/input/PROJECT_CONTEXT.md`** if present. Re-read or align with **`documents/input/SPEC*.md`** when automation must match named endpoints, URLs, or roles from the PM spec. Route UI / mobile / API work by context **§2** using **`.cursor/skills/qa-playwright-automation`**, **`qa-appium-automation`**, or **`qa-api-automation`** as applicable.
+**Repository intake (this QA kit):** Intake is prepared per **`.cursor/rules/qa-automation-agent.mdc`** — *Kit prerequisites* (`templates/` → **`documents/input/`**). Before implementing, read **`documents/input/PROJECT_CONTEX.md`** if present, else **`documents/input/PROJECT_CONTEXT.md`** if present. Re-read or align with **`documents/input/SPEC*.md`** when automation must match named endpoints, URLs, or roles from the PM spec. Route UI / mobile / API work by context **§2** using **`.cursor/skills/qa-playwright-automation`**, **`qa-appium-automation`**, or **`qa-api-automation`** as applicable.
 
-**Start from scratch:** When the user requests a **scratch** / greenfield cycle, read **context** and **spec** **only** from **`documents/input/`** in the order **`PROJECT_CONTEX.md`** → **`PROJECT_CONTEXT.md`** if needed → all **`SPEC*.md`** there (see **`.cursor/rules/qa-automation-agent.mdc`** and **`rules/automation.rules`** — *Start from scratch*). Do not treat **`templates/`** or **`documents/output/`** as the live product **source** for that intake unless the user explicitly overrides.
+**Start from scratch:** When the user requests a **scratch** / greenfield cycle, read **context** and **spec** **only** from **`documents/input/`** in the order **`PROJECT_CONTEX.md`** → **`PROJECT_CONTEXT.md`** if needed → all **`SPEC*.md`** there (see **`.cursor/rules/qa-automation-agent.mdc`** and **`.cursor/rules/automation.rules.mdc`** — *Start from scratch*). Do not treat **`templates/`** or **`documents/output/`** as the live product **source** for that intake unless the user explicitly overrides.
 
 ---
 

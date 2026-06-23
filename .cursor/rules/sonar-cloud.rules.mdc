@@ -9,7 +9,7 @@ These rules govern static analysis, code health, and the SonarCloud **Quality Ga
 
 **Authoritative companions (do not duplicate; defer to them):**
 
-- **`AGENTS.md`** — pipeline, deliverable locations, TC-ID traceability.
+- **`.cursor/rules/qa-automation-agent.mdc`** — pipeline, deliverable locations, TC-ID traceability.
 - **`.cursor/rules/automation-architecture.rules.mdc`** — layered locators / data / actions, Type/Module/Feature layout.
 - **`.cursor/rules/secrets-and-env.rules.mdc`** — every credential, token, API key, base URL → `.env` only; covers Sonar items 8 and "no hardcoded credentials" at a higher fidelity. **Sonar must not relax these.**
 - **`.cursor/rules/automation.rules.mdc`** + **`api-automation.rules.mdc`** + **`frontend-automation.rules.mdc`** + **`mobile-automation.rules.mdc`** — per-layer authoring standards.

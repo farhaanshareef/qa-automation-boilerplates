@@ -27,7 +27,7 @@
 | Project context | `documents/input/PROJECT_CONTEXT.md` or `documents/input/PROJECT_CONTEX.md` |
 | Test strategy (if any) | `documents/input/TEST_STRATEGY.md` |
 | Project test plan (baseline) | `documents/output/Test Plan/PROJECT_TEST_PLAN.md` — includes **governed environments**, **Lighthouse**, **performance (API under 3s, web ≤ 3s)**, **Red Hat / security reports**; keep feature plans consistent with that baseline |
-| Manual QA rules (apply while writing this plan) | **`rules/manual-qa-rules/README.md`** — **`01-global`**, **`05-output-review`**, and layer **`02`/`03`/`04`** per in-scope platforms |
+| Manual QA rules (apply while writing this plan) | **.cursor/rules/manual-qa-rules/README.md`** — **`01-global`**, **`05-output-review`**, and layer **`02`/`03`/`04`** per in-scope platforms |
 
 ---
 
@@ -98,7 +98,7 @@ Feature delivery must respect the **project** gates in **`PROJECT_TEST_PLAN.md`*
 
 ## 10. Reporting
 
-- After execution: **Playwright HTML** (`**automation/reports/playwright-html/**`), **pytest-html** (`**automation/reports/pytest-api-report.html`**), and orchestrator Markdown under **`automation/reports/`**; see **`rules/execution.rules`**.
+- After execution: **Playwright HTML** (`**automation/reports/playwright-html/**`), **pytest-html** (`**automation/reports/pytest-api-report.html`**), and orchestrator Markdown under **`automation/reports/`**; see **`.cursor/rules/execution.rules.mdc`**.
 
 ---
 

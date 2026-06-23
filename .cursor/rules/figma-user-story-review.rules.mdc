@@ -19,7 +19,7 @@ Applies whenever the agent is asked to **review a user story against a Figma des
 
 **Authoritative companions (do not duplicate; defer):**
 
-- **`AGENTS.md`** — kit prerequisites, intake from `documents/input/`, output to `documents/output/`.
+- **`.cursor/rules/qa-automation-agent.mdc`** — kit prerequisites, intake from `documents/input/`, output to `documents/output/`.
 - **`.cursor/rules/manual-qa-rules/01-global-qa-rules.mdc`** — source-bound generation, no-assumption rule, traceability, scope-gating, non-duplication. **Every gap finding must cite the user-story line / acceptance criterion it derives from.**
 - **`.cursor/rules/manual-qa-rules/05-output-review-rules.mdc`** — mandatory **Gaps / Questions / Assumptions** closing section (with Missing Information, Ambiguities, Blocked or Untestable, Assumptions Avoided, Clarification Questions).
 - **`.cursor/rules/manual-qa-rules/03-frontend-qa-rules.mdc`** — UI / UX coverage shape this rule's findings should drive testcases towards once accepted.
@@ -34,7 +34,7 @@ The review is invalid without **all four**:
 | 1 | **User story / spec** | `documents/input/SPEC-<FEATURE>.md`, or a user-story document the user @-mentions, or pasted text | **Ask once, then stop.** Do not synthesize a story. |
 | 2 | **Acceptance criteria** | Inside (1) or supplied separately | Same — stop and ask. |
 | 3 | **Figma source** | `figma.com/design/...` URL (or `figma.com/board/...`, `figma.com/make/...`) — see `mcps/plugin-figma-figma` server use instructions | Stop and ask for the URL. Do **not** review from screenshots alone unless the user explicitly says so. |
-| 4 | **Active project context** | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `AGENTS.md`) — used to know whether the surface is `Web`, `Mobile`, `Mixed` | If missing, proceed but note in the deliverable that responsive / native-app expectations could not be verified. |
+| 4 | **Active project context** | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `.cursor/rules/qa-automation-agent.mdc`) — used to know whether the surface is `Web`, `Mobile`, `Mixed` | If missing, proceed but note in the deliverable that responsive / native-app expectations could not be verified. |
 
 The agent **must** open the Figma source via the **`plugin-figma-figma`** MCP server (`get_design_context`, `get_screenshot`, `get_metadata` — and `get_figjam` for `figma.com/board/...` URLs). Reading from a static screenshot only is allowed **only** when the user explicitly attaches an image and says "Figma URL not available".
 

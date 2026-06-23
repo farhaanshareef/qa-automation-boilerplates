@@ -27,7 +27,7 @@ Automation in a PR should trace to the **complete API workflow** (**`.cursor/age
 
 ## Authoritative contract — load before reviewing
 
-1. **`AGENTS.md`** — kit Constitution, pipeline ordering, `documents/input/` and `documents/output/` semantics.
+1. **`.cursor/rules/qa-automation-agent.mdc`** — kit Constitution, pipeline ordering, `documents/input/` and `documents/output/` semantics.
 2. **`.cursor/rules/api-automation-pr-review.rules.mdc`** — the 12 review dimensions, severity ladder, output schema, traceability + coverage check, deliverable path.
 3. **`.cursor/skills/qa-api-automation-pr-review/SKILL.md`** — the *how-to* (8-step workflow, finding-id format, output template, quick-reference tables).
 4. **`prompts/10-api-automation-pr-review.md`** — copy-paste prompt template the user is invoking. Treat its inputs (PR identity / diff / spec+TC-IDs / project context) as your intake checklist.

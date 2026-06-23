@@ -23,7 +23,7 @@ This rule is the **review** counterpart to the **authoring** rules. It does **no
 
 **Authoritative companions (do not duplicate; defer):**
 
-- **`AGENTS.md`** — kit prerequisites, intake from `documents/input/`, output to `documents/output/`, TC-ID traceability.
+- **`.cursor/rules/qa-automation-agent.mdc`** — kit prerequisites, intake from `documents/input/`, output to `documents/output/`, TC-ID traceability.
 - **`.cursor/rules/api-automation.rules.mdc`** — *what* API tests must do (assertions, schema validation, coverage shape, auth handling). The reviewer enforces this end-to-end.
 - **`.cursor/skills/qa-api-automation/SKILL.md`** — the *how-to* the PR is supposed to follow (Constitution: status + body + schema + headers; happy + negative + boundary; secrets via `settings.py`; payloads in `payloads/`; `responses` for mocks; clean run before handoff).
 - **`.cursor/rules/automation-architecture.rules.mdc`** — layered **clients / payloads / schemas / utils / tests**, **Type/Module/Feature** layout, **TC-API-* traceability**.
@@ -42,7 +42,7 @@ The review is invalid without **all four**:
 | 1 | **PR identity** | PR number / URL (e.g. `gh pr view 123`), branch name, author, target branch | **Ask once, list missing, stop.** Do not guess which PR. |
 | 2 | **Diff scope** | `git diff <base>...<head>` for the PR, or the GitHub diff URL, or pasted diff. Must include every file touched, not just tests. | Stop and ask. Reviewing only tests when fixtures or clients also changed produces a false-clean result. |
 | 3 | **Linked spec / TC-IDs** | `documents/input/SPEC-<FEATURE>.md`, `testcases/TC-API-*.md` rows referenced by the PR description, or the user pointing at them | If missing, the reviewer can still grade structure / secrets / duplication, but **must** flag *coverage* findings as `Confidence: Low` and ask for the spec in the **Clarification Needed** section. |
-| 4 | **Active project context** | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `AGENTS.md`) | If missing, proceed but record in the deliverable that *role × endpoint* matrices and per-environment base-URL switching could not be cross-checked. |
+| 4 | **Active project context** | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `.cursor/rules/qa-automation-agent.mdc`) | If missing, proceed but record in the deliverable that *role × endpoint* matrices and per-environment base-URL switching could not be cross-checked. |
 
 The agent **must** read the diff itself (not summaries) and **must** open the touched files at HEAD to see them in context. Reviewing a one-line patch in isolation is forbidden — assertions, fixtures, and the `settings.py` accessor live in different files and must be cross-referenced.
 

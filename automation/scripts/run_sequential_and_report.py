@@ -135,7 +135,7 @@ def main() -> int:
 
 ## Reporting standard
 
-For human summaries, tickets, and triage: follow **`rules/reporting.rules`** — include **total / passed / failed / skipped**, and for each **failed** item document **expected vs actual** plus **evidence** (log paths above, JUnit XML).
+For human summaries, tickets, and triage: follow **`.cursor/rules/reporting.rules.mdc`** — include **total / passed / failed / skipped**, and for each **failed** item document **expected vs actual** plus **evidence** (log paths above, JUnit XML).
 
 """
     (REPORTS / "EXECUTION_SUMMARY.md").write_text(summary, encoding="utf-8")

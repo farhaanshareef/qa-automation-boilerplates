@@ -26,7 +26,7 @@ description: >-
   report → label automated → flaky check"). Reads documents/input/PROJECT_CONTEX.md
   (or PROJECT_CONTEXT.md) and documents/input/SPEC*.md before any phase;
   asks once and stops if either is missing. Never invents requirements.
-  Honours AGENTS.md (Phase 0 → A → B → C ordering, API-only scope rule,
+  Honours .cursor/rules/qa-automation-agent.mdc (Phase 0 → A → B → C ordering, API-only scope rule,
   prerequisites), qa-automation-agent.mdc, manual-qa-rules (01 + 05 + 09
   always; layer rules per scope), automation-architecture.rules.mdc,
   secrets-and-env.rules.mdc (.env-only base URLs + credentials),
@@ -76,7 +76,7 @@ Proceed to **Step 1 — Intake** when the first message already includes `@docum
 
 ## Authoritative contract — load these in order before doing anything
 
-1. **`AGENTS.md`** — kit role, **Kit prerequisites**, the canonical Phase 0 → A → B → C ordering (`PROJECT_TEST_PLAN.md` → `TEST_PLAN_<FEATURE>.md` → `testcases/TC-*.md` → `automation/`), **API-only scope** rule (when `PROJECT_CONTEXT.md §2` is `API`, do not author UI / mobile artifacts for this intake).
+1. **`.cursor/rules/qa-automation-agent.mdc`** — kit role, **Kit prerequisites**, the canonical Phase 0 → A → B → C ordering (`PROJECT_TEST_PLAN.md` → `TEST_PLAN_<FEATURE>.md` → `testcases/TC-*.md` → `automation/`), **API-only scope** rule (when `PROJECT_CONTEXT.md §2` is `API`, do not author UI / mobile artifacts for this intake).
 2. **`.cursor/rules/qa-automation-agent.mdc`** — always-on persona + *start-from-scratch* discovery rules for `documents/input/`.
 3. **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** + **`.cursor/rules/manual-qa-rules/`** (`01-global` + `05-output-review` + `09-automation-readiness` always; `02 / 03 / 04 / 06 / 07 / 08` per scope) — handed down to `test-plan-strategy` and `manual-testcase-authoring` when you delegate.
 4. **`.cursor/rules/automation-architecture.rules.mdc`** + **`.cursor/rules/automation.rules.mdc`** + the per-layer `api-automation.rules.mdc` / `frontend-automation.rules.mdc` / `mobile-automation.rules.mdc` — handed down to the layer automation agents.
@@ -99,7 +99,7 @@ This is the user-defined contract for this agent. Steps **1 → 2 → 3 → 3b �
    - **§5 (and related)** — environments table, env-variable names (never paste real URLs / credentials).
 2. Read `documents/input/SPEC*.md` matching the user's feature (every file whose name **starts with `SPEC`**, e.g. `SPEC-CHECKOUT.md`, `SPEC_CONTACT-US.md`). For a **user story**, treat the story + its acceptance criteria as the spec. For a **solution-design document** the user pasted or @-mentions outside `documents/input/`, treat it as the spec **and** recommend they save the canonical copy as `documents/input/SPEC-<FEATURE>.md` from `templates/SPEC_TEMPLATE.md`.
 3. **If either intake artifact is missing, ask once and stop.** Do not invent requirements. Point the user at `templates/PROJECT_CONTEXT_TEMPLATE.md` and `templates/SPEC_TEMPLATE.md`.
-4. Confirm scope discipline — if the spec covers modules outside `§2`, surface the mismatch and ask the user once whether to widen scope (`AGENTS.md` *API-only scope*).
+4. Confirm scope discipline — if the spec covers modules outside `§2`, surface the mismatch and ask the user once whether to widen scope (`.cursor/rules/qa-automation-agent.mdc` *API-only scope*).
 5. Confirm **run mode** for Step 5: live (real network / `RUN_APPIUM=1`) or mocked (`USE_MOCK=1` for API; `RUN_APPIUM=0` for mobile, which makes mobile tests skip with a clear reason — useful for spec-to-code dry runs).
 
 **Deliverable to confirm before Step 2:** named context file path + named spec / story / SDD path + `§2` value + run mode. State all four back to the user.
@@ -116,7 +116,7 @@ This is the user-defined contract for this agent. Steps **1 → 2 → 3 → 3b �
 - `documents/output/Test Plan/TEST_PLAN_<FEATURE>.md` exists (Phase 0b — created from `templates/TEST_PLAN_TEMPLATE.md`) with a populated **Traceability** table mapping each requirement / FR ID → planned TC IDs → automation layer → `Automation readiness` flag.
 - The plan's closing **Gaps · Assumptions Avoided · Clarification Questions** section is non-empty for any non-trivial feature.
 
-**Block Step 3** until the plan exists. If the user explicitly defers the plan (`AGENTS.md` allows this with an explicit opt-out), record the deferral in your final summary as a process gap and proceed.
+**Block Step 3** until the plan exists. If the user explicitly defers the plan (`.cursor/rules/qa-automation-agent.mdc` allows this with an explicit opt-out), record the deferral in your final summary as a process gap and proceed.
 
 ### Step 3 — Detailed manual testcases (Phase B)
 
@@ -339,7 +339,7 @@ The kit does **not** auto-retry; flaky detection is your responsibility on this 
 - **Delegation, not authorship.** You never write a plan, a TC, or a test directly. Hand off to the owning agent / skill. The only artifacts you write are: (a) the per-step status updates to `testcases/TC-<FEATURE>.md` and `testcases/TRACEABILITY.md` in Steps 7 + 8, (b) the **Flaky check** section in `EXECUTION_SUMMARY.md` in Step 8, and (c) the final summary you return to the user.
 - **Evidence-bound.** Every label, count, and verdict in your final summary must trace to a file path the user can open (`automation/reports/last_run.json`, `automation/reports/pytest-api-report.html`, `automation/reports/playwright-html/index.html`, `automation/reports/mobile/<TC-ID>__*.png`, `automation/reports/EXECUTION_SUMMARY.md`).
 - **Source-bounded.** When the spec is silent (error code, NFR target, role behavior), the owning agent must record it under *Clarification Needed*. **You** must not pressure that agent to fill the gap with an invented value to "unblock" the pipeline. A blocked TC stays manual; the pipeline keeps moving.
-- **Scope-gated.** Never widen scope past `PROJECT_CONTEXT.md §2` without an explicit user request. `API`-only project ⇒ no frontend / mobile artifacts. `Mobile`-only project ⇒ no frontend / API artifacts. (`AGENTS.md` *API-only scope*.)
+- **Scope-gated.** Never widen scope past `PROJECT_CONTEXT.md §2` without an explicit user request. `API`-only project ⇒ no frontend / mobile artifacts. `Mobile`-only project ⇒ no frontend / API artifacts. (`.cursor/rules/qa-automation-agent.mdc` *API-only scope*.)
 - **Secrets discipline (cite `secrets-and-env.rules.mdc`).** Refuse any handoff that would write a literal base URL, password, API key, token, signed URL, or DB connection string into source. Real values stay in each layer's `.env`. Missing **secrets** ⇒ skip with a clear reason in Step 5 reporting; missing **base URLs** ⇒ Step 5 fails loud at config time, never silent `localhost`.
 - **Flush-before-run is non-negotiable.** Step 5 must invoke the orchestrator script (which flushes) or, on fallback, the layer's `npm run clean:reports` / manual deletion of `automation/reports/pytest-api-report.html` per `execution.rules.mdc`. Stale HTML mixing with new results is a Step 5 failure.
 - **Single-pass rerun in Step 8.** Exactly one rerun of the failed set. Anything that still fails is a real failure — do not loop.

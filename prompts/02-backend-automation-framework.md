@@ -2,7 +2,7 @@
 
 **Task:** Scaffold or extend the **Python + pytest** API automation suite at **`automation/api/`** so manual cases (`testcases/TC-*.md`) can be converted to executable tests by **`prompts/03-backend-automation-code-generation.md`** and run by the kit orchestrator.
 
-> **Stack contract:** This kit uses **Python 3.11+**, **pytest**, **requests**, **responses** (for mocked runs), **pytest-html**, and **python-dotenv**. See **`AGENTS.md`** (frameworks: pytest API), **`.cursor/skills/qa-api-automation/SKILL.md`** for the canonical layout, and **`.cursor/rules/api-automation.rules.mdc`** for normative rules. Do **not** introduce JavaScript / Jest / Mocha / Supertest / Axios — that pattern is **deprecated** in this repo.
+> **Stack contract:** This kit uses **Python 3.11+**, **pytest**, **requests**, **responses** (for mocked runs), **pytest-html**, and **python-dotenv**. See **`.cursor/rules/qa-automation-agent.mdc`** (frameworks: pytest API), **`.cursor/skills/qa-api-automation/SKILL.md`** for the canonical layout, and **`.cursor/rules/api-automation.rules.mdc`** for normative rules. Do **not** introduce JavaScript / Jest / Mocha / Supertest / Axios — that pattern is **deprecated** in this repo.
 
 ## 0. Pre-flight
 

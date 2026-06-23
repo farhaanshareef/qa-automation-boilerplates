@@ -9,7 +9,7 @@
 1. **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** (or **`PROJECT_CONTEX.md`**) — set **§2** to **`Web`**, **`Mobile`**, **`API`**, or **`Mixed`**.
 2. **`templates/SPEC_TEMPLATE.md`** → **`documents/input/SPEC-<FEATURE>.md`** (filename **starts with `SPEC`**).
 
-Then the agent: reads **`documents/input/`**; writes **test plans** to **`documents/output/`** (especially **`documents/output/Test Plan/`**) with **`rules/manual-qa-rules/`**; writes **manual cases** to **`testcases/`**; implements **`automation/`** using **`.cursor/skills/qa-playwright-automation`** (Web), **`qa-appium-automation`** (Mobile), **`qa-api-automation`** (API) per **§2**; **executes** via **`rules/execution.rules`**; finishes **reports** with **`qa-test-plan-and-reporting`** + **`rules/reporting.rules`**. Full contract: **`AGENTS.md`**.
+Then the agent: reads **`documents/input/`**; writes **test plans** to **`documents/output/`** (especially **`documents/output/Test Plan/`**) with **.cursor/rules/manual-qa-rules/`**; writes **manual cases** to **`testcases/`**; implements **`automation/`** using **`.cursor/skills/qa-playwright-automation`** (Web), **`qa-appium-automation`** (Mobile), **`qa-api-automation`** (API) per **§2**; **executes** via **`.cursor/rules/execution.rules.mdc`**; finishes **reports** with **`qa-test-plan-and-reporting`** + **`.cursor/rules/reporting.rules.mdc`**. Full contract: **`.cursor/rules/qa-automation-agent.mdc`**.
 
 ---
 
@@ -29,15 +29,15 @@ Deliver a **complete, verifiable QA cycle** for the given specification or featu
 
 | Area | File |
 |------|------|
-| Agent behavior + kit onboarding | `AGENTS.md` ( **Kit prerequisites** ) |
-| **Test reporting** (counts, expected vs actual on failure) | **`rules/reporting.rules`** |
-| **Manual QA (test plan + manual TC)** | **`rules/manual-qa-rules/README.md`**, **`01`–`05` `.mdc`**, **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** |
-| Test case design | `rules/test-case-design.rules` |
-| Test strategy | `rules/test-strategy.rules` |
-| Automation standards | `rules/automation.rules` |
-| API / UI / Mobile | `rules/api-automation.rules`, `rules/frontend-automation.rules`, `rules/mobile-automation.rules` |
-| Detailed cases from spec | `rules/TESTCASE_FROM_SPEC.prompt.md` |
-| Cases → code | `rules/TESTCASE_TO_AUTOMATION.prompt.md` |
+| Agent behavior + kit onboarding | `.cursor/rules/qa-automation-agent.mdc` ( **Kit prerequisites** ) |
+| **Test reporting** (counts, expected vs actual on failure) | **`.cursor/rules/reporting.rules.mdc`** |
+| **Manual QA (test plan + manual TC)** | **.cursor/rules/manual-qa-rules/README.md`**, **`01`–`05` `.mdc`**, **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** |
+| Test case design | `.cursor/rules/test-case-design.rules.mdc` |
+| Test strategy | `.cursor/rules/test-strategy.rules.mdc` |
+| Automation standards | `.cursor/rules/automation.rules.mdc` |
+| API / UI / Mobile | `.cursor/rules/api-automation.rules.mdc`, `.cursor/rules/frontend-automation.rules.mdc`, `.cursor/rules/mobile-automation.rules.mdc` |
+| Detailed cases from spec | `.cursor/rules/TESTCASE_FROM_SPEC.prompt.md` |
+| Cases → code | `.cursor/rules/TESTCASE_TO_AUTOMATION.prompt.md` |
 
 ---
 
@@ -47,7 +47,7 @@ Deliver a **complete, verifiable QA cycle** for the given specification or featu
 2. **Stack** for this repo if different from defaults (this kit uses **`automation/api`** pytest + **`automation/frontend`** Playwright; adjust if you use `prompts/01–06` for JS elsewhere).
 3. **Project context** — if you maintain **`documents/input/PROJECT_CONTEXT.md`** (from `templates/PROJECT_CONTEXT_TEMPLATE.md`), tell the agent to read it **first** (or @-reference it); it reduces repeated environment and glossary questions.
 
-**Start from scratch:** When the user asks to **start from scratch**, follow **`.cursor/rules/qa-automation-agent.mdc`**: read **`documents/input/PROJECT_CONTEX.md`** first when present, else **`documents/input/PROJECT_CONTEXT.md`**; then **`documents/input/SPEC*.md`** (every file whose name starts with `SPEC`). See **`AGENTS.md`** and **`rules/automation.rules`**. User @-mentions or pasted content outside that folder override for that request.
+**Start from scratch:** When the user asks to **start from scratch**, follow **`.cursor/rules/qa-automation-agent.mdc`**: read **`documents/input/PROJECT_CONTEX.md`** first when present, else **`documents/input/PROJECT_CONTEXT.md`**; then **`documents/input/SPEC*.md`** (every file whose name starts with `SPEC`). See **`.cursor/rules/qa-automation-agent.mdc`** and **`.cursor/rules/automation.rules.mdc`**. User @-mentions or pasted content outside that folder override for that request.
 
 ---
 
@@ -58,7 +58,7 @@ Deliver a **complete, verifiable QA cycle** for the given specification or featu
 **Deliver:**
 
 - **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** — if missing, create from **`templates/PROJECT_TEST_PLAN_TEMPLATE.md`** using **`documents/input/PROJECT_CONTEXT.md`** only (**first execution** / project baseline).
-- **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** — filled from **`templates/TEST_PLAN_TEMPLATE.md`**: scope, objectives, environments, risks, entry/exit, high-level Req → planned TC-ID table. Apply **`rules/manual-qa-rules/01-global-qa-rules.mdc`** and **`05-output-review-rules.mdc`** (and layer **`02`/`03`/`04`** per scope). **Save before** detailed testcase authoring in Phase 1 (after project plan exists).
+- **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** — filled from **`templates/TEST_PLAN_TEMPLATE.md`**: scope, objectives, environments, risks, entry/exit, high-level Req → planned TC-ID table. Apply **.cursor/rules/manual-qa-rules/01-global-qa-rules.mdc`** and **`05-output-review-rules.mdc`** (and layer **`02`/`03`/`04`** per scope). **Save before** detailed testcase authoring in Phase 1 (after project plan exists).
 
 If the user supplies only a spec with no project context file, note that the test plan is optional or derive env assumptions from chat and still save a test plan if they want one document; **still** apply **`01`** + **`05`** to whatever is written.
 
@@ -66,7 +66,7 @@ If the user supplies only a spec with no project context file, note that the tes
 
 ## Phase 1 — Create manual test cases & documents
 
-**Rules:** Full **`rules/manual-qa-rules/`** binding (**`README.md`**, **`01`**, **`05`**, plus **`02`/`03`/`04`** by `PROJECT_CONTEXT` §2 and spec modules) **and** **`rules/test-case-design.rules`**.
+**Rules:** Full **.cursor/rules/manual-qa-rules/`** binding (**`README.md`**, **`01`**, **`05`**, plus **`02`/`03`/`04`** by `PROJECT_CONTEXT` §2 and spec modules) **and** **`.cursor/rules/test-case-design.rules.mdc`**.
 
 **Deliver:**
 
@@ -153,21 +153,21 @@ If the script was not used, **still write** a short `EXECUTION_SUMMARY.md` manua
 
 ## Completion checklist (agent must verify)
 
-- [ ] **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** exists when **`documents/input/PROJECT_CONTEXT.md`** exists (first execution); feature **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** when context + spec — both follow **`rules/manual-qa-rules/`** (**`01`**, **`05`**, layers as applicable)
+- [ ] **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** exists when **`documents/input/PROJECT_CONTEXT.md`** exists (first execution); feature **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** when context + spec — both follow **.cursor/rules/manual-qa-rules/`** (**`01`**, **`05`**, layers as applicable)
 - [ ] Manual cases + traceability matrix exist
 - [ ] `TRACEABILITY.md` complete
 - [ ] Automation code present and TC-ID tagged
 - [ ] **Tests were executed** (commands run; not only suggested)
 - [ ] **Sequential** policy respected (orchestrator or `--workers=1` / per-node pytest)
 - [ ] **Reports** generated under `automation/reports/` (or equivalent summary if partial failure)
-- [ ] Any **written run summary** for humans/tickets follows **`rules/reporting.rules`** (totals; failures with **expected vs actual** + evidence)
+- [ ] Any **written run summary** for humans/tickets follows **`.cursor/rules/reporting.rules.mdc`** (totals; failures with **expected vs actual** + evidence)
 
 ---
 
 ## Copy-paste — full instruction block
 
 ```
-You are the Senior QA Automation Lead. Execute the COMPLETE pipeline end-to-end. Follow AGENTS.md, rules/manual-qa-rules/README.md, rules/test-case-design.rules, rules/automation.rules, rules/reporting.rules, rules/TESTCASE_FROM_SPEC.prompt.md, and rules/TESTCASE_TO_AUTOMATION.prompt.md.
+You are the Senior QA Automation Lead. Execute the COMPLETE pipeline end-to-end. Follow .cursor/rules/qa-automation-agent.mdc, .cursor/rules/manual-qa-rules/README.md, .cursor/rules/test-case-design.rules.mdc, .cursor/rules/automation.rules.mdc, .cursor/rules/reporting.rules.mdc, .cursor/rules/TESTCASE_FROM_SPEC.prompt.md, and .cursor/rules/TESTCASE_TO_AUTOMATION.prompt.md.
 
 INPUT:
 ---

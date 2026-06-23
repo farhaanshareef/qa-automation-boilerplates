@@ -1,6 +1,6 @@
 # PM / Product specification — template for QA Kit
 
-**How to use:** Copy this file → rename to `SPEC-<FEATURE>.md` → replace every `[ bracket ]` section → save under **`documents/input/`** (or paste into Cursor) and say: *“Use this spec: generate manual table + `testcases/TC-<FEATURE>.md` + automation per AGENTS.md.”*
+**How to use:** Copy this file → rename to `SPEC-<FEATURE>.md` → replace every `[ bracket ]` section → save under **`documents/input/`** (or paste into Cursor) and say: *“Use this spec: generate manual table + `testcases/TC-<FEATURE>.md` + automation per .cursor/rules/qa-automation-agent.mdc.”*
 
 **Project-wide context (stack, envs, glossary):** maintain **`documents/input/PROJECT_CONTEXT.md`** using **`templates/PROJECT_CONTEXT_TEMPLATE.md`** so the agent does not re-ask stable project facts. Fill **§2 Primary QA automation surface** (`Web` / `Mobile` / `API` / `Mixed`) so the agent routes automation to Playwright, Appium, or pytest API accordingly.
 
@@ -172,4 +172,4 @@ When you send this spec to the agent, include one line:
 
 ---
 
-*Template version: 1.0 — aligned with `AGENTS.md` (Senior QA Automation Lead workflow).*
+*Template version: 1.0 — aligned with `.cursor/rules/qa-automation-agent.mdc` (Senior QA Automation Lead workflow).*

@@ -72,7 +72,7 @@ From **§12 Agent instructions** and any roles table in context: language, scope
 ## 6. Reporting & execution
 
 - Orchestrator: **`automation/scripts/run_sequential_and_report.py`**  
-- Report flush + HTML paths: **`rules/execution.rules`**, **`rules/reporting.rules`**
+- Report flush + HTML paths: **`.cursor/rules/execution.rules.mdc`**, **`.cursor/rules/reporting.rules.mdc`**
 
 ---
 

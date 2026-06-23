@@ -7,9 +7,9 @@ alwaysApply: true
 
 # Manual QA rules — kit binding
 
-**Kit flow:** Intake is prepared from **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`templates/SPEC_TEMPLATE.md`** into **`documents/input/`**; test plans land under **`documents/output/`** (especially **`documents/output/Test Plan/`**), manual suites under **`testcases/`**, per **`AGENTS.md`** — *Kit prerequisites*.
+**Kit flow:** Intake is prepared from **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`templates/SPEC_TEMPLATE.md`** into **`documents/input/`**; test plans land under **`documents/output/`** (especially **`documents/output/Test Plan/`**), manual suites under **`testcases/`**, per **`.cursor/rules/qa-automation-agent.mdc`** — *Kit prerequisites*.
 
-When authoring **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`**, **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`**, or **`testcases/TC-*.md`** (Phase 0 / Phase B in **`AGENTS.md`**):
+When authoring **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`**, **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`**, or **`testcases/TC-*.md`** (Phase 0 / Phase B in **`.cursor/rules/qa-automation-agent.mdc`**):
 
 1. **Read** **`.cursor/rules/manual-qa-rules/README.md`** and apply the listed `.mdc` files from **`.cursor/rules/manual-qa-rules/`** (not optional add-ons).
 2. **Always:** **`01-global-qa-rules.mdc`** + **`05-output-review-rules.mdc`** + **`09-automation-readiness-rules.mdc`** (source-bounded generation, traceability, scope gating, required TC fields, executable steps, mandatory gaps/questions section, and enough detail that every TC can be translated into Playwright / pytest / Appium code without re-reading the spec).

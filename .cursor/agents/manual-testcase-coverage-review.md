@@ -66,7 +66,7 @@ If either is missing, **ask once** and stop.
 
 ## Authoritative contract — load before scoring
 
-1. **`AGENTS.md`** — Phase B vs C; traceability; no invention of requirements.
+1. **`.cursor/rules/qa-automation-agent.mdc`** — Phase B vs C; traceability; no invention of requirements.
 2. **`.cursor/rules/qa-automation-agent.mdc`** — pre-flight, `documents/input/` as spec source.
 3. **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** + **`.cursor/rules/manual-qa-rules/`** — especially **`01-global-qa-rules.mdc`** (source-bounded, no assumption), **`05-output-review-rules.mdc`** (executable steps, gaps section), **`09-automation-readiness-rules.mdc`** (concrete test data, layer detail).
 4. **`.cursor/rules/test-case-design.rules.mdc`** — BVA, equivalence classes, negative paths.

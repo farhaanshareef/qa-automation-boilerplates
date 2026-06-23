@@ -23,7 +23,7 @@ This rule is the **review** counterpart to the **authoring** rules. It does **no
 
 **Authoritative companions (do not duplicate; defer):**
 
-- **`AGENTS.md`** — kit prerequisites, intake from `documents/input/`, output to `documents/output/`, TC-ID traceability.
+- **`.cursor/rules/qa-automation-agent.mdc`** — kit prerequisites, intake from `documents/input/`, output to `documents/output/`, TC-ID traceability.
 - **`.cursor/rules/frontend-automation.rules.mdc`** — *what* UI tests must do (POM, locator strategy, explicit waits, assertions, navigation, forms, error handling). The reviewer enforces this end-to-end.
 - **`.cursor/skills/qa-playwright-automation/SKILL.md`** — the *how-to* the PR is supposed to follow (locators in `locators/`, POMs in `pages/`, no raw locators in specs, no `sleep`, TC-IDs in titles or docstrings, `.env` accessor only).
 - **`.cursor/rules/automation-architecture.rules.mdc`** — layered **locators / data / actions / tests**, **clear-before-input**, **condition-based waits**, **N-pass stabilization**, **Type/Module/Feature** layout, **TC-FE-* / TC-WEB-*** traceability.
@@ -42,7 +42,7 @@ The review is invalid without **all four**:
 | 1 | **PR identity** | PR number / URL (e.g. `gh pr view 123`), branch name, author, target branch | **Ask once, list missing, stop.** Do not guess which PR. |
 | 2 | **Diff scope** | `git diff <base>...<head>` for the PR, or the GitHub diff URL, or pasted diff. Must include every file touched, not just `*.spec.ts`. | Stop and ask. Reviewing only specs when locators / POMs / `playwright.config.ts` / `utils/env.ts` also changed produces a false-clean result. |
 | 3 | **Linked spec / TC-IDs** | `documents/input/SPEC-<FEATURE>.md` and the `testcases/TC-FE-*.md` / `TC-WEB-*.md` rows the PR claims to implement | If missing, the reviewer can still grade locator strategy / waits / secrets / duplication, but **must** flag *coverage* findings as `Confidence: Low` and ask for the spec in the **Clarification Needed** section. |
-| 4 | **Active project context** | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `AGENTS.md`) | If missing, proceed but record in the deliverable that responsive / cross-browser expectations and the §2 surface could not be cross-checked. |
+| 4 | **Active project context** | `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (per `.cursor/rules/qa-automation-agent.mdc`) | If missing, proceed but record in the deliverable that responsive / cross-browser expectations and the §2 surface could not be cross-checked. |
 
 The agent **must** read the diff itself (not summaries) and **must** open the touched files at HEAD to see them in context. Reviewing a one-line spec patch in isolation is forbidden — the locator file, the page object method it calls, the fixture in `tests/fixtures/`, and `playwright.config.ts` all live in different files and must be cross-referenced.
 

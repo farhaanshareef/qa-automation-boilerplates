@@ -1,6 +1,6 @@
 # Prompt: Detailed-level test cases from specification
 
-Use this when generating **test cases** from a **specification** or **feature description**. Obey **`test-strategy.rules`**, **`test-case-design.rules`**, **`rules/manual-qa-rules/README.md`** ( **`01`**, **`05`**, and layer **`02`/`03`/`04`** by scope), **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`**, and automation-oriented layer rules (**`api-automation.rules.mdc`**, **`frontend-automation.rules.mdc`**, **`mobile-automation.rules.mdc`**) where applicable.
+Use this when generating **test cases** from a **specification** or **feature description**. Obey **`test-strategy.rules`**, **`test-case-design.rules`**, **.cursor/rules/manual-qa-rules/README.md`** ( **`01`**, **`05`**, and layer **`02`/`03`/`04`** by scope), **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`**, and automation-oriented layer rules (**`api-automation.rules.mdc`**, **`frontend-automation.rules.mdc`**, **`mobile-automation.rules.mdc`**) where applicable.
 
 ---
 
@@ -28,9 +28,9 @@ You are a senior QA engineer. Your output is **detailed, spec-aligned test cases
 - Specification: functional + non-functional requirements, APIs, data models, UX flows, error handling, limits.
 - Optional: environments, tech stack, auth mechanism, idempotency, rate limits.
 
-**Repository intake (this QA kit):** Adopters first create **`documents/input/PROJECT_CONTEXT.md`** from **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`documents/input/SPEC-<FEATURE>.md`** from **`templates/SPEC_TEMPLATE.md`** (see **`AGENTS.md`** — *Kit prerequisites*). Before generating cases, read **`documents/input/PROJECT_CONTEX.md`** if present, else **`documents/input/PROJECT_CONTEXT.md`** if present. Read the feature spec from **`documents/input/SPEC*.md`** (or the path / paste the user provides). If no context file exists, proceed from the spec and note that **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** improves alignment.
+**Repository intake (this QA kit):** Adopters first create **`documents/input/PROJECT_CONTEXT.md`** from **`templates/PROJECT_CONTEXT_TEMPLATE.md`** and **`documents/input/SPEC-<FEATURE>.md`** from **`templates/SPEC_TEMPLATE.md`** (see **`.cursor/rules/qa-automation-agent.mdc`** — *Kit prerequisites*). Before generating cases, read **`documents/input/PROJECT_CONTEX.md`** if present, else **`documents/input/PROJECT_CONTEXT.md`** if present. Read the feature spec from **`documents/input/SPEC*.md`** (or the path / paste the user provides). If no context file exists, proceed from the spec and note that **`templates/PROJECT_CONTEXT_TEMPLATE.md`** → **`documents/input/PROJECT_CONTEXT.md`** improves alignment.
 
-**Start from scratch:** When the user requests a **scratch** / greenfield cycle, read **context** and **spec** **only** from **`documents/input/`** in the order **`PROJECT_CONTEX.md`** → **`PROJECT_CONTEXT.md`** if needed → all **`SPEC*.md`** there (see **`.cursor/rules/qa-automation-agent.mdc`** and **`rules/automation.rules`** — *Start from scratch*). Do not treat **`templates/`** or **`documents/output/`** as the live product **source** for that intake unless the user explicitly overrides.
+**Start from scratch:** When the user requests a **scratch** / greenfield cycle, read **context** and **spec** **only** from **`documents/input/`** in the order **`PROJECT_CONTEX.md`** → **`PROJECT_CONTEXT.md`** if needed → all **`SPEC*.md`** there (see **`.cursor/rules/qa-automation-agent.mdc`** and **`.cursor/rules/automation.rules.mdc`** — *Start from scratch*). Do not treat **`templates/`** or **`documents/output/`** as the live product **source** for that intake unless the user explicitly overrides.
 
 ---
 
@@ -129,7 +129,7 @@ Use `templates/TC_SUITE_TEMPLATE.md` as a structural hint if helpful.
 ## Short invocation (copy-paste)
 
 ```text
-Using rules/test-case-design.rules and rules/TESTCASE_FROM_SPEC.prompt.md:
+Using .cursor/rules/test-case-design.rules.mdc and .cursor/rules/TESTCASE_FROM_SPEC.prompt.md:
 
 Given the specification below, produce DETAILED-LEVEL test cases:
 - Full module coverage (API, UI, mobile if applicable).

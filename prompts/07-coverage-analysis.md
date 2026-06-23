@@ -56,5 +56,5 @@ Short explanation of **gaps** and **why they matter**.
 
 ## Related kit rules
 
-- **`rules/test-case-design.rules`**, **`rules/manual-qa-rules/README.md`** — case shape and traceability.  
-- **`rules/reporting.rules`** — when reporting **execution** outcomes (counts, **expected vs actual** per failure, evidence), not only coverage gaps.
+- **`.cursor/rules/test-case-design.rules.mdc`**, **.cursor/rules/manual-qa-rules/README.md`** — case shape and traceability.  
+- **`.cursor/rules/reporting.rules.mdc`** — when reporting **execution** outcomes (counts, **expected vs actual** per failure, evidence), not only coverage gaps.

@@ -6,7 +6,7 @@
 
 Ensure **complete, risk-based**, and **specification-aligned** test coverage across **all modules** in scope, including **positive**, **negative**, **boundary**, and **integration** levels.
 
-**QA Kit alignment:** Scope and levels follow **`documents/input/`** specs (**`SPEC*.md`**) and the active project context (**`templates/PROJECT_CONTEXT_TEMPLATE.md`** → intake); test plans and strategy documents are saved under **`documents/output/`**; manual cases under **`testcases/`** per **`AGENTS.md`** and **`rules/manual-qa-rules/`**.
+**QA Kit alignment:** Scope and levels follow **`documents/input/`** specs (**`SPEC*.md`**) and the active project context (**`templates/PROJECT_CONTEXT_TEMPLATE.md`** → intake); test plans and strategy documents are saved under **`documents/output/`**; manual cases under **`testcases/`** per **`.cursor/rules/qa-automation-agent.mdc`** and **.cursor/rules/manual-qa-rules/`**.
 
 ## Feature and module scope
 

@@ -52,7 +52,7 @@ The review is invalid without all four (per the rule §1):
 1. **PR identity** — PR number / URL, branch (head → base), author. Get via `gh pr view <number> --json number,title,headRefName,baseRefName,author,headRefOid,url,body,files`.
 2. **Diff scope** — full diff of every file the PR touches, not just `*.spec.ts`. Get via `gh pr diff <number>` or `git fetch origin pull/<number>/head:pr-<number> && git diff $(git merge-base HEAD pr-<number>)...pr-<number>`. Reviewing only the spec layer when locators / POMs / fixtures / `playwright.config.ts` / `utils/env.ts` also changed produces a false-clean result.
 3. **Linked spec / TC-IDs** — `documents/input/SPEC-<FEATURE>.md` for the affected screen / journey, plus the `testcases/TC-FE-*.md` / `TC-WEB-*.md` rows referenced by the PR description or commit messages. If absent, mark coverage findings `Confidence: Low` and add a Clarification Question.
-4. **Active project context** — `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (`AGENTS.md` precedence). Used for §2 surface (Web / Mobile / Mixed), responsive scope, and the cross-browser projects expected in `playwright.config.ts`.
+4. **Active project context** — `documents/input/PROJECT_CONTEX.md` or `PROJECT_CONTEXT.md` (`.cursor/rules/qa-automation-agent.mdc` precedence). Used for §2 surface (Web / Mobile / Mixed), responsive scope, and the cross-browser projects expected in `playwright.config.ts`.
 
 If any are missing: **ask once, list which are missing, stop**. Do not synthesize a spec or guess which PR.
 

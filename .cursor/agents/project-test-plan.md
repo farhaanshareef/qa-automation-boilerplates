@@ -46,7 +46,7 @@ When the user does **not** attach a PDF, use this **canonical section order** (m
 4. **In scope** — 4.1 Functional modules, 4.2 Technical scope.  
 5. **Out of scope** — explicit exclusions.  
 6. **Tools and technologies** — table (TCM, Jira/trackers, Postman or equivalent, API/UI automation stacks, SCM, CI/CD, Sonar, perf, security, DB, reporting). Map to **this repo’s** `automation/` layers and Cursor skills where applicable.  
-7. **QA process** — phases (requirement analysis → planning → design → execution → defect management → reporting); align with **`AGENTS.md`** Phase 0 → A → B → C in prose.  
+7. **QA process** — phases (requirement analysis → planning → design → execution → defect management → reporting); align with **`.cursor/rules/qa-automation-agent.mdc`** Phase 0 → A → B → C in prose.  
 8. **User roles testing** — per-role validation bullets from **context/spec/SDD only**.  
 9. **Testing types** — functional, smoke, sanity, regression, integration, API, API automation coverage & framework, UI automation & coverage, DB, security, performance. Cross-reference **§11** for hard build gates (Lighthouse, timings, vendor security reports).  
 10. **Test environment strategy** — **10.1** Governed usage (QA **staging only**, developers **development**, clients **production**); **10.2** inventory table; **env-variable names only** (`secrets-and-env.rules.mdc`).  
@@ -68,7 +68,7 @@ If the user **attaches** another PDF (e.g. their org’s template), **mirror its
 
 ## Authoritative contract — load in order
 
-1. **`AGENTS.md`** — Phase 0a: **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** from project context; Phase 0b remains separate (`TEST_PLAN_<FEATURE>.md`).
+1. **`.cursor/rules/qa-automation-agent.mdc`** — Phase 0a: **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** from project context; Phase 0b remains separate (`TEST_PLAN_<FEATURE>.md`).
 2. **`.cursor/rules/qa-automation-agent.mdc`** — pre-flight, intake paths.
 3. **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** + **`.cursor/rules/manual-qa-rules/`** — **`01-global`**, **`05-output-review`**, **`09-automation-readiness`** always; layer **`02`–`08`** per **§2** in context and any spec modules touched.
 4. **`.cursor/rules/test-strategy.rules.mdc`** — risks, levels, NFR awareness.

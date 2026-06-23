@@ -47,7 +47,7 @@ If the user attaches a **different** PDF template, **mirror its headings and tab
 
 ## Authoritative contract — load in order
 
-1. **`AGENTS.md`** — UAT sits after system QA; traceability to specs.  
+1. **`.cursor/rules/qa-automation-agent.mdc`** — UAT sits after system QA; traceability to specs.  
 2. **`.cursor/rules/qa-automation-agent.mdc`** — intake from **`documents/input/`**.  
 3. **`.cursor/rules/qa-manual-qa-rules-bridge.mdc`** + **`.cursor/rules/manual-qa-rules/`** — **`01`**, **`05`**, **`09`** always; **`03-frontend`**, **`02-backend`**, **`07-security`** when UAT surfaces imply them.  
 4. **`.cursor/rules/secrets-and-env.rules.mdc`** — **no** `https://…` URLs or credentials in the UAT plan body; point to **`E2E_BASE_URL`**, **`WEB_ADMIN_BASE_URL`**, **`API_BASE_URL`**, and `.env.example`.  

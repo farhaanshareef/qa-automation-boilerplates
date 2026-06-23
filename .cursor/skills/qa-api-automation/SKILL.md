@@ -15,7 +15,7 @@ description: >-
 
 # pytest API automation — this repository
 
-Authoritative contract: **`AGENTS.md`** — *frameworks in this repo: pytest (API)*. This skill describes **how** to work inside `automation/api/`.
+Authoritative contract: **`.cursor/rules/qa-automation-agent.mdc`** — *frameworks in this repo: pytest (API)*. This skill describes **how** to work inside `automation/api/`.
 
 **Related Cursor agents:** **`api-automation-python`** (Python `automation/api/` authoring), **`api-automation-execution`** (run pytest + reports), **`api-automation-failure-analysis`** (pytest failure triage); **`api-automation-js`** (Node/TS `automation/api-js/` authoring), **`api-automation-js-execution`** (run Vitest/Jest + reports), **`api-automation-js-failure-analysis`** (JS API failure triage).
 
@@ -194,7 +194,7 @@ Real users rarely call a single endpoint. Before a `GET /orders/{id}` test can r
    | `GET /orders` → `body.items[0].id`         | `GET /orders/{id}` (read-only journeys)             | Journey context      |
    | `POST /payments` → `body.transaction_ref`  | `POST /refunds` ← `transaction_ref`                 | Journey context      |
 
-   Flag any value that cannot be produced by an API call (seed data, manually created tenants, vendor keys) as a **prerequisite** — document it in `documents/input/PREREQUISITES-<module>-<feature>.md` per `AGENTS.md`.
+   Flag any value that cannot be produced by an API call (seed data, manually created tenants, vendor keys) as a **prerequisite** — document it in `documents/input/PREREQUISITES-<module>-<feature>.md` per `.cursor/rules/qa-automation-agent.mdc`.
 
 2. **Generate one journey per flow, flow by flow**
 
@@ -608,7 +608,7 @@ cd automation && python3 scripts/run_sequential_and_report.py
 
 ## 7. Adding a new test (checklist)
 
-1. **Spec / manual case** in `documents/input/SPEC*.md` + `testcases/TC-<FEATURE>.md` (Phase A/B of AGENTS.md).
+1. **Spec / manual case** in `documents/input/SPEC*.md` + `testcases/TC-<FEATURE>.md` (Phase A/B of .cursor/rules/qa-automation-agent.mdc).
 2. **Client method** in `automation/api/clients/<surface>_client.py` (add to existing client when the surface already exists).
 3. **Payload / schema** as needed in `payloads/` / `schemas/`.
 4. **Helpers / skip marker** in `utils/<surface>.py` if the surface is new (live-probe, redaction, timestamp parser).

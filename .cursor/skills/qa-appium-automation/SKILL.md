@@ -16,7 +16,7 @@ description: >-
 
 # Appium QA — this repository
 
-Authoritative contract: **`AGENTS.md`** — *frameworks in this repo: Appium-Python-Client (mobile)*. This skill describes **how** to work inside `automation/mobile/`. The normative rules live in **`.cursor/rules/mobile-automation.rules.mdc`** (and the always-on **`secrets-and-env.rules.mdc`**, **`automation-architecture.rules.mdc`**, **`sonar-cloud.rules.mdc`**) — this file is the *how-to* skill, not the rules.
+Authoritative contract: **`.cursor/rules/qa-automation-agent.mdc`** — *frameworks in this repo: Appium-Python-Client (mobile)*. This skill describes **how** to work inside `automation/mobile/`. The normative rules live in **`.cursor/rules/mobile-automation.rules.mdc`** (and the always-on **`secrets-and-env.rules.mdc`**, **`automation-architecture.rules.mdc`**, **`sonar-cloud.rules.mdc`**) — this file is the *how-to* skill, not the rules.
 
 ## Where code lives
 
@@ -43,7 +43,7 @@ Every mobile test the agent or a human writes here **must** honor these. Violati
 1. **Tag every test with its TC-MOB-* id** — first line of the test function docstring (kit convention used by `test_smoke.py`):
    ```python
    def test_tc_mob_007_login_with_valid_credentials():
-       """TC-MOB-007 — successful login (rules/mobile-automation.rules)"""
+       """TC-MOB-007 — successful login (.cursor/rules/mobile-automation.rules.mdc)"""
    ```
    Update **`testcases/TRACEABILITY.md`** in the same change (TC-ID ↔ file::test).
 2. **Read every base URL and capability from `.env` via `settings.py`** — `APPIUM_URL`, `MOBILE_APP_PATH`, `MOBILE_PLATFORM`, `MOBILE_DEVICE_NAME`, `MOBILE_API_BASE_URL`. Per **`secrets-and-env.rules.mdc`** §1a, **fail loud** at config time when missing — do **not** default to `http://localhost:4723`.
@@ -259,7 +259,7 @@ Note **clear-before-input** (mandated by `automation-architecture.rules.mdc` §2
 
 ```python
 # automation/mobile/tests/test_login.py
-"""TC-MOB-007 — login flows · rules/mobile-automation.rules"""
+"""TC-MOB-007 — login flows · .cursor/rules/mobile-automation.rules.mdc"""
 from __future__ import annotations
 import os
 import pytest

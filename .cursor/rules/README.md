@@ -1,6 +1,6 @@
 # Rules index
 
-Normative files for the QA Automation Agent. **AGENTS.md** references these — start with **Kit prerequisites** (`templates/` → **`documents/input/`**, then **`documents/output/`** + **`testcases/`** + **`automation/`** + skills). For **full pipeline** (cases → automation → **execute** → reports), see **`../prompts/00-complete-qa-pipeline.md`**. Other prompts: **`../prompts/README.md`**.
+Normative files for the QA Automation Agent. Start with **Kit prerequisites** (`templates/` → **`documents/input/`**, then **`documents/output/`** + **`testcases/`** + **`automation/`** + skills). Primary contract: **`.cursor/rules/qa-automation-agent.mdc`**. For **full pipeline** (cases → automation → **execute** → reports), see **`../prompts/00-complete-qa-pipeline.md`**. Other prompts: **`../prompts/README.md`**.
 
 ## Core
 
@@ -36,7 +36,7 @@ Normative files for the QA Automation Agent. **AGENTS.md** references these — 
 
 | File | Purpose |
 |------|---------|
-| **`../PROMPT.md`** (repo root) | **Copy-paste blocks** — spec→cases, cases→automation, full pipeline, one-liners |
+| **`../prompts/README.md`** | **Pipeline prompts** — spec→cases, cases→automation, full pipeline |
 | `TESTCASE_FROM_SPEC.prompt.md` | **Detailed-level** test cases from a spec (API contracts, UI steps/selectors, matrices, traceability) |
 | `TESTCASE_TO_AUTOMATION.prompt.md` | Implement automation from test cases |
 

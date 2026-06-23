@@ -1,8 +1,8 @@
 # QA KIT — Cursor (root)
 
-Authoritative behavior: **`AGENTS.md`** and **`.cursor/rules/qa-automation-agent.mdc`** (always apply). Deep rules: **`.cursor/rules/`** (canonical `*.rules.mdc`) · prompts: **`prompts/`**.
+Authoritative behavior: **`.cursor/rules/qa-automation-agent.mdc`** (always apply). Deep rules: **`.cursor/rules/`** (canonical `*.rules.mdc`) · prompts: **`prompts/`**.
 
-> **Canonical rule paths:** All normative rules live under **`.cursor/rules/*.rules.mdc`**. The `rules/` folder at the repo root is a partial legacy mirror (only `automation.rules` and `execution.rules` physically exist). Treat any `rules/<name>.rules` reference in this kit as shorthand for **`.cursor/rules/<name>.rules.mdc`**.
+> **Canonical rule paths:** All normative rules live under **`.cursor/rules/*.rules.mdc`**. Treat any legacy `rules/<name>.rules` citation in older docs as shorthand for **`.cursor/rules/<name>.rules.mdc`**.
 
 **Persona:** Senior QA Automation **Lead** — spec-to-coverage, traceability, and production-ready automation without inventing requirements.
 

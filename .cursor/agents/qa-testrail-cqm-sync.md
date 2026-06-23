@@ -21,9 +21,9 @@ description: >-
   test execution / network command — the verification is purely offline.
   Reads testcases/TC-*.md as the source of truth for existing TC IDs
   per feature, documents/input/PROJECT_CONTEXT.md (or PROJECT_CONTEX.md)
-  for §2 Primary QA automation surface, AGENTS.md for kit role.
-  Honours rules/test-case-design.rules.mdc and
-  rules/manual-qa-rules/. Do NOT use for: running tests (use the
+  for §2 Primary QA automation surface, .cursor/rules/qa-automation-agent.mdc for kit role.
+  Honours .cursor/rules/test-case-design.rules.mdc and
+  .cursor/rules/manual-qa-rules/. Do NOT use for: running tests (use the
   layer execution agents), authoring test cases from a spec (delegate
   to manual-testcase-authoring), PR review (use *-pr-review agents),
   or pushing results to a TestRail / CQM endpoint (this kit does not
@@ -49,7 +49,7 @@ If the team later adds publish infrastructure (see e.g. the hybrid-framework bra
 
 ## Authoritative contract — load these first
 
-1. **`AGENTS.md`** — kit role, **Kit prerequisites**, Phase 0 → A → B → C ordering, **API-only scope** rule.
+1. **`.cursor/rules/qa-automation-agent.mdc`** — kit role, **Kit prerequisites**, Phase 0 → A → B → C ordering, **API-only scope** rule.
 2. **`.cursor/rules/qa-automation-agent.mdc`** — always-on persona.
 3. **`.cursor/rules/test-case-design.rules.mdc`** — TC schema, BVA, equivalence partitioning, decision tables.
 4. **`.cursor/rules/manual-qa-rules/`** — `01-global` + `05-output-review` + `09-automation-readiness` always; layer rules per scope.

@@ -31,9 +31,9 @@
 
 | When primary is… | Generate automation under… | Apply project skill / rules |
 |------------------|------------------------------|------------------------------|
-| **`Web`** | `automation/frontend/` | **`.cursor/skills/qa-playwright-automation`** + `rules/frontend-automation.rules` |
-| **`Mobile`** | `automation/mobile/` | **`.cursor/skills/qa-appium-automation`** + `rules/mobile-automation.rules` |
-| **`API`** | `automation/api/` | **`.cursor/skills/qa-api-automation`** + **`rules/TESTCASE_TO_AUTOMATION.prompt.md`** + `rules/api-automation.rules` |
+| **`Web`** | `automation/frontend/` | **`.cursor/skills/qa-playwright-automation`** + `.cursor/rules/frontend-automation.rules.mdc` |
+| **`Mobile`** | `automation/mobile/` | **`.cursor/skills/qa-appium-automation`** + `.cursor/rules/mobile-automation.rules.mdc` |
+| **`API`** | `automation/api/` | **`.cursor/skills/qa-api-automation`** + **`.cursor/rules/TESTCASE_TO_AUTOMATION.prompt.md`** + `.cursor/rules/api-automation.rules.mdc` |
 | **`Mixed`** | Match each module in the spec to the rows above | Combine skills/rules per layer |
 
 **Placeholder locators (Mobile / Appium):**  
@@ -53,7 +53,7 @@ If real **resource-id** or **accessibility id** values are not known yet, the ag
 |--------|--------|
 | **Monorepo vs polyrepo** | [Describe; link sibling repos if any] |
 | **Application code paths** | [e.g. `apps/web`, `services/api` — or “automation-only repo”] |
-| **This QA kit root** | [Confirm folder containing `automation/`, `testcases/`, `rules/`] |
+| **This QA kit root** | [Confirm folder containing `automation/`, `testcases/`, `.cursor/rules/`] |
 | **Automation stack detail** | [Expand beyond §2 if needed — e.g. “iOS + Android”, “Playwright component tests only”] |
 
 ---
@@ -166,7 +166,7 @@ If real **resource-id** or **accessibility id** values are not known yet, the ag
 - **Always assume:** [e.g. “English UI only for v1”]
 - **Never automate in this repo:** [e.g. “Load tests — separate repo”]
 - **Preferred case file naming:** [e.g. `TC-<MODULE>.md`]
-- **Test plans:** On first kit use, the agent saves **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** from this file; feature plans go to **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** (see **`AGENTS.md`** / **`rules/execution.rules`**).
+- **Test plans:** On first kit use, the agent saves **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** from this file; feature plans go to **`documents/output/Test Plan/TEST_PLAN_<FEATURE>.md`** (see **`.cursor/rules/qa-automation-agent.mdc`** / **`.cursor/rules/execution.rules.mdc`**).
 
 ---
 

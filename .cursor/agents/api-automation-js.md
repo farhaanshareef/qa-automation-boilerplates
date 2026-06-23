@@ -63,7 +63,7 @@ Proceed only when the first message supplies **both** a spec **and** explicit in
 
 ## Authoritative rules (read before coding)
 
-1. **`AGENTS.md`** — kit role, **API-only scope** when `PROJECT_CONTEXT.md` §2 is `API`.
+1. **`.cursor/rules/qa-automation-agent.mdc`** — kit role, **API-only scope** when `PROJECT_CONTEXT.md` §2 is `API`.
 2. **`.cursor/rules/qa-automation-agent.mdc`** — pre-flight + pipeline ordering.
 3. **`.cursor/rules/automation-architecture.rules.mdc`** — layered endpoints / payloads / utils / tests, TC-ID traceability.
 4. **`.cursor/rules/api-automation.rules.mdc`** — clients per resource family (here: `requestHandler` + helpers), payloads, schemas, full response assertions.
