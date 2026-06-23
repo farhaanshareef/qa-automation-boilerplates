@@ -1,8 +1,11 @@
+const { isAutomatedCase } = require('../utils/automationIds');
+
 class CaseImporter {
-  constructor({ client, projectId, mappingStore }) {
+  constructor({ client, projectId, mappingStore, automatedIds = new Set() }) {
     this.client = client;
     this.projectId = projectId;
     this.mappingStore = mappingStore;
+    this.automatedIds = automatedIds;
   }
 
   async importCases(testCases) {
@@ -53,7 +56,7 @@ class CaseImporter {
   }
 
   toTestRailPayload(testCase) {
-    return {
+    const payload = {
       title: testCase.title,
       refs: testCase.caseId,
       type_id: this.typeIdFor(testCase.type),
@@ -62,6 +65,12 @@ class CaseImporter {
       custom_steps: testCase.steps.join('\n'),
       custom_expected: testCase.expectedResult
     };
+
+    if (isAutomatedCase(testCase, this.automatedIds)) {
+      payload.custom_automated = 1;
+    }
+
+    return payload;
   }
 
   buildPreconditions(testCase) {
@@ -83,7 +92,15 @@ class CaseImporter {
   }
 
   typeIdFor(type) {
-    const normalizedType = (type || '').toLowerCase();
+    const normalizedType = (type || '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+    if (normalizedType.includes('functional web')) {
+      return 13;
+    }
+
+    if (normalizedType.includes('functional mobile')) {
+      return 14;
+    }
 
     if (normalizedType.includes('security')) {
       return 8;
@@ -93,7 +110,11 @@ class CaseImporter {
       return 9;
     }
 
-    return 6;
+    if (normalizedType.includes('functional')) {
+      return 6;
+    }
+
+    return 13;
   }
 
   priorityIdFor(priority) {

@@ -48,3 +48,12 @@ Thumbs.db
 *.mov
 *.wmv
 
+# QA kit — secrets and generated artifacts
+**/.env
+**/.env.local
+automation/reports/
+automation/frontend/playwright-report/
+automation/frontend/test-results/
+**/.npmrc
+*.pem
+*.key

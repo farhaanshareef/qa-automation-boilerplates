@@ -23,6 +23,7 @@ class MarkdownTestCaseParser {
       actor: this.extractSingleLineField(block, 'Actor'),
       label: this.extractSingleLineField(block, 'Label'),
       type: this.extractSingleLineField(block, 'Type'),
+      automated: this.extractSingleLineField(block, 'Automated'),
       priority: this.extractSingleLineField(block, 'Priority'),
       steps: this.extractListField(block, 'Steps'),
       expectedResult: this.extractTextField(block, 'Expected Result')

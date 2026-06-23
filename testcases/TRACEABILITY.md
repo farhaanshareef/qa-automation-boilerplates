@@ -1,13 +1,14 @@
 # Traceability — TC-ID ↔ Spec ↔ Automation
 
-Authored manually by the `frontend-automation` agent for the OrangeHRM
-frontend baseline. Every new or renamed automated test must add / update its
-row here in the same change (per `.cursor/rules/automation-architecture.rules.mdc` §4).
+Frontend OrangeHRM baseline. The table below is refreshed by `npm run testrail:import`
+(`<!-- TRACEABILITY_TABLE_START -->` … `<!-- TRACEABILITY_TABLE_END -->`).
 
-| TC-ID | Spec reference | Module / Layer | Automation path | ToBeAutomated |
-|---|---|---|---|---|
-| `TC-WEB-LOGIN-001` | `documents/input/PROJECT_CONTEXT.md` §4 + `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-LOGIN-001 | Authentication / Web UI | `automation/frontend/tests/orangehrm/login.spec.ts` :: `TC-WEB-LOGIN-001 @smoke admin user can log in with valid credentials` | Yes (Playwright) |
-| `TC-WEB-PASSWORD-001` | `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-PASSWORD-001 | My Account → Change Password / Web UI | `automation/frontend/tests/orangehrm/change-password.spec.ts` :: `TC-WEB-PASSWORD-001 admin can change own password from profile menu` | Yes (Playwright) |
-| `TC-WEB-ADMIN-001` | `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-ADMIN-001 | Admin → User Management / Web UI | `automation/frontend/tests/orangehrm/admin-update-user.spec.ts` :: `TC-WEB-ADMIN-001 admin can search and update a system user username` | Yes (Playwright) |
-| `TC-WEB-PIM-001` | `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-PIM-001 | PIM → Add Employee / Web UI | `automation/frontend/tests/orangehrm/pim-add-employee.spec.ts` :: `TC-WEB-PIM-001 admin can add a new employee with a profile photo and retry on duplicate id` | Yes (Playwright) |
-| `TC-WEB-BUZZ-001` | `testcases/TC-WEB-ORANGEHRM.md` §TC-WEB-BUZZ-001 | Buzz / Web UI | `automation/frontend/tests/orangehrm/buzz-post.spec.ts` :: `TC-WEB-BUZZ-001 admin can create a Buzz post with a photo and see it in the feed` | Yes (Playwright) |
+<!-- TRACEABILITY_TABLE_START -->
+| TC-ID | Spec reference | Module / Layer | Automation path | Automated | TestRail case | ToBeAutomated |
+|---|---|---|---|---|---|---|
+| `WEB-LOGIN-001` | `automation/frontend/testcases.md` §WEB-LOGIN-001 | Authentication / Web UI | `automation/frontend/tests/auth/login.spec.js :: WEB-LOGIN-001 @smoke user can log in with valid credentials` | Yes | 2730181 | Yes (Playwright — automated) |
+| `WEB-PASSWORD-001` | `automation/frontend/testcases.md` §WEB-PASSWORD-001 | Profile / Web UI | `automation/frontend/tests/profile/change-password.spec.js :: WEB-PASSWORD-001 user can open the profile menu and change the account password` | Yes | 2730182 | Yes (Playwright — automated) |
+| `WEB-ADMIN-001` | `automation/frontend/testcases.md` §WEB-ADMIN-001 | Admin / Web UI | `automation/frontend/tests/admin/edit-user-username.spec.js :: WEB-ADMIN-001 user can search by username and update the selected admin record` | Yes | 2730183 | Yes (Playwright — automated) |
+| `WEB-PIM-001` | `automation/frontend/testcases.md` §WEB-PIM-001 | PIM / Web UI | `automation/frontend/tests/pim/add-employee.spec.js :: WEB-PIM-001 user can add a new employee with profile photo` | Yes | 2730184 | Yes (Playwright — automated) |
+| `WEB-BUZZ-001` | `automation/frontend/testcases.md` §WEB-BUZZ-001 | Buzz / Web UI | `automation/frontend/tests/buzz/create-photo-post.spec.js :: WEB-BUZZ-001 user can create a new buzz post with photo` | Yes | 2730185 | Yes (Playwright — automated) |
+<!-- TRACEABILITY_TABLE_END -->

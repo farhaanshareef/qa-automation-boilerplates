@@ -9,7 +9,7 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:debug": "playwright test --debug",
-    "report": "playwright show-report",
+    "report": "playwright show-report ../reports/playwright-html",
     "testrail:import": "node scripts/testrail-import.js",
     "testrail:create-run": "node scripts/testrail-create-run.js",
     "testrail:execute": "node scripts/testrail-execute.js"

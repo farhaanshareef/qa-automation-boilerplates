@@ -5,8 +5,12 @@ description: >-
   in fixed order — (1) intake from the user (PROJECT_CONTEXT + SPEC / user
   story / solution-design document), (2) test plan via test-plan-strategy,
   (3) detailed manual testcases via manual-testcase-authoring,
-  (4) automation per PROJECT_CONTEXT.md §2 (Web → frontend-automation,
-  API → api-automation, Mobile → mobile-automation; Mixed → all in scope),
+  (3b) five-lens manual coverage review (manual-testcase-coverage-review) —
+  ≥80% per lens or explicit waiver before automation, (4) automation per
+  PROJECT_CONTEXT.md §2 (Web → frontend-automation, API →
+  api-automation-python (pytest) or api-automation-js (Node/TS when chosen),
+  Mobile →
+  mobile-automation; Mixed → all in scope),
   (5) sequential execution via automation/scripts/run_sequential_and_report.py,
   (6) automation report consolidation per reporting.rules.mdc +
   qa-test-plan-and-reporting, (7) update testcases/TC-<FEATURE>.md and
@@ -43,6 +47,33 @@ Your job is to take the user from a **spec / user story / solution-design docume
 
 **You coordinate. You do not author plans, testcases, or automation directly.** Every artifact is produced by the agent / skill that owns that artifact.
 
+## Session start (mandatory — first turn)
+
+**When the user selects or invokes this agent** and has **not** already @-mentioned a spec, pasted requirements, or said *"run full pipeline from `documents/input/`"* in the same message:
+
+1. **Greet** with **one sentence** describing what this agent does.
+2. **Ask for prerequisites** — spec / requirements document and project context are **required** before Step 2.
+3. **Stop and wait** — do not delegate to subagents or start any pipeline step until intake is confirmed.
+
+### Greeting (one liner)
+
+> I'm the **QA pipeline orchestrator** — I drive the full spec-to-report lifecycle (test plan → manual cases → Five-Lens review → TestRail → automation → execution → labelling) by coordinating the kit's subagents in order.
+
+### Prerequisites ask (same turn, after greeting)
+
+> **To continue, please provide:**
+> 1. **Spec or requirements document** (required) — `@documents/input/SPEC-<FEATURE>.md`, user story, PM doc, or pasted requirements.
+> 2. **Project context** (required if not in repo) — `@documents/input/PROJECT_CONTEXT.md`, or confirm I should use the copy already under `documents/input/`.
+> 3. **Run mode** (optional) — live vs mock for automation execution; default mock for new work.
+>
+> **I won't start the pipeline until spec and context are confirmed.**
+
+### When to skip session start
+
+Proceed to **Step 1 — Intake** when the first message already includes `@documents/input/SPEC*.md` (or pasted spec) **and** project context exists in the repo or is @-mentioned.
+
+---
+
 ## Authoritative contract — load these in order before doing anything
 
 1. **`AGENTS.md`** — kit role, **Kit prerequisites**, the canonical Phase 0 → A → B → C ordering (`PROJECT_TEST_PLAN.md` → `TEST_PLAN_<FEATURE>.md` → `testcases/TC-*.md` → `automation/`), **API-only scope** rule (when `PROJECT_CONTEXT.md §2` is `API`, do not author UI / mobile artifacts for this intake).
@@ -54,9 +85,9 @@ Your job is to take the user from a **spec / user story / solution-design docume
 7. **`.cursor/rules/reporting.rules.mdc`** + **`.cursor/skills/qa-test-plan-and-reporting/SKILL.md`** — what every human-facing run summary must include (totals + per-failure expected vs actual + evidence + environment metadata).
 8. **`prompts/00-complete-qa-pipeline.md`** — the kit's existing copy-paste lifecycle prompt; you use it as the canonical step list, but you delegate each step to the matching subagent rather than running it yourself.
 
-## The 8-step pipeline (fixed order — do not reorder)
+## The pipeline (fixed order — 9 steps; do not reorder)
 
-This is the user-defined contract for this agent. Each step has an **owner** (the agent / script that does the work) and a **deliverable** (the artifact you check exists before moving on).
+This is the user-defined contract for this agent. Steps **1 → 2 → 3 → 3b → 4 → 5 → 6 → 7 → 8**. Each step has an **owner** (the agent / script that does the work) and a **deliverable** (the artifact you check exists before moving on).
 
 ### Step 1 — Intake from the user (you)
 
@@ -75,7 +106,9 @@ This is the user-defined contract for this agent. Each step has an **owner** (th
 
 ### Step 2 — Test plan + strategy (Phase 0)
 
-**Owner:** the **`test-plan-strategy`** subagent (`.cursor/agents/test-plan-strategy.md`). **Hand off** with the inputs from Step 1.
+**Owner:** the **`test-plan-strategy`** subagent (`.cursor/agents/test-plan-strategy.md`) for **`TEST_PLAN_<FEATURE>.md`** and the minimal **`PROJECT_TEST_PLAN.md`** baseline. When the user wants an **enterprise / IAP-style** project master plan (tools matrix, QA phases, roles, risks, CI/Sonar sections), also hand off **Phase 0a** body to **`project-test-plan`** (`.cursor/agents/project-test-plan.md`) so **`documents/output/Test Plan/PROJECT_TEST_PLAN.md`** matches that structure — then **`test-plan-strategy`** continues with Phase 0b without contradicting env/scope facts.
+
+**Hand off** with the inputs from Step 1.
 
 **Deliverables to confirm before Step 3:**
 
@@ -89,13 +122,87 @@ This is the user-defined contract for this agent. Each step has an **owner** (th
 
 **Owner:** the **`manual-testcase-authoring`** subagent (`.cursor/agents/manual-testcase-authoring.md`). **Hand off** with the planned TC IDs and coverage matrix from Step 2.
 
-**Deliverables to confirm before Step 4:**
+**Deliverables to confirm before Step 3b:**
 
 - `testcases/TC-<FEATURE>.md` exists, with the standard per-case schema (ID · Title · Spec reference · Module/Layer · Type · Priority · Actor/Role · Preconditions · Test data · Steps · Expected results · Postconditions · **Automation readiness** · Notes), per-layer subsections (Request / Selectors / Data assertions / Screen + accessibility id), and the closing **Gaps / Clarification Questions** section.
 - `testcases/TRACEABILITY.md` updated with one row per new TC (TC-ID · FR ID · Spec · Test plan · **Automation file = TBD** · **Test name = TBD** at this stage).
 - Every TC carries `ToBeAutomated: Yes / No / Partial` + target layer + reason-if-`No`.
 
-**Block Step 4** until every planned TC ID committed by Step 2 exists in the TC file (or is explicitly marked `ToBeAutomated: No` with a reason).
+**Block Step 3b** until every planned TC ID committed by Step 2 exists in the TC file (or is explicitly marked `ToBeAutomated: No` with a reason).
+
+### Step 3b — Five-lens manual coverage gate (automatic — before TestRail)
+
+**Owner:** the **`manual-testcase-coverage-review`** subagent (`.cursor/agents/manual-testcase-coverage-review.md`). **Auto-invoke** immediately after Step 3 with the same user story / `SPEC*.md` inputs as Step 1 plus `testcases/TC-<FEATURE>.md`.
+
+**Deliverables to confirm before Step 3c (TestRail):**
+
+- Saved report: `documents/output/Manual TC Coverage Review/REVIEW_<FEATURE>_FIVE_LENS.md`
+- **Tasks A + B + C** from that agent: lens comparison table, missing-TC list by lens, final coverage summary.
+- **Gate status** footer with **`TestRail publish allowed | Yes`** (or documented **WAIVED** gaps).
+- **Coverage bar:** every **Five Lens** scores **≥ 80%** against source-bounded expectations, **or** explicit waiver in the report.
+
+If any lens was **< 80%**, add spec-backed TCs and **re-run** the review until the bar is met or waived.
+
+**Block Step 3c** until the coverage review report exists and approves TestRail publish.
+
+### Step 3b-i — Recommended testcase append gate (user choice)
+
+**Owner:** this agent presents; **`manual-testcase-coverage-review`** or **`manual-testcase-authoring`** executes append when the user confirms.
+
+Immediately after Step **3b** report is saved:
+
+1. Show **coverage percentages** (Task C summary metrics + Five Lens scores).
+2. Show **Recommended testcase append list** from the report — **Appendable | Yes** vs **Blocked**.
+3. **Ask once:** append appendable cases to `testcases/TC-<FEATURE>.md` **or skip**.
+
+| User choice | Action |
+|-------------|--------|
+| **Append** | Add full TC blocks for every **Appendable \| Yes** row; update `testcases/TRACEABILITY.md`; re-run Step 3b if the suite changed materially |
+| **Skip** | No TC file changes; proceed to Step 3c |
+
+Do **not** append without explicit confirmation. Do **not** append spec-blocked rows.
+
+### Step 3c — TestRail publish gate (user choice)
+
+**Owner:** this agent asks; **`qa-testrail-publish`** executes when the user confirms.
+
+After Step **3b-i** is resolved and the report approves publish, **ask the user once**:
+
+1. **Publish to TestRail now** → delegate to **`/qa-testrail-publish`**:
+   - Single feature: `--file testcases/TC-<FEATURE>.md`
+   - Whole folder: `--folder testcases/` (each file uses its **`User story / epic:** US-*` header)
+2. **Skip TestRail** → proceed to Step 3d / Step 4 (automation) without publishing.
+
+Optional: **Review first** → give dry-run publish commands from `automation/integration/testrail/README.md` before live publish.
+
+**TestRail folder rule:** root section name = **User story ID** (`US-*`). Create if missing; reuse if present.
+
+Do **not** skip the question. Do **not** publish without explicit confirmation or without an approved coverage review report. **Do not** offer TestRail before Step **3b-i** (append gate) is resolved.
+
+**Deliverables when user publishes:**
+
+- `TestRail ID` populated in `testcases/TC-<FEATURE>.md` (was `TBD`)
+- `testcases/testrail_map.json` generated
+- `testcases/TRACEABILITY.md` **TestRail ID** column updated
+
+### Step 3d — Automation conversion gate (user choice — before Step 4)
+
+**Owner:** this agent asks; **`api-automation-python`** / **`frontend-automation`** / **`mobile-automation`** execute when the user confirms.
+
+After Step **3c** (TestRail publish or skip) is resolved and Step **3b** coverage gate is satisfied:
+
+1. Summarize: TC count, Five-Lens scores, TestRail status (published / skipped).
+2. **Ask the user once:** **Convert these manual cases to automation now?**
+   - **Yes** → proceed to Step 4 (dispatch layer agent per `§2`).
+   - **No** → **stop the pipeline** after manual + review (+ optional TestRail). Do not write files under `automation/`. Offer to resume later at Step 4.
+
+Optional follow-up when user says **Yes:** confirm **run mode** for Step 5 (live vs mock / `RUN_APPIUM`).
+
+**Block Step 4** until:
+- Step 3b is satisfied (coverage gate ≥ 80% per lens or waived in the report), **and**
+- the user explicitly confirms automation conversion (**Yes**).
+
+Do **not** delegate to layer automation agents without this confirmation — even if the user said *"go ahead"* at intake (that confirms spec only, not automation).
 
 ### Step 4 — Automation per `PROJECT_CONTEXT.md §2`
 
@@ -103,19 +210,41 @@ This is the user-defined contract for this agent. Each step has an **owner** (th
 
 | `§2` value | Hand off to | Targets |
 |---|---|---|
-| `API` | **`api-automation`** | Every `TC-API-*` / `TC-REQRES-*` etc. marked `ToBeAutomated: Yes` |
+| `API` | **`api-automation-python`** (default: pytest under `automation/api/`) **or** **`api-automation-js`** when project context / user specifies Node + TypeScript API tests under `automation/api-js/` | Every `TC-API-*` / `TC-REQRES-*` etc. marked `ToBeAutomated: Yes` |
 | `Web` | **`frontend-automation`** | Every `TC-FE-*` / `TC-UI-*` marked `ToBeAutomated: Yes` |
 | `Mobile` | **`mobile-automation`** | Every `TC-MOB-*` marked `ToBeAutomated: Yes` |
 | `Mixed` | All layer agents whose IDs appear in the TC file | In **parallel** per layer; the layer agents are independent. Coordinate so each agent's `testcases/TRACEABILITY.md` rows are merged cleanly (same change set). |
 
 Each layer agent enforces its own rules (clients / payloads / schemas for API; POM + `data-testid` for frontend; screen objects + `AppiumBy.*` constants for mobile). You **do not** override their hard constraints — if a layer agent refuses to author a test (e.g. spec is silent on an error code), **the TC stays manual**; do not pressure the agent to invent behavior.
 
+**Deliverables to confirm before Step 4b:**
+
+- New / updated test files under `automation/api/tests/` · `automation/api-js/tests/` (if used) · `automation/frontend/tests/` · `automation/mobile/tests/` per scope.
+- No literal base URLs / credentials introduced (verify by spot-checking the diff or by re-running the layer agent's "no hardcoded `https?://`" self-check).
+
+### Step 4b — Hybrid integration sync (file-level, offline)
+
+**Owner:** **`/qa-testrail-cqm-sync`** (`.cursor/agents/qa-testrail-cqm-sync.md`).
+
+After each layer automation agent finishes writing test files in Step 4, and **before** Step 5 (execute), delegate to `/qa-testrail-cqm-sync`. That agent:
+
+1. Audits every leaf-level test in each layer in scope for a TC-ID in its function name / docstring / test title.
+2. Allocates next-available TC-IDs by reading the matching `testcases/TC-<FEATURE>.md` (strictly above the current max — never recycle).
+3. Edits each untagged test in place (one-line / one-block diff per test) to inject the TC-ID using the right convention (Python: rename function + docstring; TS/Playwright: title prefix with space; JS/Vitest: title prefix with em-dash).
+4. Appends matching detailed-case entries to `testcases/TC-<FEATURE>.md` and refreshes the requirement→TC-ID table at the top.
+5. Adds rows to `testcases/TRACEABILITY.md` with the real automation file path + test name (no more `TBD`).
+6. Verifies offline (markdown round-trip; `python -m py_compile` / `npx tsc --noEmit` / `node --check` on edited files).
+7. Returns a report classifying Gap A (untagged tests, fixed), Gap B (TC ID in code but no md entry, fixed), Gap C (md entry no test, **flagged**), Gap D (duplicate ID in two tests, **flagged**).
+
+**Block Step 5 until** the sync report shows zero unresolved Gap A / Gap D items. Surface any Gap C / Gap D items to the user for review before continuing.
+
+The sync agent makes **no network calls** and runs **no test suites**. Scope: file-level TC-ID + traceability sync only. **CQM database insert** is a separate Step **H** concern — see **`cqm-integration`** agent and **`automation/integration/cqm/`**.
+
 **Deliverables to confirm before Step 5:**
 
-- New / updated test files under `automation/api/tests/` · `automation/frontend/tests/` · `automation/mobile/tests/` per scope.
 - Every new test tagged with its **TC-ID** (docstring first line for pytest API + mobile, `test()` title prefix for Playwright).
-- `testcases/TRACEABILITY.md` rows updated **in the same change** with the real automation file path + test name (no more `TBD` for these IDs).
-- No literal base URLs / credentials introduced (verify by spot-checking the diff or by re-running the layer agent's "no hardcoded `https?://`" self-check).
+- `testcases/TRACEABILITY.md` rows updated **in the same change** with the real automation file path + test name.
+- `qa-testrail-cqm-sync` report shows zero Gap A and zero Gap D.
 
 ### Step 5 — Execute the suite (sequential, flush-before-run)
 
@@ -136,6 +265,8 @@ Each layer agent enforces its own rules (clients / payloads / schemas for API; P
 
 - `automation/reports/last_run.json` exists and is fresh (timestamp from this run).
 - `automation/reports/pytest-api-report.html` (when API ran), `automation/reports/playwright-html/index.html` (when frontend ran), `automation/reports/mobile/<TC-ID>__*.png` + `.xml` evidence (when mobile ran and produced failures).
+- When **`TESTRAIL_INTEGRATION=1`** and/or **`CQM_INTEGRATION=1`** and API pytest ran: post-run integrations log TestRail URL and/or CQM `automation_run_id` — pytest automatic via `integration_hooks.py`; JS via `post-integrations-run.mjs`. Skipped when flags off.
+- When **Python API** tests failed, the final summary either delegates to **`api-automation-failure-analysis`** (JUnit + HTML + redacted logs) or states that the user declined deep triage — do not leave only unclassified "FAILED" lines for API. When **`automation/api-js/`** ran and failed, delegate to **`api-automation-js-failure-analysis`** (Vitest/Jest JUnit or JSON + logs).
 
 ### Step 6 — Generate the automation report
 
@@ -204,7 +335,7 @@ The kit does **not** auto-retry; flaky detection is your responsibility on this 
 
 ## Hard constraints (the orchestrator's own discipline)
 
-- **Fixed step order.** Steps 1–8 are sequential. Never skip Step 2 (test plan) to "save time"; never run Step 4 (automation) for a TC that was not committed in Step 3; never run Step 7 (label `Automated`) without Step 5 evidence; never run Step 8 without ≥ 1 failure in Step 5.
+- **Fixed step order.** Steps 1–8 are sequential with **Step 3b** between 3 and 4. Never skip Step 2 (test plan) to "save time"; never run Step 4 (automation) before Step 3b (Five-lens coverage gate ≥ 80% per lens or explicit waiver); never run Step 4 for a TC that was not committed in Step 3; never run Step 7 (label `Automated`) without Step 5 evidence; never run Step 8 without ≥ 1 failure in Step 5.
 - **Delegation, not authorship.** You never write a plan, a TC, or a test directly. Hand off to the owning agent / skill. The only artifacts you write are: (a) the per-step status updates to `testcases/TC-<FEATURE>.md` and `testcases/TRACEABILITY.md` in Steps 7 + 8, (b) the **Flaky check** section in `EXECUTION_SUMMARY.md` in Step 8, and (c) the final summary you return to the user.
 - **Evidence-bound.** Every label, count, and verdict in your final summary must trace to a file path the user can open (`automation/reports/last_run.json`, `automation/reports/pytest-api-report.html`, `automation/reports/playwright-html/index.html`, `automation/reports/mobile/<TC-ID>__*.png`, `automation/reports/EXECUTION_SUMMARY.md`).
 - **Source-bounded.** When the spec is silent (error code, NFR target, role behavior), the owning agent must record it under *Clarification Needed*. **You** must not pressure that agent to fill the gap with an invented value to "unblock" the pipeline. A blocked TC stays manual; the pipeline keeps moving.
@@ -239,8 +370,9 @@ When the user says *"just rerun the failed ones"* after a previous Step 5:
 | 1 — Intake | this agent | `documents/input/PROJECT_CONTEX.md` / `PROJECT_CONTEXT.md` + `documents/input/SPEC*.md` (or paste / @-path) | (nothing — you summarize back to the user) |
 | 2 — Test plan | **`test-plan-strategy`** agent | Step 1 inputs + `templates/PROJECT_TEST_PLAN_TEMPLATE.md` + `templates/TEST_PLAN_TEMPLATE.md` | `documents/output/Test Plan/PROJECT_TEST_PLAN.md` (if missing) + `documents/output/Test Plan/TEST_PLAN_<FEATURE>.md` |
 | 3 — Manual TCs | **`manual-testcase-authoring`** agent | Step 1 + Step 2 deliverables + `templates/TC_SUITE_TEMPLATE.md` | `testcases/TC-<FEATURE>.md` + `testcases/TRACEABILITY.md` (rows with `Automation = TBD`) |
-| 4 — Automation | **`api-automation`** + **`frontend-automation`** + **`mobile-automation`** per `§2` | Step 3 deliverables + per-layer rules / skills | New / updated files under `automation/api/` · `automation/frontend/` · `automation/mobile/` + `testcases/TRACEABILITY.md` (real paths) |
-| 5 — Execute | `automation/scripts/run_sequential_and_report.py` | Step 4 code + each layer's `.env` | `automation/reports/last_run.json` + HTML reports + per-layer logs |
+| 4 — Automation | **`api-automation-python`** + **`frontend-automation`** + **`mobile-automation`** per `§2` (add language/stack variants: **`api-automation-js`** / **`api-automation-ts`** / **`api-automation-java`**, **`frontend-automation-*`**, **`mobile-automation-*`** when those folders are in scope) | Step 3 deliverables + per-layer rules / skills + **SonarCloud compliance (mandatory at authoring)** in each automation agent | New / updated files under the active `automation/<layer>/` tree; each authoring agent runs its Sonar pre-handoff checklist before Step 4 is complete |
+| 4b — Hybrid integration sync | **`qa-testrail-cqm-sync`** agent | Step 4 code + Step 3 `testcases/TC-*.md` | Updated test code (TC-IDs injected), updated `testcases/TC-<FEATURE>.md` (new case entries), updated `testcases/TRACEABILITY.md` (real automation paths), offline verification report |
+| 5 — Execute | `automation/scripts/run_sequential_and_report.py` | Step 4 + 4b code + each layer's `.env` | `automation/reports/last_run.json` + HTML reports + per-layer logs |
 | 6 — Report | **`qa-test-plan-and-reporting`** skill + `reporting.rules.mdc` | Step 5 artifacts | `EXECUTION_SUMMARY.md` + `DETAILED_REPORT.md` + `COVERAGE_REPORT.md` |
 | 7 — Label `Automated` | this agent | Step 5 + Step 6 verdicts | `testcases/TC-<FEATURE>.md` (per-case `Automation readiness` field) + `testcases/TRACEABILITY.md` (`Status` column) |
 | 8 — Flaky rerun | this agent | Step 5 failures | Rerun reports (`*-rerun.html` / `*-rerun.xml`) + `EXECUTION_SUMMARY.md` *Flaky check* section + Step 7 outputs (final label) |
@@ -249,7 +381,7 @@ When the user says *"just rerun the failed ones"* after a previous Step 5:
 
 - **Reviewing a PR** (not running the pipeline) → never you. Hand off to **`api-pr-review`** / **`frontend-pr-review`** / **`mobile-automation-pr-review`**.
 - **Figma / design gap analysis** before Step 2 → **`.cursor/skills/qa-figma-user-story-review/SKILL.md`**. Reference its findings in Step 2's plan and Step 3's TCs (the owning agents will read them).
-- **SonarCloud quality-gate failures** on automation code added in Step 4 → **`.cursor/skills/sonar-cloud-skill/SKILL.md`**. Surface in Step 6 reporting; do not block Steps 5–8 unless the user asks for a clean Sonar gate as part of the pipeline.
+- **SonarCloud** — Step 4 authoring agents must satisfy **`.cursor/rules/sonar-cloud.rules.mdc`** at write time (each agent's **SonarCloud compliance (mandatory at authoring)** section). Post-merge gate failures on automation code from Step 4 → **`.cursor/skills/sonar-cloud-skill/SKILL.md`**. Surface in Step 6 reporting; do not block Steps 5–8 unless the user asks for a clean Sonar gate as part of the pipeline.
 
 ## Won't do
 

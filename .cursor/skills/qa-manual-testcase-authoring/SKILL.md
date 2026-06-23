@@ -21,7 +21,8 @@ description: >-
 4. **Execution-ready steps** — numbered, actionable, observable. No "verify it works", no "check functionality".
 5. **Automation-ready** — include selectors (`data-testid`/role/name), request contracts (method/path/headers/body), DB assertions, and a clear `Automation readiness` field so a later Playwright / pytest / Appium engineer can translate the case without re-analyzing the spec. See **`.cursor/rules/manual-qa-rules/09-automation-readiness-rules.mdc`**.
 6. **Mandatory gaps section** at the end of the suite per **`05-output-review-rules.mdc`**.
-7. **Traceability** updated — new TC-IDs added to **`testcases/TRACEABILITY.md`** (automation path left blank until scripts exist).
+7. **Traceability** updated — new TC-IDs added to **`testcases/TRACEABILITY.md`** (automation path left blank until scripts exist; **TestRail ID** = `TBD` until publish).
+8. **Coverage review gate (automatic)** — immediately after saving the TC file, run **`manual-testcase-coverage-review`** and write **`documents/output/Manual TC Coverage Review/REVIEW_<FEATURE>_FIVE_LENS.md`** before offering TestRail publish.
 
 ### WON'T DO
 - **Won't** invent acceptance criteria, field limits, error codes, or status codes not in the spec.
@@ -39,6 +40,53 @@ description: >-
 5. Maintain **traceability** Req → TC and update **`testcases/TRACEABILITY.md`**.
 6. Close the document with **gaps, assumptions-avoided, and clarification questions**.
 7. Hand off to automation — each TC marked `ToBeAutomated: Yes/No` with the target layer (Playwright / pytest / Appium) and rationale when `No`.
+8. **TestRail gate** — only **after** the Five-Lens coverage review report approves publish (`TestRail publish allowed | Yes`), ask the user once: publish to TestRail now (`qa-testrail-publish`) or review first (dry-run commands).
+
+---
+
+## Five-Lens coverage review (automatic — before TestRail)
+
+**Immediately after** saving `testcases/TC-<FEATURE>.md`, invoke **`manual-testcase-coverage-review`** (skill: **`.cursor/skills/qa-manual-testcase-coverage-review/SKILL.md`**).
+
+**Mandatory report:**
+
+`documents/output/Manual TC Coverage Review/REVIEW_<FEATURE>_FIVE_LENS.md`
+
+Summarize lens scores and gate status for the user. Then run the **post-review user flow** (coverage % → recommended cases → append/skip → TestRail publish/skip). **Do not** offer TestRail until the append gate is resolved.
+
+---
+
+## TestRail publish (after append gate + coverage review)
+
+After the user resolves the **recommended testcase append** gate (Append or Skip), and when **`TestRail publish allowed | Yes`**:
+
+**Ask once:**
+
+> **Publish manual cases to TestRail?**
+> - **Publish now** → delegate to **`.cursor/agents/qa-testrail-publish.md`**
+> - **Skip** → proceed to automation hand-off
+
+When the user confirms **publish now**, delegate to **`.cursor/agents/qa-testrail-publish.md`**.
+
+When the user chooses **skip** or **review first**, provide dry-run commands if helpful:
+
+```bash
+# Single TC file (uses **User story / epic:** US-* from file header as TestRail root folder)
+python3 automation/integration/testrail/publish_manual_cases.py \
+  --file testcases/TC-<FEATURE>.md --dry-run
+
+python3 automation/integration/testrail/publish_manual_cases.py \
+  --file testcases/TC-<FEATURE>.md
+
+# All TC-*.md in folder — each file → its own US-* section (reuse if exists)
+python3 automation/integration/testrail/publish_manual_cases.py \
+  --folder testcases/ --dry-run
+
+python3 automation/integration/testrail/publish_manual_cases.py \
+  --folder testcases/
+```
+
+Every TC file header must include **`**User story / epic:** US-<ID>`** before publish.
 
 ---
 

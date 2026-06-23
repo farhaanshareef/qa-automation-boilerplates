@@ -1,0 +1,13 @@
+{
+  "runId": 9700,
+  "runUrl": "https://vdqa.testrail.io/index.php?/runs/view/9700",
+  "runName": "Demo Automated Run - local - 2026-06-23 14:55:12",
+  "caseIds": [
+    2730176,
+    2730177,
+    2730178,
+    2730179,
+    2730180
+  ],
+  "createdAt": "2026-06-23T14:55:14.275Z"
+}

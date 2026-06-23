@@ -2,7 +2,10 @@ const { defineConfig } = require('@playwright/test');
 const { env } = require('./config/env');
 const { timeouts } = require('./config/constants');
 
-const reporters = [['list'], ['html', { open: 'never' }]];
+const reporters = [
+  ['list'],
+  ['html', { open: 'never', outputFolder: '../reports/playwright-html' }]
+];
 
 if (env.testRail.enabled) {
   reporters.push(['./reporters/testrailReporter.js']);

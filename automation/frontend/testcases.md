@@ -5,7 +5,8 @@ Title: Verify login with valid credentials
 Module: Authentication
 Actor: Admin User
 Label: Functional
-Type: Functional
+Type: Functional Web
+Automated: Yes
 Priority: High
 
 Steps:
@@ -24,7 +25,8 @@ Title: Verify user can change account password
 Module: Profile
 Actor: Admin User
 Label: Functional
-Type: Functional
+Type: Functional Web
+Automated: Yes
 Priority: Medium
 
 Steps:
@@ -45,7 +47,8 @@ Title: Verify admin can search and edit a system user username
 Module: Admin
 Actor: Admin User
 Label: Functional
-Type: Functional
+Type: Functional Web
+Automated: Yes
 Priority: Medium
 
 Steps:
@@ -66,7 +69,8 @@ Title: Verify user can add a new employee with profile photo
 Module: PIM
 Actor: Admin User
 Label: Functional
-Type: Functional
+Type: Functional Web
+Automated: Yes
 Priority: High
 
 Steps:
@@ -87,7 +91,8 @@ Title: Verify user can create a Buzz post with photo
 Module: Buzz
 Actor: Admin User
 Label: Functional
-Type: Functional
+Type: Functional Web
+Automated: Yes
 Priority: Medium
 
 Steps:

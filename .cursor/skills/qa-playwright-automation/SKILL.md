@@ -5,7 +5,8 @@ description: >-
   Page Objects, locators in locators/, and TC-ID tags. Use when the user asks
   for Playwright, E2E or browser tests, UI automation, headed runs, flakiness,
   locators, codegen, webServer/baseURL setup, CI for Playwright, or frontend QA
-  in this repository.
+  in this repository. Applies .cursor/rules/sonar-cloud.rules.mdc at authoring
+  (≥80% coverage on pages/utils, no console.log, no duplicated locators).
 ---
 
 # Playwright QA — this repository
@@ -19,7 +20,7 @@ description: >-
 | Page objects | `automation/frontend/pages/` |
 | Locators | `automation/frontend/locators/` |
 | Helpers | `automation/frontend/utils/` |
-| Rules | **`.cursor/rules/frontend-automation.rules.mdc`**, **`.cursor/rules/automation-architecture.rules.mdc`**, **`.cursor/rules/secrets-and-env.rules.mdc`** |
+| Rules | **`.cursor/rules/frontend-automation.rules.mdc`**, **`.cursor/rules/automation-architecture.rules.mdc`**, **`.cursor/rules/secrets-and-env.rules.mdc`**, **`.cursor/rules/sonar-cloud.rules.mdc`** |
 
 This kit keeps POMs in **`pages/`** and locators in **`locators/`** (not under `tests/pages/`). Always follow **`.cursor/rules/frontend-automation.rules.mdc`** and **`.cursor/rules/qa-automation-agent.mdc`**: **no raw locators in spec files**, **no sleep-based waits**, tag **TC-IDs** in docstrings or test titles.
 
@@ -329,6 +330,14 @@ Upload **`test-results/`** too if traces/screenshots are enabled.
 3. Add `tests/<feature>.spec.ts` with **`test.describe`** blocks, TC-ID, assertions.
 4. Update **`testcases/TRACEABILITY.md`** if new TC-IDs are introduced.
 5. Run `npm test`; fix flakiness with Playwright **`expect`** auto-waiting — not `page.waitForTimeout`.
+6. **Sonar pre-handoff** — before declaring done, verify **`.cursor/rules/sonar-cloud.rules.mdc`**:
+   - No literal URLs/secrets in touched files (`utils/env.ts` + `.env.example` if new vars).
+   - No `console.log`; no bare `catch`; no raw `page.locator` in specs.
+   - Explicit TS types on new public page-object / util methods.
+   - Duplication (3+ lines) extracted to `pages/` / `utils/` / `locators/`.
+   - When `pages/` or `utils/` changed: `npx playwright test && npx c8 report --reporter=lcov --report-dir=coverage`.
+   - No `// NOSONAR` without linked ticket + justification.
+   - See **`.cursor/skills/sonar-cloud-skill/SKILL.md`** § *Mandatory clean-code skills* for the full list.
 
 ## Optional: smoke vs full
 

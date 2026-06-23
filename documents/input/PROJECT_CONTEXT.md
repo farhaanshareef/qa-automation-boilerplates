@@ -29,10 +29,10 @@ delivery.
 
 | Layer | Stack |
 |---|---|
-| Frontend automation | Playwright (TypeScript), Page Object Model under `automation/frontend/pages/orangehrm/`, locators under `automation/frontend/locators/orangehrm/` |
-| Test runner | `@playwright/test` (Chromium, Firefox optional) |
-| Secrets / config | `automation/frontend/.env` (never committed) + typed accessor in `automation/frontend/utils/env.ts`. Cascade per `.cursor/rules/secrets-and-env.rules.mdc` §1. |
-| Reporting | `playwright-html/`, `list` reporter, trace / video / screenshot on failure |
+| Frontend automation | Playwright (**JavaScript**), Page Object Model under `automation/frontend/pages/`, locators under `automation/frontend/locators/` |
+| Test runner | `@playwright/test` (Chromium) |
+| Secrets / config | `automation/frontend/.env` (never committed) + typed accessor in `automation/frontend/config/env.js` |
+| Reporting | `automation/reports/playwright-html/`, trace / video / screenshot on failure |
 
 ## §4. In-scope modules / journeys (initial)
 

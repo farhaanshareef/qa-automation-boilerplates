@@ -1,6 +1,9 @@
+const path = require('path');
 const dotenv = require('dotenv');
 
-dotenv.config({ quiet: true });
+const envDir = path.resolve(__dirname, '..');
+dotenv.config({ path: path.join(envDir, '.env'), quiet: true });
+dotenv.config({ path: path.join(envDir, '.env.local'), quiet: true });
 
 function requireEnv(name) {
   const value = process.env[name];
