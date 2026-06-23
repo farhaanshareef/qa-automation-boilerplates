@@ -1,0 +1,126 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/users?page=1&pageSize=25&q=Farhan",
+      "query": {
+        "page": 1,
+        "pageSize": 25,
+        "q": "Farhan"
+      },
+      "payload": null,
+      "response": {
+        "status": 200,
+        "durationMs": 242,
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-expose-headers": "X-Correlation-ID",
+          "connection": "keep-alive",
+          "content-length": "396",
+          "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+          "content-type": "application/json; charset=utf-8",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "date": "Tue, 23 Jun 2026 10:33:33 GMT",
+          "etag": "W/\"18c-ziWd/eUIBeMrvFuIZRGxeFV/gww\"",
+          "origin-agent-cluster": "?1",
+          "referrer-policy": "no-referrer",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "vary": "Origin",
+          "x-content-type-options": "nosniff",
+          "x-correlation-id": "c46eb4f8-2c46-4de1-9323-332f6b35c107",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "SAMEORIGIN",
+          "x-permitted-cross-domain-policies": "none",
+          "x-ratelimit-limit": "100",
+          "x-ratelimit-remaining": "93",
+          "x-ratelimit-reset": "58",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "success": true,
+          "data": {
+            "items": [
+              {
+                "id": "ba8a53ad-bff6-4c05-8e56-6e45b73a5937",
+                "fullName": "Farhan",
+                "email": "farhan@yopmail.com",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "17-06-2026 19:22",
+                "updatedAt": "17-06-2026 19:22",
+                "lastLoginAt": null
+              }
+            ],
+            "pagination": {
+              "page": 1,
+              "pageSize": 25,
+              "totalRecords": 1,
+              "totalPages": 1
+            }
+          }
+        },
+        "text": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"ba8a53ad-bff6-4c05-8e56-6e45b73a5937\",\"fullName\":\"Farhan\",\"email\":\"farhan@yopmail.com\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"17-06-2026 19:22\",\"updatedAt\":\"17-06-2026 19:22\",\"lastLoginAt\":null}],\"pagination\":{\"page\":1,\"pageSize\":25,\"totalRecords\":1,\"totalPages\":1}}}"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "assertStatus",
+      "expected": 200,
+      "actual": 200,
+      "message": "GET /api/v1/users?page=1&pageSize=25&q=Farhan",
+      "passed": true
+    },
+    {
+      "name": "assertResponseTime",
+      "expected": "<= 3000ms",
+      "actual": "242ms",
+      "message": "GET /api/v1/users?page=1&pageSize=25&q=Farhan",
+      "passed": true
+    },
+    {
+      "name": "assertJsonContentType",
+      "expected": "application/json",
+      "actual": "application/json; charset=utf-8",
+      "message": "GET /api/v1/users?page=1&pageSize=25&q=Farhan",
+      "passed": true
+    },
+    {
+      "name": "validateSchema",
+      "expected": "schema valid",
+      "actual": "schema valid",
+      "message": "JSON Schema contract",
+      "passed": true
+    },
+    {
+      "name": "assertMingleatPagination.success",
+      "expected": true,
+      "actual": true,
+      "message": "success flag",
+      "passed": true
+    },
+    {
+      "name": "assertMingleatSearchResults",
+      "expected": "all rows match \"Farhan\"",
+      "actual": [
+        "Farhan"
+      ],
+      "message": "search filter",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "testName": "TC-MING-007 — q=Farhan returns matching users only",
+    "fullName": "test-suites/mingleat/users/users-list.test.js > Mingleat users API — GET /api/v1/users > Server-side search > TC-MING-007 — q=Farhan returns matching users only",
+    "file": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/mingleat/users/users-list.test.js",
+    "status": "pass",
+    "durationMs": 0,
+    "errors": []
+  }
+}

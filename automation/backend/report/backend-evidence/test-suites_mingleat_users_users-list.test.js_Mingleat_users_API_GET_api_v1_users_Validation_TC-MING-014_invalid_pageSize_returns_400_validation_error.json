@@ -1,0 +1,87 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/users?page=1&pageSize=3",
+      "query": {
+        "page": 1,
+        "pageSize": 3
+      },
+      "payload": null,
+      "response": {
+        "status": 400,
+        "durationMs": 248,
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-expose-headers": "X-Correlation-ID",
+          "connection": "keep-alive",
+          "content-length": "184",
+          "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+          "content-type": "application/json; charset=utf-8",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "date": "Tue, 23 Jun 2026 10:33:35 GMT",
+          "etag": "W/\"b8-n8Tmlpwg/NPKXJ4tKk3eNFxXIhk\"",
+          "origin-agent-cluster": "?1",
+          "referrer-policy": "no-referrer",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "vary": "Origin",
+          "x-content-type-options": "nosniff",
+          "x-correlation-id": "e400a868-0e9a-439b-8d07-b137d10e46ad",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "SAMEORIGIN",
+          "x-permitted-cross-domain-policies": "none",
+          "x-ratelimit-limit": "100",
+          "x-ratelimit-remaining": "86",
+          "x-ratelimit-reset": "57",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "success": false,
+          "error": {
+            "code": "ERR_VALIDATION",
+            "message": "Request validation failed.",
+            "details": {
+              "fields": {
+                "pageSize": "pageSize must be one of the following values: 25, 50, 100"
+              }
+            }
+          }
+        },
+        "text": "{\"success\":false,\"error\":{\"code\":\"ERR_VALIDATION\",\"message\":\"Request validation failed.\",\"details\":{\"fields\":{\"pageSize\":\"pageSize must be one of the following values: 25, 50, 100\"}}}}"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "assertStatus",
+      "expected": 400,
+      "actual": 400,
+      "message": "GET /api/v1/users?page=1&pageSize=3",
+      "passed": true
+    },
+    {
+      "name": "assertResponseTime",
+      "expected": "<= 3000ms",
+      "actual": "248ms",
+      "message": "GET /api/v1/users?page=1&pageSize=3",
+      "passed": true
+    },
+    {
+      "name": "assertJsonContentType",
+      "expected": "application/json",
+      "actual": "application/json; charset=utf-8",
+      "message": "GET /api/v1/users?page=1&pageSize=3",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "testName": "TC-MING-014 — invalid pageSize returns 400 validation error",
+    "fullName": "test-suites/mingleat/users/users-list.test.js > Mingleat users API — GET /api/v1/users > Validation > TC-MING-014 — invalid pageSize returns 400 validation error",
+    "file": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/mingleat/users/users-list.test.js",
+    "status": "pass",
+    "durationMs": 0,
+    "errors": []
+  }
+}

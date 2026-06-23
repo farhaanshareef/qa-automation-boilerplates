@@ -1,0 +1,240 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/users?page=1&per_page=12",
+      "query": {
+        "page": 1,
+        "per_page": 12
+      },
+      "payload": null,
+      "response": {
+        "status": 200,
+        "durationMs": 293,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "cache-control": "public, max-age=14400, s-maxage=60",
+          "cdn-cache-control": "max-age=60",
+          "cf-cache-status": "REVALIDATED",
+          "cf-ray": "a102d5cc0d1ae22f-MRS",
+          "connection": "keep-alive",
+          "content-encoding": "br",
+          "content-type": "application/json; charset=utf-8",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "date": "Tue, 23 Jun 2026 10:33:32 GMT",
+          "etag": "W/\"917-lRGXMORZj5ng/fFmvXVIgdKZgCM\"",
+          "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+          "origin-agent-cluster": "?1",
+          "ratelimit-limit": "20",
+          "ratelimit-policy": "20;w=60",
+          "ratelimit-remaining": "19",
+          "ratelimit-reset": "60",
+          "referrer-policy": "strict-origin-when-cross-origin",
+          "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=m3VRsPUNeWQ4vZADIPZWWF12ZHZXQEcc9cK08kxL%2FWg%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782209578\"}],\"max_age\":3600}",
+          "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=m3VRsPUNeWQ4vZADIPZWWF12ZHZXQEcc9cK08kxL%2FWg%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1782209578\"",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "transfer-encoding": "chunked",
+          "via": "1.1 heroku-router",
+          "x-content-type-options": "nosniff",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "DENY",
+          "x-permitted-cross-domain-policies": "none",
+          "x-powered-by": "ReqRes.in - Deploy backends in 30 seconds",
+          "x-ratelimit-limit": "250",
+          "x-ratelimit-remaining": "223",
+          "x-ratelimit-reset": "1782259200",
+          "x-reqres-docs": "https://reqres.in",
+          "x-reqres-message": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!",
+          "x-reqres-templates": "https://app.reqres.in/templates",
+          "x-reqres-tip": "Add real user auth to your app with magic codes - reqres.in/docs",
+          "x-reqres-trial": "true",
+          "x-reqres-trial-days-remaining": "0",
+          "x-reqres-trial-expires": "2026-03-06T08:00:16.984Z",
+          "x-reqres-upgrade": "https://app.reqres.in/upgrade",
+          "x-request-id": "91a9e5ad-bc14-3177-8676-c767759ec0c9",
+          "x-robots-tag": "noindex, nofollow",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "page": 1,
+          "per_page": 12,
+          "total": 12,
+          "total_pages": 1,
+          "data": [
+            {
+              "id": 1,
+              "email": "george.bluth@reqres.in",
+              "first_name": "George",
+              "last_name": "Bluth",
+              "avatar": "https://reqres.in/img/faces/1-image.jpg"
+            },
+            {
+              "id": 2,
+              "email": "janet.weaver@reqres.in",
+              "first_name": "Janet",
+              "last_name": "Weaver",
+              "avatar": "https://reqres.in/img/faces/2-image.jpg"
+            },
+            {
+              "id": 3,
+              "email": "emma.wong@reqres.in",
+              "first_name": "Emma",
+              "last_name": "Wong",
+              "avatar": "https://reqres.in/img/faces/3-image.jpg"
+            },
+            {
+              "id": 4,
+              "email": "eve.holt@reqres.in",
+              "first_name": "Eve",
+              "last_name": "Holt",
+              "avatar": "https://reqres.in/img/faces/4-image.jpg"
+            },
+            {
+              "id": 5,
+              "email": "charles.morris@reqres.in",
+              "first_name": "Charles",
+              "last_name": "Morris",
+              "avatar": "https://reqres.in/img/faces/5-image.jpg"
+            },
+            {
+              "id": 6,
+              "email": "tracey.ramos@reqres.in",
+              "first_name": "Tracey",
+              "last_name": "Ramos",
+              "avatar": "https://reqres.in/img/faces/6-image.jpg"
+            },
+            {
+              "id": 7,
+              "email": "michael.lawson@reqres.in",
+              "first_name": "Michael",
+              "last_name": "Lawson",
+              "avatar": "https://reqres.in/img/faces/7-image.jpg"
+            },
+            {
+              "id": 8,
+              "email": "lindsay.ferguson@reqres.in",
+              "first_name": "Lindsay",
+              "last_name": "Ferguson",
+              "avatar": "https://reqres.in/img/faces/8-image.jpg"
+            },
+            {
+              "id": 9,
+              "email": "tobias.funke@reqres.in",
+              "first_name": "Tobias",
+              "last_name": "Funke",
+              "avatar": "https://reqres.in/img/faces/9-image.jpg"
+            },
+            {
+              "id": 10,
+              "email": "byron.fields@reqres.in",
+              "first_name": "Byron",
+              "last_name": "Fields",
+              "avatar": "https://reqres.in/img/faces/10-image.jpg"
+            },
+            {
+              "id": 11,
+              "email": "george.edwards@reqres.in",
+              "first_name": "George",
+              "last_name": "Edwards",
+              "avatar": "https://reqres.in/img/faces/11-image.jpg"
+            },
+            {
+              "id": 12,
+              "email": "rachel.howell@reqres.in",
+              "first_name": "Rachel",
+              "last_name": "Howell",
+              "avatar": "https://reqres.in/img/faces/12-image.jpg"
+            }
+          ],
+          "support": {
+            "url": "https://benhowdle.im/first-cto-playbook?utm_source=reqres&utm_medium=json&utm_campaign=referral",
+            "text": "Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO."
+          },
+          "_meta": {
+            "powered_by": "ReqRes",
+            "docs_url": "https://app.reqres.in/documentation",
+            "upgrade_url": "https://app.reqres.in/upgrade",
+            "example_url": "https://app.reqres.in/examples/notes-app",
+            "variant": "v1_b",
+            "message": "This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.",
+            "cta": {
+              "label": "Get started",
+              "url": "https://app.reqres.in/upgrade"
+            },
+            "context": "legacy_success"
+          }
+        },
+        "text": "{\"page\":1,\"per_page\":12,\"total\":12,\"total_pages\":1,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"Wong\",\"avatar\":\"https://reqres.in/img/faces/3-image.jpg\"},{\"id\":4,\"email\":\"eve.holt@reqres.in\",\"first_name\":\"Eve\",\"last_name\":\"Holt\",\"avatar\":\"https://reqres.in/img/faces/4-image.jpg\"},{\"id\":5,\"email\":\"charles.morris@reqres.in\",\"first_name\":\"Charles\",\"last_name\":\"Morris\",\"avatar\":\"https://reqres.in/img/faces/5-image.jpg\"},{\"id\":6,\"email\":\"tracey.ramos@reqres.in\",\"first_name\":\"Tracey\",\"last_name\":\"Ramos\",\"avatar\":\"https://reqres.in/img/faces/6-image.jpg\"},{\"id\":7,\"email\":\"michael.lawson@reqres.in\",\"first_name\":\"Michael\",\"last_name\":\"Lawson\",\"avatar\":\"https://reqres.in/img/faces/7-image.jpg\"},{\"id\":8,\"email\":\"lindsay.ferguson@reqres.in\",\"first_name\":\"Lindsay\",\"last_name\":\"Ferguson\",\"avatar\":\"https://reqres.in/img/faces/8-image.jpg\"},{\"id\":9,\"email\":\"tobias.funke@reqres.in\",\"first_name\":\"Tobias\",\"last_name\":\"Funke\",\"avatar\":\"https://reqres.in/img/faces/9-image.jpg\"},{\"id\":10,\"email\":\"byron.fields@reqres.in\",\"first_name\":\"Byron\",\"last_name\":\"Fields\",\"avatar\":\"https://reqres.in/img/faces/10-image.jpg\"},{\"id\":11,\"email\":\"george.edwards@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Edwards\",\"avatar\":\"https://reqres.in/img/faces/11-image.jpg\"},{\"id\":12,\"email\":\"rachel.howell@reqres.in\",\"first_name\":\"Rachel\",\"last_name\":\"Howell\",\"avatar\":\"https://reqres.in/img/faces/12-image.jpg\"}],\"support\":{\"url\":\"https://benhowdle.im/first-cto-playbook?utm_source=reqres&utm_medium=json&utm_campaign=referral\",\"text\":\"Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO.\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://app.reqres.in/documentation\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_url\":\"https://app.reqres.in/examples/notes-app\",\"variant\":\"v1_b\",\"message\":\"This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.\",\"cta\":{\"label\":\"Get started\",\"url\":\"https://app.reqres.in/upgrade\"},\"context\":\"legacy_success\"}}"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "assertStatus",
+      "expected": 200,
+      "actual": 200,
+      "message": "GET /api/users?page=1&per_page=12",
+      "passed": true
+    },
+    {
+      "name": "assertResponseTime",
+      "expected": "<= 3000ms",
+      "actual": "293ms",
+      "message": "GET /api/users?page=1&per_page=12",
+      "passed": true
+    },
+    {
+      "name": "assertJsonContentType",
+      "expected": "application/json",
+      "actual": "application/json; charset=utf-8",
+      "message": "GET /api/users?page=1&per_page=12",
+      "passed": true
+    },
+    {
+      "name": "validateSchema",
+      "expected": "schema valid",
+      "actual": "schema valid",
+      "message": "JSON Schema contract",
+      "passed": true
+    },
+    {
+      "name": "assertPaginationMeta.page",
+      "expected": 1,
+      "actual": 1,
+      "message": "pagination metadata",
+      "passed": true
+    },
+    {
+      "name": "assertPaginationMeta.perPage",
+      "expected": 12,
+      "actual": 12,
+      "message": "pagination metadata",
+      "passed": true
+    },
+    {
+      "name": "assertPaginationMeta.total",
+      "expected": 12,
+      "actual": 12,
+      "message": "pagination metadata",
+      "passed": true
+    },
+    {
+      "name": "assertPaginationMeta.totalPages",
+      "expected": 1,
+      "actual": 1,
+      "message": "pagination metadata",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "testName": "TC-REQRES-004 — GET /api/users?page=1&per_page=12 returns full catalog on one page",
+    "fullName": "test-suites/reqres/users/users.test.js > Reqres users API > TC-REQRES-004 — GET /api/users?page=1&per_page=12 returns full catalog on one page",
+    "file": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js",
+    "status": "pass",
+    "durationMs": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,809 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/users?page=1&pageSize=50",
+      "query": {
+        "page": 1,
+        "pageSize": 50
+      },
+      "payload": null,
+      "response": {
+        "status": 200,
+        "durationMs": 246,
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-expose-headers": "X-Correlation-ID",
+          "connection": "keep-alive",
+          "content-length": "15833",
+          "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+          "content-type": "application/json; charset=utf-8",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "date": "Tue, 23 Jun 2026 10:33:32 GMT",
+          "etag": "W/\"3dd9-1ooh6VJwWIfOIsgXBnPQhE61arc\"",
+          "origin-agent-cluster": "?1",
+          "referrer-policy": "no-referrer",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "vary": "Origin",
+          "x-content-type-options": "nosniff",
+          "x-correlation-id": "849138db-84d3-4b9c-8b57-7b57345c5ac5",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "SAMEORIGIN",
+          "x-permitted-cross-domain-policies": "none",
+          "x-ratelimit-limit": "100",
+          "x-ratelimit-remaining": "97",
+          "x-ratelimit-reset": "59",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "success": true,
+          "data": {
+            "items": [
+              {
+                "id": "04b02d55-e0b8-4661-8d9c-f4ef79d8b889",
+                "fullName": "Domain Test",
+                "email": "domaincheck-31a8e3eccbe94bb084d68d69e942e843@mingleat.test",
+                "role": {
+                  "id": "ea690886-bb51-414a-a49f-06b367887217",
+                  "name": "Super Admin",
+                  "fullAccess": true
+                },
+                "status": "SUSPENDED",
+                "createdAt": "10-06-2026 09:24",
+                "updatedAt": "18-06-2026 16:37",
+                "lastLoginAt": null
+              },
+              {
+                "id": "ba8a53ad-bff6-4c05-8e56-6e45b73a5937",
+                "fullName": "Farhan",
+                "email": "farhan@yopmail.com",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "17-06-2026 19:22",
+                "updatedAt": "17-06-2026 19:22",
+                "lastLoginAt": null
+              },
+              {
+                "id": "3331cb37-37ce-46a6-bae5-0beaad45545b",
+                "fullName": "QA Active",
+                "email": "qa-active@mingleat.dev",
+                "role": {
+                  "id": "ea690886-bb51-414a-a49f-06b367887217",
+                  "name": "Super Admin",
+                  "fullAccess": true
+                },
+                "status": "SUSPENDED",
+                "createdAt": "26-05-2026 11:20",
+                "updatedAt": "23-06-2026 11:13",
+                "lastLoginAt": "22-06-2026 08:18"
+              },
+              {
+                "id": "4d54c900-d8b2-4e2a-bb73-69125bf737ba",
+                "fullName": "QA Limited",
+                "email": "qa-limited@mingleat.com",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "04-06-2026 11:12",
+                "updatedAt": "04-06-2026 11:12",
+                "lastLoginAt": null
+              },
+              {
+                "id": "6696e0df-a52f-452b-aaa4-6d2525c9f046",
+                "fullName": "QA Suspended",
+                "email": "qa-suspended@mingleat.dev",
+                "role": {
+                  "id": "ea690886-bb51-414a-a49f-06b367887217",
+                  "name": "Super Admin",
+                  "fullAccess": true
+                },
+                "status": "SUSPENDED",
+                "createdAt": "26-05-2026 11:20",
+                "updatedAt": "26-05-2026 11:20",
+                "lastLoginAt": null
+              },
+              {
+                "id": "0ee55dda-7e94-4427-b8f7-f6e2e5af43d7",
+                "fullName": "Test User",
+                "email": "qa-test-1781108131006@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "10-06-2026 20:15",
+                "updatedAt": "10-06-2026 20:15",
+                "lastLoginAt": null
+              },
+              {
+                "id": "acc47885-8206-488f-af3f-07a56719084f",
+                "fullName": "Test User",
+                "email": "qa-test-1781238742529@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "12-06-2026 08:32",
+                "updatedAt": "12-06-2026 08:32",
+                "lastLoginAt": null
+              },
+              {
+                "id": "01be01a0-0f8a-48dc-a234-61c6d212fd83",
+                "fullName": "Test User",
+                "email": "qa-test-fy7mgota4j@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 16:00",
+                "updatedAt": "16-06-2026 16:00",
+                "lastLoginAt": null
+              },
+              {
+                "id": "40c9bf51-fbc7-4236-b165-6ba2f0ea4b55",
+                "fullName": "Test User",
+                "email": "qa-test-1781602142947@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 13:29",
+                "updatedAt": "16-06-2026 13:29",
+                "lastLoginAt": null
+              },
+              {
+                "id": "5a8e1bdf-ddb8-4e1b-aaed-94287edea869",
+                "fullName": "Test User",
+                "email": "qa-test-1781178682043@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "11-06-2026 15:51",
+                "updatedAt": "11-06-2026 15:51",
+                "lastLoginAt": null
+              },
+              {
+                "id": "43c7f175-93f3-4bfe-bf55-cd3322727214",
+                "fullName": "Test User",
+                "email": "qa-test-1781074943208@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "10-06-2026 11:02",
+                "updatedAt": "10-06-2026 11:02",
+                "lastLoginAt": null
+              },
+              {
+                "id": "53c81500-687f-4823-989a-31c603fdeb47",
+                "fullName": "Test User",
+                "email": "qa-test-1781161678702@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "11-06-2026 11:08",
+                "updatedAt": "11-06-2026 11:08",
+                "lastLoginAt": null
+              },
+              {
+                "id": "5eecb085-f1d3-48f8-b1f7-4859fd2ec928",
+                "fullName": "Test User",
+                "email": "qa-test-1781324739911@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "13-06-2026 08:25",
+                "updatedAt": "13-06-2026 08:25",
+                "lastLoginAt": null
+              },
+              {
+                "id": "6726247f-95da-47e0-a0df-a9adfdb88ad9",
+                "fullName": "Test User",
+                "email": "qa-test-1781167687858@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "11-06-2026 12:48",
+                "updatedAt": "11-06-2026 12:48",
+                "lastLoginAt": null
+              },
+              {
+                "id": "9cecb1b8-c368-4949-b9bb-0fa9b6df0730",
+                "fullName": "Test User",
+                "email": "qa-test-1781151489389@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "11-06-2026 08:18",
+                "updatedAt": "11-06-2026 08:18",
+                "lastLoginAt": null
+              },
+              {
+                "id": "0961ed5a-5e1a-4fa3-97b2-17f36ecd804e",
+                "fullName": "Test User",
+                "email": "qa-promotee-1781880339047-e614npkg@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "19-06-2026 18:45",
+                "updatedAt": "19-06-2026 18:45",
+                "lastLoginAt": null
+              },
+              {
+                "id": "bffbb3ac-dbe0-41b5-a22d-9fad2cdb7269",
+                "fullName": "Test User",
+                "email": "qa-test-1781669911123@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "17-06-2026 08:18",
+                "updatedAt": "17-06-2026 08:18",
+                "lastLoginAt": null
+              },
+              {
+                "id": "52ab6f15-0f95-4974-960f-5a0787f917a3",
+                "fullName": "Test User",
+                "email": "qa-test-ryjohdvxjc@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 18:10",
+                "updatedAt": "16-06-2026 18:10",
+                "lastLoginAt": null
+              },
+              {
+                "id": "1da3d962-b397-4da4-91c1-64f9f08e95a6",
+                "fullName": "Test User",
+                "email": "qa-create-probe-vjptrwflwf@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "17-06-2026 14:03",
+                "updatedAt": "17-06-2026 14:03",
+                "lastLoginAt": null
+              },
+              {
+                "id": "8aa5192b-6e1c-4806-bae9-6285a9c79a23",
+                "fullName": "Test User",
+                "email": "qa-test-1781275242416@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "12-06-2026 18:40",
+                "updatedAt": "12-06-2026 18:40",
+                "lastLoginAt": null
+              },
+              {
+                "id": "0e7bbf45-18a3-457e-a24f-67a0de3a74ad",
+                "fullName": "Test User",
+                "email": "qa-test-1781411132814@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "14-06-2026 08:25",
+                "updatedAt": "14-06-2026 08:25",
+                "lastLoginAt": null
+              },
+              {
+                "id": "c1cbf981-d7fb-4fe9-bfed-42a65659d470",
+                "fullName": "Test User",
+                "email": "qa-test-1781609225329@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 15:27",
+                "updatedAt": "16-06-2026 15:27",
+                "lastLoginAt": null
+              },
+              {
+                "id": "0fc6c43a-b407-4c56-929c-5cb92a093a43",
+                "fullName": "Test User",
+                "email": "qa-test-1781152340949@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "11-06-2026 08:32",
+                "updatedAt": "11-06-2026 08:32",
+                "lastLoginAt": null
+              },
+              {
+                "id": "3d881f7b-a381-48e9-b436-1f007937a699",
+                "fullName": "Test User",
+                "email": "qa-test-1781173566643@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "11-06-2026 14:26",
+                "updatedAt": "11-06-2026 14:26",
+                "lastLoginAt": null
+              },
+              {
+                "id": "0dc4aba8-c5cb-470b-885f-fd6034fdb39c",
+                "fullName": "Test User",
+                "email": "qa-test-1781237895752@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "12-06-2026 08:18",
+                "updatedAt": "12-06-2026 08:18",
+                "lastLoginAt": null
+              },
+              {
+                "id": "47b8a417-fba9-43ab-8f31-42f6d94ff3d4",
+                "fullName": "Test User",
+                "email": "qa-test-1781183844570@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "11-06-2026 17:17",
+                "updatedAt": "11-06-2026 17:17",
+                "lastLoginAt": null
+              },
+              {
+                "id": "7f245817-27f9-4f72-a017-71470a6add4c",
+                "fullName": "Test User",
+                "email": "qa-test-1781583510479@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 08:18",
+                "updatedAt": "16-06-2026 08:18",
+                "lastLoginAt": null
+              },
+              {
+                "id": "bd83ce3d-3b50-4175-91c5-1b3ea028824e",
+                "fullName": "Test User",
+                "email": "qa-test-rjw8htrd7p@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 16:46",
+                "updatedAt": "16-06-2026 16:46",
+                "lastLoginAt": null
+              },
+              {
+                "id": "af7aad15-c15c-48d2-a637-1531b77d9850",
+                "fullName": "Test User",
+                "email": "qa-test-xpbuhxccaj@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 18:17",
+                "updatedAt": "16-06-2026 18:17",
+                "lastLoginAt": null
+              },
+              {
+                "id": "22e86e9a-5008-414e-ac08-542fa65c6b39",
+                "fullName": "Test User",
+                "email": "qa-test-1781497107186@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "15-06-2026 08:18",
+                "updatedAt": "15-06-2026 08:18",
+                "lastLoginAt": null
+              },
+              {
+                "id": "a4a2c787-9f8b-4ff4-b0b8-38e62700a166",
+                "fullName": "Test User",
+                "email": "qa-test-j9wn1mbrk2@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 15:55",
+                "updatedAt": "16-06-2026 15:55",
+                "lastLoginAt": null
+              },
+              {
+                "id": "8251c02c-25f7-4bb2-8ed0-8f0c459c4ed6",
+                "fullName": "Test User",
+                "email": "qa-test-pnrsejiudv@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 17:59",
+                "updatedAt": "16-06-2026 17:59",
+                "lastLoginAt": null
+              },
+              {
+                "id": "4dfe34c4-2de7-447d-bd5e-e3eb3a2be525",
+                "fullName": "Test User",
+                "email": "qa-promotee-bldfsimemk@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "18-06-2026 11:43",
+                "updatedAt": "18-06-2026 11:43",
+                "lastLoginAt": null
+              },
+              {
+                "id": "46bc78f1-64c3-4b89-9c36-e42851416db6",
+                "fullName": "Test User",
+                "email": "qa-promotee-1781869338725-o9y8oari@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "19-06-2026 15:42",
+                "updatedAt": "19-06-2026 15:42",
+                "lastLoginAt": null
+              },
+              {
+                "id": "4faa1255-9d5a-4d6d-a0ef-37e4f6c875fe",
+                "fullName": "Test User",
+                "email": "qa-promotee-1781882082577-xk8rxaqh@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "19-06-2026 19:14",
+                "updatedAt": "19-06-2026 19:14",
+                "lastLoginAt": null
+              },
+              {
+                "id": "21c0b060-580c-45e9-8e7c-0ab8e0b4830c",
+                "fullName": "Test User",
+                "email": "qa-promotee-10fdzzaa9t@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "18-06-2026 17:00",
+                "updatedAt": "18-06-2026 17:00",
+                "lastLoginAt": null
+              },
+              {
+                "id": "72f2943f-9c82-4d60-b091-74a4dbae8ac3",
+                "fullName": "Test User",
+                "email": "qa-test-1782046502332-w8vnga9t@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "21-06-2026 16:55",
+                "updatedAt": "21-06-2026 16:55",
+                "lastLoginAt": null
+              },
+              {
+                "id": "1cef4cce-034c-4123-8f3d-7e6956334f92",
+                "fullName": "Test User",
+                "email": "qa-promotee-1781882324752-4d4ez2d0@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "19-06-2026 19:18",
+                "updatedAt": "19-06-2026 19:18",
+                "lastLoginAt": null
+              },
+              {
+                "id": "7110c246-5d5f-4968-8746-c3f41c23be92",
+                "fullName": "Test User",
+                "email": "qa-test-1782066771082-zdbj7w6a@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "21-06-2026 22:32",
+                "updatedAt": "21-06-2026 22:32",
+                "lastLoginAt": null
+              },
+              {
+                "id": "1e048376-e8ba-4147-bb7a-1f5b070cf0a0",
+                "fullName": "Test User",
+                "email": "qa-promotee-1782067675061-yuff3qyu@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "21-06-2026 22:47",
+                "updatedAt": "21-06-2026 22:47",
+                "lastLoginAt": null
+              },
+              {
+                "id": "1f1f8dad-85ba-47d3-9376-352c7c7fe2aa",
+                "fullName": "Test User",
+                "email": "qa-promotee-1781880551616-gz9l0sdh@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "19-06-2026 18:49",
+                "updatedAt": "19-06-2026 18:49",
+                "lastLoginAt": null
+              },
+              {
+                "id": "a004c2c0-5023-428b-9bc0-eddeb59d81cc",
+                "fullName": "Test User",
+                "email": "qa-test-1782108584384-bbu9w9k3@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "22-06-2026 10:09",
+                "updatedAt": "22-06-2026 10:09",
+                "lastLoginAt": null
+              },
+              {
+                "id": "c79c2d67-64ab-43a9-bb22-d814c756dc99",
+                "fullName": "Test User",
+                "email": "qa-promotee-1781933091562-o39ckufk@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "20-06-2026 09:24",
+                "updatedAt": "20-06-2026 09:24",
+                "lastLoginAt": null
+              },
+              {
+                "id": "3516789c-c868-4185-9a05-d1e41e1c46f5",
+                "fullName": "Test User",
+                "email": "qa-e2e-status-1781933093440-rshevk19@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "20-06-2026 09:24",
+                "updatedAt": "20-06-2026 09:24",
+                "lastLoginAt": null
+              },
+              {
+                "id": "b313df14-cb0d-4c80-9e7c-863de6edb597",
+                "fullName": "Test User",
+                "email": "qa-test-1781503933749@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "15-06-2026 10:12",
+                "updatedAt": "15-06-2026 10:12",
+                "lastLoginAt": null
+              },
+              {
+                "id": "471416a1-f3e7-4a3f-9f1e-36d12671b8a5",
+                "fullName": "Test User",
+                "email": "qa-test-1781882708812-06ztlxi5@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "19-06-2026 19:25",
+                "updatedAt": "19-06-2026 19:25",
+                "lastLoginAt": null
+              },
+              {
+                "id": "4d89c92c-dd93-4faf-aae3-dbbf6e8d894b",
+                "fullName": "Test User",
+                "email": "qa-test-1781184560967@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "11-06-2026 17:29",
+                "updatedAt": "11-06-2026 17:29",
+                "lastLoginAt": null
+              },
+              {
+                "id": "db9a7a4a-fe04-45e5-9c3f-678f4e3da801",
+                "fullName": "Test User",
+                "email": "qa-test-vkyx31karw@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 18:23",
+                "updatedAt": "16-06-2026 18:23",
+                "lastLoginAt": null
+              },
+              {
+                "id": "0e2bd73a-ebdd-4d36-a0d7-a4792503f6b8",
+                "fullName": "Test User",
+                "email": "qa-test-bc2dxosgtn@mingleat.test",
+                "role": {
+                  "id": "afcf2534-5d93-4cab-8369-976fa730636e",
+                  "name": "QA Limited Access",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "16-06-2026 17:06",
+                "updatedAt": "16-06-2026 17:06",
+                "lastLoginAt": null
+              },
+              {
+                "id": "289c6e23-a9d2-444b-99a5-a1b3a67681f5",
+                "fullName": "Test User",
+                "email": "qa-dup-1781880288854-kic5ha4g@mingleat.test",
+                "role": {
+                  "id": "4ccf166c-fb7b-4089-a7a8-bff03c65252b",
+                  "name": "Finance Manager",
+                  "fullAccess": false
+                },
+                "status": "ACTIVE",
+                "createdAt": "19-06-2026 18:44",
+                "updatedAt": "19-06-2026 18:44",
+                "lastLoginAt": null
+              }
+            ],
+            "pagination": {
+              "page": 1,
+              "pageSize": 50,
+              "totalRecords": 54,
+              "totalPages": 2
+            }
+          }
+        },
+        "text": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"04b02d55-e0b8-4661-8d9c-f4ef79d8b889\",\"fullName\":\"Domain Test\",\"email\":\"domaincheck-31a8e3eccbe94bb084d68d69e942e843@mingleat.test\",\"role\":{\"id\":\"ea690886-bb51-414a-a49f-06b367887217\",\"name\":\"Super Admin\",\"fullAccess\":true},\"status\":\"SUSPENDED\",\"createdAt\":\"10-06-2026 09:24\",\"updatedAt\":\"18-06-2026 16:37\",\"lastLoginAt\":null},{\"id\":\"ba8a53ad-bff6-4c05-8e56-6e45b73a5937\",\"fullName\":\"Farhan\",\"email\":\"farhan@yopmail.com\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"17-06-2026 19:22\",\"updatedAt\":\"17-06-2026 19:22\",\"lastLoginAt\":null},{\"id\":\"3331cb37-37ce-46a6-bae5-0beaad45545b\",\"fullName\":\"QA Active\",\"email\":\"qa-active@mingleat.dev\",\"role\":{\"id\":\"ea690886-bb51-414a-a49f-06b367887217\",\"name\":\"Super Admin\",\"fullAccess\":true},\"status\":\"SUSPENDED\",\"createdAt\":\"26-05-2026 11:20\",\"updatedAt\":\"23-06-2026 11:13\",\"lastLoginAt\":\"22-06-2026 08:18\"},{\"id\":\"4d54c900-d8b2-4e2a-bb73-69125bf737ba\",\"fullName\":\"QA Limited\",\"email\":\"qa-limited@mingleat.com\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"04-06-2026 11:12\",\"updatedAt\":\"04-06-2026 11:12\",\"lastLoginAt\":null},{\"id\":\"6696e0df-a52f-452b-aaa4-6d2525c9f046\",\"fullName\":\"QA Suspended\",\"email\":\"qa-suspended@mingleat.dev\",\"role\":{\"id\":\"ea690886-bb51-414a-a49f-06b367887217\",\"name\":\"Super Admin\",\"fullAccess\":true},\"status\":\"SUSPENDED\",\"createdAt\":\"26-05-2026 11:20\",\"updatedAt\":\"26-05-2026 11:20\",\"lastLoginAt\":null},{\"id\":\"0ee55dda-7e94-4427-b8f7-f6e2e5af43d7\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781108131006@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"10-06-2026 20:15\",\"updatedAt\":\"10-06-2026 20:15\",\"lastLoginAt\":null},{\"id\":\"acc47885-8206-488f-af3f-07a56719084f\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781238742529@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"12-06-2026 08:32\",\"updatedAt\":\"12-06-2026 08:32\",\"lastLoginAt\":null},{\"id\":\"01be01a0-0f8a-48dc-a234-61c6d212fd83\",\"fullName\":\"Test User\",\"email\":\"qa-test-fy7mgota4j@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 16:00\",\"updatedAt\":\"16-06-2026 16:00\",\"lastLoginAt\":null},{\"id\":\"40c9bf51-fbc7-4236-b165-6ba2f0ea4b55\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781602142947@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 13:29\",\"updatedAt\":\"16-06-2026 13:29\",\"lastLoginAt\":null},{\"id\":\"5a8e1bdf-ddb8-4e1b-aaed-94287edea869\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781178682043@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"11-06-2026 15:51\",\"updatedAt\":\"11-06-2026 15:51\",\"lastLoginAt\":null},{\"id\":\"43c7f175-93f3-4bfe-bf55-cd3322727214\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781074943208@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"10-06-2026 11:02\",\"updatedAt\":\"10-06-2026 11:02\",\"lastLoginAt\":null},{\"id\":\"53c81500-687f-4823-989a-31c603fdeb47\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781161678702@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"11-06-2026 11:08\",\"updatedAt\":\"11-06-2026 11:08\",\"lastLoginAt\":null},{\"id\":\"5eecb085-f1d3-48f8-b1f7-4859fd2ec928\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781324739911@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"13-06-2026 08:25\",\"updatedAt\":\"13-06-2026 08:25\",\"lastLoginAt\":null},{\"id\":\"6726247f-95da-47e0-a0df-a9adfdb88ad9\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781167687858@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"11-06-2026 12:48\",\"updatedAt\":\"11-06-2026 12:48\",\"lastLoginAt\":null},{\"id\":\"9cecb1b8-c368-4949-b9bb-0fa9b6df0730\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781151489389@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"11-06-2026 08:18\",\"updatedAt\":\"11-06-2026 08:18\",\"lastLoginAt\":null},{\"id\":\"0961ed5a-5e1a-4fa3-97b2-17f36ecd804e\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-1781880339047-e614npkg@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"19-06-2026 18:45\",\"updatedAt\":\"19-06-2026 18:45\",\"lastLoginAt\":null},{\"id\":\"bffbb3ac-dbe0-41b5-a22d-9fad2cdb7269\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781669911123@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"17-06-2026 08:18\",\"updatedAt\":\"17-06-2026 08:18\",\"lastLoginAt\":null},{\"id\":\"52ab6f15-0f95-4974-960f-5a0787f917a3\",\"fullName\":\"Test User\",\"email\":\"qa-test-ryjohdvxjc@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 18:10\",\"updatedAt\":\"16-06-2026 18:10\",\"lastLoginAt\":null},{\"id\":\"1da3d962-b397-4da4-91c1-64f9f08e95a6\",\"fullName\":\"Test User\",\"email\":\"qa-create-probe-vjptrwflwf@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"17-06-2026 14:03\",\"updatedAt\":\"17-06-2026 14:03\",\"lastLoginAt\":null},{\"id\":\"8aa5192b-6e1c-4806-bae9-6285a9c79a23\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781275242416@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"12-06-2026 18:40\",\"updatedAt\":\"12-06-2026 18:40\",\"lastLoginAt\":null},{\"id\":\"0e7bbf45-18a3-457e-a24f-67a0de3a74ad\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781411132814@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"14-06-2026 08:25\",\"updatedAt\":\"14-06-2026 08:25\",\"lastLoginAt\":null},{\"id\":\"c1cbf981-d7fb-4fe9-bfed-42a65659d470\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781609225329@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 15:27\",\"updatedAt\":\"16-06-2026 15:27\",\"lastLoginAt\":null},{\"id\":\"0fc6c43a-b407-4c56-929c-5cb92a093a43\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781152340949@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"11-06-2026 08:32\",\"updatedAt\":\"11-06-2026 08:32\",\"lastLoginAt\":null},{\"id\":\"3d881f7b-a381-48e9-b436-1f007937a699\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781173566643@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"11-06-2026 14:26\",\"updatedAt\":\"11-06-2026 14:26\",\"lastLoginAt\":null},{\"id\":\"0dc4aba8-c5cb-470b-885f-fd6034fdb39c\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781237895752@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"12-06-2026 08:18\",\"updatedAt\":\"12-06-2026 08:18\",\"lastLoginAt\":null},{\"id\":\"47b8a417-fba9-43ab-8f31-42f6d94ff3d4\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781183844570@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"11-06-2026 17:17\",\"updatedAt\":\"11-06-2026 17:17\",\"lastLoginAt\":null},{\"id\":\"7f245817-27f9-4f72-a017-71470a6add4c\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781583510479@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 08:18\",\"updatedAt\":\"16-06-2026 08:18\",\"lastLoginAt\":null},{\"id\":\"bd83ce3d-3b50-4175-91c5-1b3ea028824e\",\"fullName\":\"Test User\",\"email\":\"qa-test-rjw8htrd7p@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 16:46\",\"updatedAt\":\"16-06-2026 16:46\",\"lastLoginAt\":null},{\"id\":\"af7aad15-c15c-48d2-a637-1531b77d9850\",\"fullName\":\"Test User\",\"email\":\"qa-test-xpbuhxccaj@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 18:17\",\"updatedAt\":\"16-06-2026 18:17\",\"lastLoginAt\":null},{\"id\":\"22e86e9a-5008-414e-ac08-542fa65c6b39\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781497107186@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"15-06-2026 08:18\",\"updatedAt\":\"15-06-2026 08:18\",\"lastLoginAt\":null},{\"id\":\"a4a2c787-9f8b-4ff4-b0b8-38e62700a166\",\"fullName\":\"Test User\",\"email\":\"qa-test-j9wn1mbrk2@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 15:55\",\"updatedAt\":\"16-06-2026 15:55\",\"lastLoginAt\":null},{\"id\":\"8251c02c-25f7-4bb2-8ed0-8f0c459c4ed6\",\"fullName\":\"Test User\",\"email\":\"qa-test-pnrsejiudv@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 17:59\",\"updatedAt\":\"16-06-2026 17:59\",\"lastLoginAt\":null},{\"id\":\"4dfe34c4-2de7-447d-bd5e-e3eb3a2be525\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-bldfsimemk@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"18-06-2026 11:43\",\"updatedAt\":\"18-06-2026 11:43\",\"lastLoginAt\":null},{\"id\":\"46bc78f1-64c3-4b89-9c36-e42851416db6\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-1781869338725-o9y8oari@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"19-06-2026 15:42\",\"updatedAt\":\"19-06-2026 15:42\",\"lastLoginAt\":null},{\"id\":\"4faa1255-9d5a-4d6d-a0ef-37e4f6c875fe\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-1781882082577-xk8rxaqh@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"19-06-2026 19:14\",\"updatedAt\":\"19-06-2026 19:14\",\"lastLoginAt\":null},{\"id\":\"21c0b060-580c-45e9-8e7c-0ab8e0b4830c\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-10fdzzaa9t@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"18-06-2026 17:00\",\"updatedAt\":\"18-06-2026 17:00\",\"lastLoginAt\":null},{\"id\":\"72f2943f-9c82-4d60-b091-74a4dbae8ac3\",\"fullName\":\"Test User\",\"email\":\"qa-test-1782046502332-w8vnga9t@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"21-06-2026 16:55\",\"updatedAt\":\"21-06-2026 16:55\",\"lastLoginAt\":null},{\"id\":\"1cef4cce-034c-4123-8f3d-7e6956334f92\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-1781882324752-4d4ez2d0@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"19-06-2026 19:18\",\"updatedAt\":\"19-06-2026 19:18\",\"lastLoginAt\":null},{\"id\":\"7110c246-5d5f-4968-8746-c3f41c23be92\",\"fullName\":\"Test User\",\"email\":\"qa-test-1782066771082-zdbj7w6a@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"21-06-2026 22:32\",\"updatedAt\":\"21-06-2026 22:32\",\"lastLoginAt\":null},{\"id\":\"1e048376-e8ba-4147-bb7a-1f5b070cf0a0\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-1782067675061-yuff3qyu@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"21-06-2026 22:47\",\"updatedAt\":\"21-06-2026 22:47\",\"lastLoginAt\":null},{\"id\":\"1f1f8dad-85ba-47d3-9376-352c7c7fe2aa\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-1781880551616-gz9l0sdh@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"19-06-2026 18:49\",\"updatedAt\":\"19-06-2026 18:49\",\"lastLoginAt\":null},{\"id\":\"a004c2c0-5023-428b-9bc0-eddeb59d81cc\",\"fullName\":\"Test User\",\"email\":\"qa-test-1782108584384-bbu9w9k3@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"22-06-2026 10:09\",\"updatedAt\":\"22-06-2026 10:09\",\"lastLoginAt\":null},{\"id\":\"c79c2d67-64ab-43a9-bb22-d814c756dc99\",\"fullName\":\"Test User\",\"email\":\"qa-promotee-1781933091562-o39ckufk@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"20-06-2026 09:24\",\"updatedAt\":\"20-06-2026 09:24\",\"lastLoginAt\":null},{\"id\":\"3516789c-c868-4185-9a05-d1e41e1c46f5\",\"fullName\":\"Test User\",\"email\":\"qa-e2e-status-1781933093440-rshevk19@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"20-06-2026 09:24\",\"updatedAt\":\"20-06-2026 09:24\",\"lastLoginAt\":null},{\"id\":\"b313df14-cb0d-4c80-9e7c-863de6edb597\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781503933749@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"15-06-2026 10:12\",\"updatedAt\":\"15-06-2026 10:12\",\"lastLoginAt\":null},{\"id\":\"471416a1-f3e7-4a3f-9f1e-36d12671b8a5\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781882708812-06ztlxi5@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"19-06-2026 19:25\",\"updatedAt\":\"19-06-2026 19:25\",\"lastLoginAt\":null},{\"id\":\"4d89c92c-dd93-4faf-aae3-dbbf6e8d894b\",\"fullName\":\"Test User\",\"email\":\"qa-test-1781184560967@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"11-06-2026 17:29\",\"updatedAt\":\"11-06-2026 17:29\",\"lastLoginAt\":null},{\"id\":\"db9a7a4a-fe04-45e5-9c3f-678f4e3da801\",\"fullName\":\"Test User\",\"email\":\"qa-test-vkyx31karw@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 18:23\",\"updatedAt\":\"16-06-2026 18:23\",\"lastLoginAt\":null},{\"id\":\"0e2bd73a-ebdd-4d36-a0d7-a4792503f6b8\",\"fullName\":\"Test User\",\"email\":\"qa-test-bc2dxosgtn@mingleat.test\",\"role\":{\"id\":\"afcf2534-5d93-4cab-8369-976fa730636e\",\"name\":\"QA Limited Access\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"16-06-2026 17:06\",\"updatedAt\":\"16-06-2026 17:06\",\"lastLoginAt\":null},{\"id\":\"289c6e23-a9d2-444b-99a5-a1b3a67681f5\",\"fullName\":\"Test User\",\"email\":\"qa-dup-1781880288854-kic5ha4g@mingleat.test\",\"role\":{\"id\":\"4ccf166c-fb7b-4089-a7a8-bff03c65252b\",\"name\":\"Finance Manager\",\"fullAccess\":false},\"status\":\"ACTIVE\",\"createdAt\":\"19-06-2026 18:44\",\"updatedAt\":\"19-06-2026 18:44\",\"lastLoginAt\":null}],\"pagination\":{\"page\":1,\"pageSize\":50,\"totalRecords\":54,\"totalPages\":2}}}"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "assertStatus",
+      "expected": 200,
+      "actual": 200,
+      "message": "GET /api/v1/users?page=1&pageSize=50",
+      "passed": true
+    },
+    {
+      "name": "assertResponseTime",
+      "expected": "<= 3000ms",
+      "actual": "246ms",
+      "message": "GET /api/v1/users?page=1&pageSize=50",
+      "passed": true
+    },
+    {
+      "name": "assertJsonContentType",
+      "expected": "application/json",
+      "actual": "application/json; charset=utf-8",
+      "message": "GET /api/v1/users?page=1&pageSize=50",
+      "passed": true
+    },
+    {
+      "name": "validateSchema",
+      "expected": "schema valid",
+      "actual": "schema valid",
+      "message": "JSON Schema contract",
+      "passed": true
+    },
+    {
+      "name": "assertMingleatPagination.success",
+      "expected": true,
+      "actual": true,
+      "message": "success flag",
+      "passed": true
+    },
+    {
+      "name": "assertMingleatPagination.pageSize",
+      "expected": 50,
+      "actual": 50,
+      "message": "pagination metadata",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "testName": "TC-MING-003 — pageSize=50 is honoured server-side",
+    "fullName": "test-suites/mingleat/users/users-list.test.js > Mingleat users API — GET /api/v1/users > Page size > TC-MING-003 — pageSize=50 is honoured server-side",
+    "file": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/mingleat/users/users-list.test.js",
+    "status": "pass",
+    "durationMs": 0,
+    "errors": []
+  }
+}

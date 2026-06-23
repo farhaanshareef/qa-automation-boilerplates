@@ -50,3 +50,50 @@ export function requestTimeoutMs() {
 export function maxResponseTimeMs() {
   return numberEnv('MAX_RESPONSE_TIME_S', 3) * 1000;
 }
+
+export function mingleatBaseUrl() {
+  return requiredEnv('MINGLEAT_BASE_URL').replace(/\/+$/, '');
+}
+
+export function mingleatBearerToken() {
+  return process.env.MINGLEAT_BEARER_TOKEN?.trim() || undefined;
+}
+
+export function hasMingleatBearerToken() {
+  return Boolean(mingleatBearerToken());
+}
+
+function flagEnabled(name) {
+  const value = process.env[name]?.trim().toLowerCase();
+  return value === '1' || value === 'true' || value === 'yes';
+}
+
+/** When false, Mingleat suites skip so Reqres-only contributors are unaffected. */
+export function runMingleatEnabled() {
+  return flagEnabled('RUN_MINGLEAT');
+}
+
+export function mingleatSuiteEnabled() {
+  if (!runMingleatEnabled()) {
+    return false;
+  }
+  try {
+    mingleatBaseUrl();
+  } catch {
+    return false;
+  }
+  return hasMingleatBearerToken();
+}
+
+export function mingleatSkipReason() {
+  if (!runMingleatEnabled()) {
+    return 'RUN_MINGLEAT is not 1 in automation/backend/.env';
+  }
+  if (!process.env.MINGLEAT_BASE_URL?.trim()) {
+    return 'MINGLEAT_BASE_URL is not set in automation/backend/.env';
+  }
+  if (!hasMingleatBearerToken()) {
+    return 'MINGLEAT_BEARER_TOKEN is not set in automation/backend/.env';
+  }
+  return undefined;
+}

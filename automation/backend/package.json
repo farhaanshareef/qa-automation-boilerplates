@@ -8,6 +8,7 @@
     "test:smoke": "node scripts/run-vitest.cjs --tags-filter=smoke",
     "test:regression": "node scripts/run-vitest.cjs --tags-filter=regression",
     "test:coverage": "node scripts/run-vitest.cjs --coverage",
+    "test:mingleat": "node scripts/run-vitest.cjs test-suites/mingleat",
     "testrail:import": "node scripts/testrail-import.cjs",
     "testrail:prune": "node scripts/testrail-prune.cjs",
     "testrail:create-run": "node scripts/testrail-create-run.cjs",

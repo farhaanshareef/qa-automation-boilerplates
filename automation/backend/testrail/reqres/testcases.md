@@ -44,6 +44,54 @@ HTTP 200. Body contains page == 2, per_page == 6, total, total_pages, data (arra
 
 ---
 
+## Test Case ID: TC-REQRES-002
+Title: GET /api/users?page=1&per_page=3 returns custom page size
+Module: Users
+Actor: API consumer
+Label: Functional
+Type: Functional
+Priority: High
+
+Steps:
+1. Send GET /api/users?page=1&per_page=3 with header x-api-key from .env.
+
+Expected Result:
+HTTP 200. Body contains page == 1, per_page == 3, total == 12, data array length == 3. Response time < 3 s. Content-Type starts with application/json.
+
+---
+
+## Test Case ID: TC-REQRES-003
+Title: GET /api/users beyond last page returns empty data array
+Module: Users
+Actor: API consumer
+Label: Functional
+Type: Functional
+Priority: Medium
+
+Steps:
+1. Send GET /api/users?page=3&per_page=6 with header x-api-key from .env.
+
+Expected Result:
+HTTP 200. Body contains page == 3, per_page == 6, total == 12, data array length == 0. Response time < 3 s. Content-Type starts with application/json.
+
+---
+
+## Test Case ID: TC-REQRES-004
+Title: GET /api/users?page=1&per_page=12 returns full catalog on one page
+Module: Users
+Actor: API consumer
+Label: Functional
+Type: Functional
+Priority: High
+
+Steps:
+1. Send GET /api/users?page=1&per_page=12 with header x-api-key from .env.
+
+Expected Result:
+HTTP 200. Body contains page == 1, per_page == 12, total == 12, total_pages == 1, data array length == 12. Response time < 3 s. Content-Type starts with application/json.
+
+---
+
 ## Test Case ID: TC-REQRES-005
 Title: GET /api/users/2 returns user with canonical schema
 Module: Users

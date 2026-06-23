@@ -1,0 +1,159 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/users?page=1&pageSize=25&roleIds=ea690886-bb51-414a-a49f-06b367887217",
+      "query": {
+        "page": 1,
+        "pageSize": 25,
+        "roleIds": "ea690886-bb51-414a-a49f-06b367887217"
+      },
+      "payload": null,
+      "response": {
+        "status": 200,
+        "durationMs": 255,
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-expose-headers": "X-Correlation-ID",
+          "connection": "keep-alive",
+          "content-length": "1364",
+          "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+          "content-type": "application/json; charset=utf-8",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "date": "Tue, 23 Jun 2026 10:33:35 GMT",
+          "etag": "W/\"554-/M3lu9wJf8qqDylUcRyQnJcBD24\"",
+          "origin-agent-cluster": "?1",
+          "referrer-policy": "no-referrer",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "vary": "Origin",
+          "x-content-type-options": "nosniff",
+          "x-correlation-id": "fd0727ec-20d8-4047-9572-c3ee46006523",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "SAMEORIGIN",
+          "x-permitted-cross-domain-policies": "none",
+          "x-ratelimit-limit": "100",
+          "x-ratelimit-remaining": "88",
+          "x-ratelimit-reset": "57",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "success": true,
+          "data": {
+            "items": [
+              {
+                "id": "04b02d55-e0b8-4661-8d9c-f4ef79d8b889",
+                "fullName": "Domain Test",
+                "email": "domaincheck-31a8e3eccbe94bb084d68d69e942e843@mingleat.test",
+                "role": {
+                  "id": "ea690886-bb51-414a-a49f-06b367887217",
+                  "name": "Super Admin",
+                  "fullAccess": true
+                },
+                "status": "SUSPENDED",
+                "createdAt": "10-06-2026 09:24",
+                "updatedAt": "18-06-2026 16:37",
+                "lastLoginAt": null
+              },
+              {
+                "id": "3331cb37-37ce-46a6-bae5-0beaad45545b",
+                "fullName": "QA Active",
+                "email": "qa-active@mingleat.dev",
+                "role": {
+                  "id": "ea690886-bb51-414a-a49f-06b367887217",
+                  "name": "Super Admin",
+                  "fullAccess": true
+                },
+                "status": "SUSPENDED",
+                "createdAt": "26-05-2026 11:20",
+                "updatedAt": "23-06-2026 11:13",
+                "lastLoginAt": "22-06-2026 08:18"
+              },
+              {
+                "id": "6696e0df-a52f-452b-aaa4-6d2525c9f046",
+                "fullName": "QA Suspended",
+                "email": "qa-suspended@mingleat.dev",
+                "role": {
+                  "id": "ea690886-bb51-414a-a49f-06b367887217",
+                  "name": "Super Admin",
+                  "fullAccess": true
+                },
+                "status": "SUSPENDED",
+                "createdAt": "26-05-2026 11:20",
+                "updatedAt": "26-05-2026 11:20",
+                "lastLoginAt": null
+              },
+              {
+                "id": "3917e8e9-2397-474e-a6ed-86d28b597fa9",
+                "fullName": "Updated Name",
+                "email": "baber.ali@venturedive.com",
+                "role": {
+                  "id": "ea690886-bb51-414a-a49f-06b367887217",
+                  "name": "Super Admin",
+                  "fullAccess": true
+                },
+                "status": "ACTIVE",
+                "createdAt": "25-05-2026 11:17",
+                "updatedAt": "23-06-2026 11:11",
+                "lastLoginAt": "26-05-2026 10:55"
+              }
+            ],
+            "pagination": {
+              "page": 1,
+              "pageSize": 25,
+              "totalRecords": 4,
+              "totalPages": 1
+            }
+          }
+        },
+        "text": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"04b02d55-e0b8-4661-8d9c-f4ef79d8b889\",\"fullName\":\"Domain Test\",\"email\":\"domaincheck-31a8e3eccbe94bb084d68d69e942e843@mingleat.test\",\"role\":{\"id\":\"ea690886-bb51-414a-a49f-06b367887217\",\"name\":\"Super Admin\",\"fullAccess\":true},\"status\":\"SUSPENDED\",\"createdAt\":\"10-06-2026 09:24\",\"updatedAt\":\"18-06-2026 16:37\",\"lastLoginAt\":null},{\"id\":\"3331cb37-37ce-46a6-bae5-0beaad45545b\",\"fullName\":\"QA Active\",\"email\":\"qa-active@mingleat.dev\",\"role\":{\"id\":\"ea690886-bb51-414a-a49f-06b367887217\",\"name\":\"Super Admin\",\"fullAccess\":true},\"status\":\"SUSPENDED\",\"createdAt\":\"26-05-2026 11:20\",\"updatedAt\":\"23-06-2026 11:13\",\"lastLoginAt\":\"22-06-2026 08:18\"},{\"id\":\"6696e0df-a52f-452b-aaa4-6d2525c9f046\",\"fullName\":\"QA Suspended\",\"email\":\"qa-suspended@mingleat.dev\",\"role\":{\"id\":\"ea690886-bb51-414a-a49f-06b367887217\",\"name\":\"Super Admin\",\"fullAccess\":true},\"status\":\"SUSPENDED\",\"createdAt\":\"26-05-2026 11:20\",\"updatedAt\":\"26-05-2026 11:20\",\"lastLoginAt\":null},{\"id\":\"3917e8e9-2397-474e-a6ed-86d28b597fa9\",\"fullName\":\"Updated Name\",\"email\":\"baber.ali@venturedive.com\",\"role\":{\"id\":\"ea690886-bb51-414a-a49f-06b367887217\",\"name\":\"Super Admin\",\"fullAccess\":true},\"status\":\"ACTIVE\",\"createdAt\":\"25-05-2026 11:17\",\"updatedAt\":\"23-06-2026 11:11\",\"lastLoginAt\":\"26-05-2026 10:55\"}],\"pagination\":{\"page\":1,\"pageSize\":25,\"totalRecords\":4,\"totalPages\":1}}}"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "assertStatus",
+      "expected": 200,
+      "actual": 200,
+      "message": "GET /api/v1/users?page=1&pageSize=25&roleIds=ea690886-bb51-414a-a49f-06b367887217",
+      "passed": true
+    },
+    {
+      "name": "assertResponseTime",
+      "expected": "<= 3000ms",
+      "actual": "255ms",
+      "message": "GET /api/v1/users?page=1&pageSize=25&roleIds=ea690886-bb51-414a-a49f-06b367887217",
+      "passed": true
+    },
+    {
+      "name": "assertJsonContentType",
+      "expected": "application/json",
+      "actual": "application/json; charset=utf-8",
+      "message": "GET /api/v1/users?page=1&pageSize=25&roleIds=ea690886-bb51-414a-a49f-06b367887217",
+      "passed": true
+    },
+    {
+      "name": "validateSchema",
+      "expected": "schema valid",
+      "actual": "schema valid",
+      "message": "JSON Schema contract",
+      "passed": true
+    },
+    {
+      "name": "assertMingleatPagination.success",
+      "expected": true,
+      "actual": true,
+      "message": "success flag",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "testName": "TC-MING-012 — roleIds with known role id returns matching users",
+    "fullName": "test-suites/mingleat/users/users-list.test.js > Mingleat users API — GET /api/v1/users > Server-side filters > TC-MING-012 — roleIds with known role id returns matching users",
+    "file": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/mingleat/users/users-list.test.js",
+    "status": "pass",
+    "durationMs": 0,
+    "errors": []
+  }
+}

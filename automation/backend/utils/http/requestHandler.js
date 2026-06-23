@@ -1,10 +1,13 @@
 import { reqresApiKey, reqresBaseUrl, requestTimeoutMs } from '../../config/settings.js';
 import { recordRequest } from '../evidence/testEvidence.js';
 
-function buildHeaders(hasJsonBody, apiKey = reqresApiKey()) {
+function buildHeaders(hasJsonBody, { apiKey, bearerToken } = {}) {
   const headers = { Accept: 'application/json' };
   if (hasJsonBody) {
     headers['Content-Type'] = 'application/json';
+  }
+  if (bearerToken) {
+    headers.Authorization = `Bearer ${bearerToken}`;
   }
   if (apiKey) {
     headers['x-api-key'] = apiKey;
@@ -28,7 +31,8 @@ export async function sendRequest({
   query = {},
   body,
   baseUrl = reqresBaseUrl(),
-  apiKey = reqresApiKey()
+  apiKey = reqresApiKey(),
+  bearerToken
 }) {
   const url = new URL(`${baseUrl.replace(/\/+$/, '')}${path}`);
   for (const [key, value] of Object.entries(query)) {
@@ -44,7 +48,7 @@ export async function sendRequest({
   try {
     const response = await fetch(url, {
       method,
-      headers: buildHeaders(Boolean(body), apiKey),
+      headers: buildHeaders(Boolean(body), { apiKey, bearerToken }),
       body: body ? JSON.stringify(body) : undefined,
       signal: controller.signal
     });

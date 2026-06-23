@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "required": ["success", "data"],
+  "properties": {
+    "success": { "type": "boolean" },
+    "data": {
+      "type": "object",
+      "required": ["items", "pagination"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "fullName", "email", "role", "status"],
+            "properties": {
+              "id": { "type": "string" },
+              "fullName": { "type": "string" },
+              "email": { "type": "string" },
+              "role": {
+                "type": "object",
+                "required": ["id", "name"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "fullAccess": { "type": "boolean" }
+                },
+                "additionalProperties": true
+              },
+              "status": { "type": "string" },
+              "createdAt": { "type": "string" },
+              "updatedAt": { "type": "string" },
+              "lastLoginAt": { "type": ["string", "null"] }
+            },
+            "additionalProperties": true
+          }
+        },
+        "pagination": {
+          "type": "object",
+          "required": ["page", "pageSize", "totalRecords", "totalPages"],
+          "properties": {
+            "page": { "type": "number" },
+            "pageSize": { "type": "number" },
+            "totalRecords": { "type": "number" },
+            "totalPages": { "type": "number" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "error": { "type": "object" }
+  },
+  "additionalProperties": true
+}
