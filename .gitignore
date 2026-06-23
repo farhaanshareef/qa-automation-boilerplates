@@ -64,6 +64,7 @@ automation/**/logs/
 automation/**/playwright-report/
 automation/**/playwright-html/
 automation/api-js/coverage/
+automation/backend/coverage/
 automation/api-js/testrail/mappingStore/runContext.json
 tmp-*.txt
 *.tmp

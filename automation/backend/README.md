@@ -66,6 +66,29 @@ cp .env.example .env    # set REQRES_BASE_URL + REQRES_API_KEY
 | `npm run test:coverage` | Full suite with coverage report |
 | `npm run testrail:execute` | Import → create run → full suite → publish results to TestRail |
 | `npm run traceability:generate` | Regenerate backend traceability artifact |
+| `npm run sonar:scan` | SonarScanner analysis (requires `SONAR_TOKEN` in `.env`) |
+
+### SonarQube / SonarScanner
+
+Config: **`sonar-project.properties`** in this folder (`projectKey=backend-boilerplate`).
+
+```bash
+cd automation/backend
+cp .env.example .env          # add SONAR_HOST_URL + SONAR_TOKEN (never commit token)
+npm run test:coverage         # writes coverage/lcov.info
+npm run sonar:scan
+```
+
+Equivalent CLI (token from env, not in properties file):
+
+```bash
+export SONAR_HOST_URL=http://localhost:9000
+export SONAR_TOKEN=<your-token>
+sonar-scanner \
+  -Dproject.settings=sonar-project.properties \
+  -Dsonar.host.url="$SONAR_HOST_URL" \
+  -Dsonar.token="$SONAR_TOKEN"
+```
 
 Equivalent Vitest filters (via `run-vitest.cjs`):
 

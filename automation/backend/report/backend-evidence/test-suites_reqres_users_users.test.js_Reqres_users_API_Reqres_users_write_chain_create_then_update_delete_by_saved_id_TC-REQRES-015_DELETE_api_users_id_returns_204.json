@@ -1,0 +1,82 @@
+{
+  "requests": [
+    {
+      "method": "DELETE",
+      "path": "/api/users/164",
+      "query": {},
+      "payload": null,
+      "response": {
+        "status": 204,
+        "durationMs": 295,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "cache-control": "no-store",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a10219757e32e289-MRS",
+          "connection": "keep-alive",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "date": "Tue, 23 Jun 2026 08:24:58 GMT",
+          "etag": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\"",
+          "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+          "origin-agent-cluster": "?1",
+          "ratelimit-limit": "20",
+          "ratelimit-policy": "20;w=60",
+          "ratelimit-remaining": "19",
+          "ratelimit-reset": "60",
+          "referrer-policy": "strict-origin-when-cross-origin",
+          "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=WTLMf0XsSchCaxKL5HdWauKMZB8%2FF3cA6eko%2FEdupeE%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203098\"}],\"max_age\":3600}",
+          "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=WTLMf0XsSchCaxKL5HdWauKMZB8%2FF3cA6eko%2FEdupeE%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1782203098\"",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "via": "1.1 heroku-router",
+          "x-content-type-options": "nosniff",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "DENY",
+          "x-permitted-cross-domain-policies": "none",
+          "x-powered-by": "ReqRes.in - Deploy backends in 30 seconds",
+          "x-ratelimit-limit": "250",
+          "x-ratelimit-remaining": "229",
+          "x-ratelimit-reset": "1782259200",
+          "x-reqres-docs": "https://reqres.in",
+          "x-reqres-message": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!",
+          "x-reqres-templates": "https://app.reqres.in/templates",
+          "x-reqres-tip": "Need more than /api/users? Build custom collections - app.reqres.in/dashboard",
+          "x-reqres-trial": "true",
+          "x-reqres-trial-days-remaining": "0",
+          "x-reqres-trial-expires": "2026-03-06T08:00:16.984Z",
+          "x-reqres-upgrade": "https://app.reqres.in/upgrade",
+          "x-request-id": "c5639817-5721-afa3-1e9b-57e807eed320",
+          "x-robots-tag": "noindex, nofollow",
+          "x-xss-protection": "0"
+        },
+        "text": ""
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "assertStatus",
+      "expected": 204,
+      "actual": 204,
+      "message": "DELETE /api/users/164",
+      "passed": true
+    },
+    {
+      "name": "assertResponseTime",
+      "expected": "<= 3000ms",
+      "actual": "295ms",
+      "message": "DELETE /api/users/164",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "testName": "TC-REQRES-015 — DELETE /api/users/{id} returns 204",
+    "fullName": "test-suites/reqres/users/users.test.js > Reqres users API > Reqres users write chain — create then update/delete by saved id > TC-REQRES-015 — DELETE /api/users/{id} returns 204",
+    "file": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js",
+    "status": "pass",
+    "durationMs": 0,
+    "errors": []
+  }
+}

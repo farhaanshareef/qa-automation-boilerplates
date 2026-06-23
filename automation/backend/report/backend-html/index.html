@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Backend API Test Report</title>
+  <style>
+    :root { --pass: #1b7f4f; --fail: #b42318; --bg: #f6f8fb; --card: #fff; --border: #d8dee9; }
+    body { font-family: Calibri, Arial, sans-serif; margin: 0; background: var(--bg); color: #1f2937; }
+    header.page { background: #0f3d63; color: #fff; padding: 1.25rem 1.5rem; }
+    main { padding: 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .summary { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .summary .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; min-width: 140px; }
+    article.test { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+    article.test.passed { border-left: 5px solid var(--pass); }
+    article.test.failed { border-left: 5px solid var(--fail); }
+    h2,h3,h4 { margin: 0.75rem 0 0.5rem; }
+    pre { background: #f3f4f6; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+    table.assertions { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.assertions th, table.assertions td { border: 1px solid var(--border); padding: 0.5rem; vertical-align: top; }
+    table.assertions th { background: #e8eef5; text-align: left; }
+    tr.pass td:last-child { color: var(--pass); font-weight: 700; }
+    tr.fail td:last-child { color: var(--fail); font-weight: 700; }
+    .meta { color: #4b5563; font-size: 0.92rem; }
+    .error { color: var(--fail); }
+  </style>
+</head>
+<body>
+  <header class="page">
+    <h1>Backend API Test Report</h1>
+    <p>Generated: 2026-06-23T08:24:56.686Z</p>
+  </header>
+  <main>
+    <section class="summary">
+      <div class="card"><strong>Total</strong><div>7</div></div>
+      <div class="card"><strong>Passed</strong><div>7</div></div>
+      <div class="card"><strong>Failed</strong><div>0</div></div>
+      <div class="card"><strong>Skipped</strong><div>0</div></div>
+    </section>
+    <article class="test pass">
+    <header>
+      <h2>test-suites/reqres/auth/auth.test.js &gt; Reqres auth API &gt; TC-REQRES-020 — POST /api/register with valid credentials succeeds</h2>
+      <p class="meta">Status: <strong>pass</strong> · Duration: 0ms</p>
+      <p class="meta">File: /Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/auth/auth.test.js</p>
+    </header>
+    <section class="requests"><h3>HTTP exchanges</h3><section class="request">
+    <h3>Request 1: POST /api/register</h3>
+    <h4>Payload / query</h4>
+         <pre>{
+  &quot;query&quot;: {},
+  &quot;body&quot;: {
+    &quot;email&quot;: &quot;eve.holt@reqres.in&quot;,
+    &quot;password&quot;: &quot;pistol&quot;
+  }
+}</pre>
+    <h4>Response</h4>
+    <pre>{
+  &quot;status&quot;: 200,
+  &quot;durationMs&quot;: 811,
+  &quot;headers&quot;: {
+    &quot;access-control-allow-origin&quot;: &quot;*&quot;,
+    &quot;cache-control&quot;: &quot;no-store&quot;,
+    &quot;cf-cache-status&quot;: &quot;DYNAMIC&quot;,
+    &quot;cf-ray&quot;: &quot;a10219690f3c3db4-MRS&quot;,
+    &quot;connection&quot;: &quot;keep-alive&quot;,
+    &quot;content-encoding&quot;: &quot;br&quot;,
+    &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+    &quot;cross-origin-opener-policy&quot;: &quot;same-origin&quot;,
+    &quot;cross-origin-resource-policy&quot;: &quot;same-origin&quot;,
+    &quot;date&quot;: &quot;Tue, 23 Jun 2026 08:24:56 GMT&quot;,
+    &quot;etag&quot;: &quot;W/\&quot;1bb-vEH1YFaI2PwihRgJmGz+tVeqRyY\&quot;&quot;,
+    &quot;nel&quot;: &quot;{\&quot;report_to\&quot;:\&quot;heroku-nel\&quot;,\&quot;response_headers\&quot;:[\&quot;Via\&quot;],\&quot;max_age\&quot;:3600,\&quot;success_fraction\&quot;:0.01,\&quot;failure_fraction\&quot;:0.1}&quot;,
+    &quot;origin-agent-cluster&quot;: &quot;?1&quot;,
+    &quot;referrer-policy&quot;: &quot;strict-origin-when-cross-origin&quot;,
+    &quot;report-to&quot;: &quot;{\&quot;group\&quot;:\&quot;heroku-nel\&quot;,\&quot;endpoints\&quot;:[{\&quot;url\&quot;:\&quot;https://nel.heroku.com/reports?s=fritp51QjPKFDElhBQd4W%2Bh3lv9890bH337wI4EdvkQ%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203096\&quot;}],\&quot;max_age\&quot;:3600}&quot;,
+    &quot;reporting-endpoints&quot;: &quot;heroku-nel=\&quot;https://nel.heroku.com/reports?s=fritp51QjPKFDElhBQd4W%2Bh3lv9890bH337wI4EdvkQ%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1782203096\&quot;&quot;,
+    &quot;server&quot;: &quot;cloudflare&quot;,
+    &quot;strict-transport-security&quot;: &quot;max-age=31536000; includeSubDomains&quot;,
+    &quot;transfer-encoding&quot;: &quot;chunked&quot;,
+    &quot;via&quot;: &quot;1.1 heroku-router&quot;,
+    &quot;x-content-type-options&quot;: &quot;nosniff&quot;,
+    &quot;x-dns-prefetch-control&quot;: &quot;off&quot;,
+    &quot;x-download-options&quot;: &quot;noopen&quot;,
+    &quot;x-frame-options&quot;: &quot;DENY&quot;,
+    &quot;x-permitted-cross-domain-policies&quot;: &quot;none&quot;,
+    &quot;x-powered-by&quot;: &quot;ReqRes.in - Deploy backends in 30 seconds&quot;,
+    &quot;x-ratelimit-limit&quot;: &quot;250&quot;,
+    &quot;x-ratelimit-remaining&quot;: &quot;235&quot;,
+    &quot;x-ratelimit-reset&quot;: &quot;1782259200&quot;,
+    &quot;x-reqres-docs&quot;: &quot;https://reqres.in&quot;,
+    &quot;x-reqres-message&quot;: &quot;This API is powered by ReqRes. Deploy your own backend in 30 seconds!&quot;,
+    &quot;x-reqres-templates&quot;: &quot;https://app.reqres.in/templates&quot;,
+    &quot;x-reqres-tip&quot;: &quot;Create your own backend with persistent data - app.reqres.in/dashboard&quot;,
+    &quot;x-reqres-trial&quot;: &quot;true&quot;,
+    &quot;x-reqres-trial-days-remaining&quot;: &quot;0&quot;,
+    &quot;x-reqres-trial-expires&quot;: &quot;2026-03-06T08:00:16.984Z&quot;,
+    &quot;x-reqres-upgrade&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+    &quot;x-request-id&quot;: &quot;0c6b5451-8d07-fd52-89ff-d7974eb71d9a&quot;,
+    &quot;x-robots-tag&quot;: &quot;noindex, nofollow&quot;,
+    &quot;x-xss-protection&quot;: &quot;0&quot;
+  },
+  &quot;body&quot;: {
+    &quot;id&quot;: 4,
+    &quot;token&quot;: &quot;QpwL5tke4Pnpja7X4&quot;,
+    &quot;_meta&quot;: {
+      &quot;powered_by&quot;: &quot;ReqRes&quot;,
+      &quot;docs_url&quot;: &quot;https://app.reqres.in/documentation&quot;,
+      &quot;upgrade_url&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+      &quot;example_url&quot;: &quot;https://app.reqres.in/examples/notes-app&quot;,
+      &quot;variant&quot;: &quot;v1_b&quot;,
+      &quot;message&quot;: &quot;This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.&quot;,
+      &quot;cta&quot;: {
+        &quot;label&quot;: &quot;Get started&quot;,
+        &quot;url&quot;: &quot;https://app.reqres.in/upgrade&quot;
+      },
+      &quot;context&quot;: &quot;legacy_success&quot;
+    }
+  }
+}</pre>
+  </section></section>
+    <section class="assertions-block"><h3>Assertions</h3><table class="assertions">
+    <thead>
+      <tr><th>Assertion</th><th>Expected</th><th>Actual</th><th>Detail</th><th>Status</th></tr>
+    </thead>
+    <tbody><tr class="pass">
+      <td>assertStatus</td>
+      <td><pre>200</pre></td>
+      <td><pre>200</pre></td>
+      <td>POST /api/register</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertResponseTime</td>
+      <td><pre>&lt;= 3000ms</pre></td>
+      <td><pre>811ms</pre></td>
+      <td>POST /api/register</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertJsonContentType</td>
+      <td><pre>application/json</pre></td>
+      <td><pre>application/json; charset=utf-8</pre></td>
+      <td>POST /api/register</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>validateSchema</td>
+      <td><pre>schema valid</pre></td>
+      <td><pre>schema valid</pre></td>
+      <td>JSON Schema contract</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertRegisterSuccess.id</td>
+      <td><pre>4</pre></td>
+      <td><pre>4</pre></td>
+      <td>register returns id</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertRegisterSuccess.token</td>
+      <td><pre>string token</pre></td>
+      <td><pre>string</pre></td>
+      <td>register returns token</td>
+      <td>PASS</td>
+    </tr></tbody>
+  </table></section>
+    
+  </article>
+<article class="test pass">
+    <header>
+      <h2>test-suites/reqres/users/users.test.js &gt; Reqres users API &gt; Reqres users write chain — create then update/delete by saved id &gt; TC-REQRES-009 — POST /api/users creates user and echoes payload</h2>
+      <p class="meta">Status: <strong>pass</strong> · Duration: 0ms</p>
+      <p class="meta">File: /Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js</p>
+    </header>
+    <section class="requests"><h3>HTTP exchanges</h3><section class="request">
+    <h3>Request 1: POST /api/users</h3>
+    <h4>Payload / query</h4>
+         <pre>{
+  &quot;query&quot;: {},
+  &quot;body&quot;: {
+    &quot;name&quot;: &quot;Vettel&quot;,
+    &quot;job&quot;: &quot;leader&quot;
+  }
+}</pre>
+    <h4>Response</h4>
+    <pre>{
+  &quot;status&quot;: 201,
+  &quot;durationMs&quot;: 696,
+  &quot;headers&quot;: {
+    &quot;access-control-allow-origin&quot;: &quot;*&quot;,
+    &quot;cache-control&quot;: &quot;no-store&quot;,
+    &quot;cf-cache-status&quot;: &quot;DYNAMIC&quot;,
+    &quot;cf-ray&quot;: &quot;a1021971b89f8ca3-MRS&quot;,
+    &quot;connection&quot;: &quot;keep-alive&quot;,
+    &quot;content-length&quot;: &quot;489&quot;,
+    &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+    &quot;cross-origin-opener-policy&quot;: &quot;same-origin&quot;,
+    &quot;cross-origin-resource-policy&quot;: &quot;same-origin&quot;,
+    &quot;date&quot;: &quot;Tue, 23 Jun 2026 08:24:57 GMT&quot;,
+    &quot;etag&quot;: &quot;W/\&quot;1e9-Zo8dna1w5Bcs+sqvYzfP0A5Z4X0\&quot;&quot;,
+    &quot;nel&quot;: &quot;{\&quot;report_to\&quot;:\&quot;heroku-nel\&quot;,\&quot;response_headers\&quot;:[\&quot;Via\&quot;],\&quot;max_age\&quot;:3600,\&quot;success_fraction\&quot;:0.01,\&quot;failure_fraction\&quot;:0.1}&quot;,
+    &quot;origin-agent-cluster&quot;: &quot;?1&quot;,
+    &quot;ratelimit-limit&quot;: &quot;20&quot;,
+    &quot;ratelimit-policy&quot;: &quot;20;w=60&quot;,
+    &quot;ratelimit-remaining&quot;: &quot;19&quot;,
+    &quot;ratelimit-reset&quot;: &quot;60&quot;,
+    &quot;referrer-policy&quot;: &quot;strict-origin-when-cross-origin&quot;,
+    &quot;report-to&quot;: &quot;{\&quot;group\&quot;:\&quot;heroku-nel\&quot;,\&quot;endpoints\&quot;:[{\&quot;url\&quot;:\&quot;https://nel.heroku.com/reports?s=CdB570UuoofrgVWMEq7exTnCzHVfdPdIazsY%2BL5ph1E%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203097\&quot;}],\&quot;max_age\&quot;:3600}&quot;,
+    &quot;reporting-endpoints&quot;: &quot;heroku-nel=\&quot;https://nel.heroku.com/reports?s=CdB570UuoofrgVWMEq7exTnCzHVfdPdIazsY%2BL5ph1E%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1782203097\&quot;&quot;,
+    &quot;server&quot;: &quot;cloudflare&quot;,
+    &quot;strict-transport-security&quot;: &quot;max-age=31536000; includeSubDomains&quot;,
+    &quot;via&quot;: &quot;1.1 heroku-router&quot;,
+    &quot;x-content-type-options&quot;: &quot;nosniff&quot;,
+    &quot;x-dns-prefetch-control&quot;: &quot;off&quot;,
+    &quot;x-download-options&quot;: &quot;noopen&quot;,
+    &quot;x-frame-options&quot;: &quot;DENY&quot;,
+    &quot;x-permitted-cross-domain-policies&quot;: &quot;none&quot;,
+    &quot;x-powered-by&quot;: &quot;ReqRes.in - Deploy backends in 30 seconds&quot;,
+    &quot;x-ratelimit-limit&quot;: &quot;250&quot;,
+    &quot;x-ratelimit-remaining&quot;: &quot;231&quot;,
+    &quot;x-ratelimit-reset&quot;: &quot;1782259200&quot;,
+    &quot;x-reqres-docs&quot;: &quot;https://reqres.in&quot;,
+    &quot;x-reqres-message&quot;: &quot;This API is powered by ReqRes. Deploy your own backend in 30 seconds!&quot;,
+    &quot;x-reqres-templates&quot;: &quot;https://app.reqres.in/templates&quot;,
+    &quot;x-reqres-tip&quot;: &quot;Need more than /api/users? Build custom collections - app.reqres.in/dashboard&quot;,
+    &quot;x-reqres-trial&quot;: &quot;true&quot;,
+    &quot;x-reqres-trial-days-remaining&quot;: &quot;0&quot;,
+    &quot;x-reqres-trial-expires&quot;: &quot;2026-03-06T08:00:16.984Z&quot;,
+    &quot;x-reqres-upgrade&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+    &quot;x-request-id&quot;: &quot;291ab5b5-f0dc-fa48-de12-19c4d50737a8&quot;,
+    &quot;x-robots-tag&quot;: &quot;noindex, nofollow&quot;,
+    &quot;x-xss-protection&quot;: &quot;0&quot;
+  },
+  &quot;body&quot;: {
+    &quot;name&quot;: &quot;Vettel&quot;,
+    &quot;job&quot;: &quot;leader&quot;,
+    &quot;id&quot;: &quot;164&quot;,
+    &quot;createdAt&quot;: &quot;2026-06-23T08:24:57.938Z&quot;,
+    &quot;_meta&quot;: {
+      &quot;powered_by&quot;: &quot;ReqRes&quot;,
+      &quot;docs_url&quot;: &quot;https://app.reqres.in/documentation&quot;,
+      &quot;upgrade_url&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+      &quot;example_url&quot;: &quot;https://app.reqres.in/examples/notes-app&quot;,
+      &quot;variant&quot;: &quot;v1_b&quot;,
+      &quot;message&quot;: &quot;This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.&quot;,
+      &quot;cta&quot;: {
+        &quot;label&quot;: &quot;Get started&quot;,
+        &quot;url&quot;: &quot;https://app.reqres.in/upgrade&quot;
+      },
+      &quot;context&quot;: &quot;legacy_success&quot;
+    }
+  }
+}</pre>
+  </section></section>
+    <section class="assertions-block"><h3>Assertions</h3><table class="assertions">
+    <thead>
+      <tr><th>Assertion</th><th>Expected</th><th>Actual</th><th>Detail</th><th>Status</th></tr>
+    </thead>
+    <tbody><tr class="pass">
+      <td>assertStatus</td>
+      <td><pre>201</pre></td>
+      <td><pre>201</pre></td>
+      <td>POST /api/users</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertResponseTime</td>
+      <td><pre>&lt;= 3000ms</pre></td>
+      <td><pre>696ms</pre></td>
+      <td>POST /api/users</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertJsonContentType</td>
+      <td><pre>application/json</pre></td>
+      <td><pre>application/json; charset=utf-8</pre></td>
+      <td>POST /api/users</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>validateSchema</td>
+      <td><pre>schema valid</pre></td>
+      <td><pre>schema valid</pre></td>
+      <td>JSON Schema contract</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertRequestEchoedInResponse</td>
+      <td><pre>Vettel</pre></td>
+      <td><pre>Vettel</pre></td>
+      <td>field 'name' echoed in response</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertRequestEchoedInResponse</td>
+      <td><pre>leader</pre></td>
+      <td><pre>leader</pre></td>
+      <td>field 'job' echoed in response</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>expectIsoTimestamp</td>
+      <td><pre>ISO-8601 timestamp string</pre></td>
+      <td><pre>2026-06-23T08:24:57.938Z</pre></td>
+      <td>parseable: true</td>
+      <td>PASS</td>
+    </tr></tbody>
+  </table></section>
+    
+  </article>
+<article class="test pass">
+    <header>
+      <h2>test-suites/reqres/users/users.test.js &gt; Reqres users API &gt; Reqres users write chain — create then update/delete by saved id &gt; TC-REQRES-011 — PUT /api/users/{id} replaces created user</h2>
+      <p class="meta">Status: <strong>pass</strong> · Duration: 0ms</p>
+      <p class="meta">File: /Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js</p>
+    </header>
+    <section class="requests"><h3>HTTP exchanges</h3><section class="request">
+    <h3>Request 1: PUT /api/users/164</h3>
+    <h4>Payload / query</h4>
+         <pre>{
+  &quot;query&quot;: {},
+  &quot;body&quot;: {
+    &quot;name&quot;: &quot;morpheus&quot;,
+    &quot;job&quot;: &quot;zion resident&quot;
+  }
+}</pre>
+    <h4>Response</h4>
+    <pre>{
+  &quot;status&quot;: 200,
+  &quot;durationMs&quot;: 295,
+  &quot;headers&quot;: {
+    &quot;access-control-allow-origin&quot;: &quot;*&quot;,
+    &quot;cache-control&quot;: &quot;no-store&quot;,
+    &quot;cf-cache-status&quot;: &quot;DYNAMIC&quot;,
+    &quot;cf-ray&quot;: &quot;a10219739a02e289-MRS&quot;,
+    &quot;connection&quot;: &quot;keep-alive&quot;,
+    &quot;content-encoding&quot;: &quot;br&quot;,
+    &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+    &quot;cross-origin-opener-policy&quot;: &quot;same-origin&quot;,
+    &quot;cross-origin-resource-policy&quot;: &quot;same-origin&quot;,
+    &quot;date&quot;: &quot;Tue, 23 Jun 2026 08:24:58 GMT&quot;,
+    &quot;etag&quot;: &quot;W/\&quot;1e7-yZlqE4htRz1jDnk6dgWaKxBOz5s\&quot;&quot;,
+    &quot;nel&quot;: &quot;{\&quot;report_to\&quot;:\&quot;heroku-nel\&quot;,\&quot;response_headers\&quot;:[\&quot;Via\&quot;],\&quot;max_age\&quot;:3600,\&quot;success_fraction\&quot;:0.01,\&quot;failure_fraction\&quot;:0.1}&quot;,
+    &quot;origin-agent-cluster&quot;: &quot;?1&quot;,
+    &quot;ratelimit-limit&quot;: &quot;20&quot;,
+    &quot;ratelimit-policy&quot;: &quot;20;w=60&quot;,
+    &quot;ratelimit-remaining&quot;: &quot;19&quot;,
+    &quot;ratelimit-reset&quot;: &quot;60&quot;,
+    &quot;referrer-policy&quot;: &quot;strict-origin-when-cross-origin&quot;,
+    &quot;report-to&quot;: &quot;{\&quot;group\&quot;:\&quot;heroku-nel\&quot;,\&quot;endpoints\&quot;:[{\&quot;url\&quot;:\&quot;https://nel.heroku.com/reports?s=WTLMf0XsSchCaxKL5HdWauKMZB8%2FF3cA6eko%2FEdupeE%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203098\&quot;}],\&quot;max_age\&quot;:3600}&quot;,
+    &quot;reporting-endpoints&quot;: &quot;heroku-nel=\&quot;https://nel.heroku.com/reports?s=WTLMf0XsSchCaxKL5HdWauKMZB8%2FF3cA6eko%2FEdupeE%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1782203098\&quot;&quot;,
+    &quot;server&quot;: &quot;cloudflare&quot;,
+    &quot;strict-transport-security&quot;: &quot;max-age=31536000; includeSubDomains&quot;,
+    &quot;transfer-encoding&quot;: &quot;chunked&quot;,
+    &quot;via&quot;: &quot;1.1 heroku-router&quot;,
+    &quot;x-content-type-options&quot;: &quot;nosniff&quot;,
+    &quot;x-dns-prefetch-control&quot;: &quot;off&quot;,
+    &quot;x-download-options&quot;: &quot;noopen&quot;,
+    &quot;x-frame-options&quot;: &quot;DENY&quot;,
+    &quot;x-permitted-cross-domain-policies&quot;: &quot;none&quot;,
+    &quot;x-powered-by&quot;: &quot;ReqRes.in - Deploy backends in 30 seconds&quot;,
+    &quot;x-ratelimit-limit&quot;: &quot;250&quot;,
+    &quot;x-ratelimit-remaining&quot;: &quot;230&quot;,
+    &quot;x-ratelimit-reset&quot;: &quot;1782259200&quot;,
+    &quot;x-reqres-docs&quot;: &quot;https://reqres.in&quot;,
+    &quot;x-reqres-message&quot;: &quot;This API is powered by ReqRes. Deploy your own backend in 30 seconds!&quot;,
+    &quot;x-reqres-templates&quot;: &quot;https://app.reqres.in/templates&quot;,
+    &quot;x-reqres-tip&quot;: &quot;Create your own backend with persistent data - app.reqres.in/dashboard&quot;,
+    &quot;x-reqres-trial&quot;: &quot;true&quot;,
+    &quot;x-reqres-trial-days-remaining&quot;: &quot;0&quot;,
+    &quot;x-reqres-trial-expires&quot;: &quot;2026-03-06T08:00:16.984Z&quot;,
+    &quot;x-reqres-upgrade&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+    &quot;x-request-id&quot;: &quot;6ef1de51-52ee-8036-9dcc-b450c04ab248&quot;,
+    &quot;x-robots-tag&quot;: &quot;noindex, nofollow&quot;,
+    &quot;x-xss-protection&quot;: &quot;0&quot;
+  },
+  &quot;body&quot;: {
+    &quot;name&quot;: &quot;morpheus&quot;,
+    &quot;job&quot;: &quot;zion resident&quot;,
+    &quot;updatedAt&quot;: &quot;2026-06-23T08:24:58.226Z&quot;,
+    &quot;_meta&quot;: {
+      &quot;powered_by&quot;: &quot;ReqRes&quot;,
+      &quot;docs_url&quot;: &quot;https://app.reqres.in/documentation&quot;,
+      &quot;upgrade_url&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+      &quot;example_url&quot;: &quot;https://app.reqres.in/examples/notes-app&quot;,
+      &quot;variant&quot;: &quot;v1_b&quot;,
+      &quot;message&quot;: &quot;This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.&quot;,
+      &quot;cta&quot;: {
+        &quot;label&quot;: &quot;Get started&quot;,
+        &quot;url&quot;: &quot;https://app.reqres.in/upgrade&quot;
+      },
+      &quot;context&quot;: &quot;legacy_success&quot;
+    }
+  }
+}</pre>
+  </section></section>
+    <section class="assertions-block"><h3>Assertions</h3><table class="assertions">
+    <thead>
+      <tr><th>Assertion</th><th>Expected</th><th>Actual</th><th>Detail</th><th>Status</th></tr>
+    </thead>
+    <tbody><tr class="pass">
+      <td>assertStatus</td>
+      <td><pre>200</pre></td>
+      <td><pre>200</pre></td>
+      <td>PUT /api/users/164</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertResponseTime</td>
+      <td><pre>&lt;= 3000ms</pre></td>
+      <td><pre>295ms</pre></td>
+      <td>PUT /api/users/164</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertJsonContentType</td>
+      <td><pre>application/json</pre></td>
+      <td><pre>application/json; charset=utf-8</pre></td>
+      <td>PUT /api/users/164</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>validateSchema</td>
+      <td><pre>schema valid</pre></td>
+      <td><pre>schema valid</pre></td>
+      <td>JSON Schema contract</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertRequestEchoedInResponse</td>
+      <td><pre>morpheus</pre></td>
+      <td><pre>morpheus</pre></td>
+      <td>field 'name' echoed in response</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertRequestEchoedInResponse</td>
+      <td><pre>zion resident</pre></td>
+      <td><pre>zion resident</pre></td>
+      <td>field 'job' echoed in response</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>expectIsoTimestamp</td>
+      <td><pre>ISO-8601 timestamp string</pre></td>
+      <td><pre>2026-06-23T08:24:58.226Z</pre></td>
+      <td>parseable: true</td>
+      <td>PASS</td>
+    </tr></tbody>
+  </table></section>
+    
+  </article>
+<article class="test pass">
+    <header>
+      <h2>test-suites/reqres/users/users.test.js &gt; Reqres users API &gt; Reqres users write chain — create then update/delete by saved id &gt; TC-REQRES-015 — DELETE /api/users/{id} returns 204</h2>
+      <p class="meta">Status: <strong>pass</strong> · Duration: 0ms</p>
+      <p class="meta">File: /Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js</p>
+    </header>
+    <section class="requests"><h3>HTTP exchanges</h3><section class="request">
+    <h3>Request 1: DELETE /api/users/164</h3>
+    <p><em>No request body (GET/DELETE or empty payload)</em></p>
+    <h4>Response</h4>
+    <pre>{
+  &quot;status&quot;: 204,
+  &quot;durationMs&quot;: 295,
+  &quot;headers&quot;: {
+    &quot;access-control-allow-origin&quot;: &quot;*&quot;,
+    &quot;cache-control&quot;: &quot;no-store&quot;,
+    &quot;cf-cache-status&quot;: &quot;DYNAMIC&quot;,
+    &quot;cf-ray&quot;: &quot;a10219757e32e289-MRS&quot;,
+    &quot;connection&quot;: &quot;keep-alive&quot;,
+    &quot;cross-origin-opener-policy&quot;: &quot;same-origin&quot;,
+    &quot;cross-origin-resource-policy&quot;: &quot;same-origin&quot;,
+    &quot;date&quot;: &quot;Tue, 23 Jun 2026 08:24:58 GMT&quot;,
+    &quot;etag&quot;: &quot;W/\&quot;2-vyGp6PvFo4RvsFtPoIWeCReyIC8\&quot;&quot;,
+    &quot;nel&quot;: &quot;{\&quot;report_to\&quot;:\&quot;heroku-nel\&quot;,\&quot;response_headers\&quot;:[\&quot;Via\&quot;],\&quot;max_age\&quot;:3600,\&quot;success_fraction\&quot;:0.01,\&quot;failure_fraction\&quot;:0.1}&quot;,
+    &quot;origin-agent-cluster&quot;: &quot;?1&quot;,
+    &quot;ratelimit-limit&quot;: &quot;20&quot;,
+    &quot;ratelimit-policy&quot;: &quot;20;w=60&quot;,
+    &quot;ratelimit-remaining&quot;: &quot;19&quot;,
+    &quot;ratelimit-reset&quot;: &quot;60&quot;,
+    &quot;referrer-policy&quot;: &quot;strict-origin-when-cross-origin&quot;,
+    &quot;report-to&quot;: &quot;{\&quot;group\&quot;:\&quot;heroku-nel\&quot;,\&quot;endpoints\&quot;:[{\&quot;url\&quot;:\&quot;https://nel.heroku.com/reports?s=WTLMf0XsSchCaxKL5HdWauKMZB8%2FF3cA6eko%2FEdupeE%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203098\&quot;}],\&quot;max_age\&quot;:3600}&quot;,
+    &quot;reporting-endpoints&quot;: &quot;heroku-nel=\&quot;https://nel.heroku.com/reports?s=WTLMf0XsSchCaxKL5HdWauKMZB8%2FF3cA6eko%2FEdupeE%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1782203098\&quot;&quot;,
+    &quot;server&quot;: &quot;cloudflare&quot;,
+    &quot;strict-transport-security&quot;: &quot;max-age=31536000; includeSubDomains&quot;,
+    &quot;via&quot;: &quot;1.1 heroku-router&quot;,
+    &quot;x-content-type-options&quot;: &quot;nosniff&quot;,
+    &quot;x-dns-prefetch-control&quot;: &quot;off&quot;,
+    &quot;x-download-options&quot;: &quot;noopen&quot;,
+    &quot;x-frame-options&quot;: &quot;DENY&quot;,
+    &quot;x-permitted-cross-domain-policies&quot;: &quot;none&quot;,
+    &quot;x-powered-by&quot;: &quot;ReqRes.in - Deploy backends in 30 seconds&quot;,
+    &quot;x-ratelimit-limit&quot;: &quot;250&quot;,
+    &quot;x-ratelimit-remaining&quot;: &quot;229&quot;,
+    &quot;x-ratelimit-reset&quot;: &quot;1782259200&quot;,
+    &quot;x-reqres-docs&quot;: &quot;https://reqres.in&quot;,
+    &quot;x-reqres-message&quot;: &quot;This API is powered by ReqRes. Deploy your own backend in 30 seconds!&quot;,
+    &quot;x-reqres-templates&quot;: &quot;https://app.reqres.in/templates&quot;,
+    &quot;x-reqres-tip&quot;: &quot;Need more than /api/users? Build custom collections - app.reqres.in/dashboard&quot;,
+    &quot;x-reqres-trial&quot;: &quot;true&quot;,
+    &quot;x-reqres-trial-days-remaining&quot;: &quot;0&quot;,
+    &quot;x-reqres-trial-expires&quot;: &quot;2026-03-06T08:00:16.984Z&quot;,
+    &quot;x-reqres-upgrade&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+    &quot;x-request-id&quot;: &quot;c5639817-5721-afa3-1e9b-57e807eed320&quot;,
+    &quot;x-robots-tag&quot;: &quot;noindex, nofollow&quot;,
+    &quot;x-xss-protection&quot;: &quot;0&quot;
+  }
+}</pre>
+  </section></section>
+    <section class="assertions-block"><h3>Assertions</h3><table class="assertions">
+    <thead>
+      <tr><th>Assertion</th><th>Expected</th><th>Actual</th><th>Detail</th><th>Status</th></tr>
+    </thead>
+    <tbody><tr class="pass">
+      <td>assertStatus</td>
+      <td><pre>204</pre></td>
+      <td><pre>204</pre></td>
+      <td>DELETE /api/users/164</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertResponseTime</td>
+      <td><pre>&lt;= 3000ms</pre></td>
+      <td><pre>295ms</pre></td>
+      <td>DELETE /api/users/164</td>
+      <td>PASS</td>
+    </tr></tbody>
+  </table></section>
+    
+  </article>
+<article class="test pass">
+    <header>
+      <h2>test-suites/reqres/users/users.test.js &gt; Reqres users API &gt; TC-REQRES-001 — GET /api/users?page=2 returns paginated user list</h2>
+      <p class="meta">Status: <strong>pass</strong> · Duration: 0ms</p>
+      <p class="meta">File: /Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js</p>
+    </header>
+    <section class="requests"><h3>HTTP exchanges</h3><section class="request">
+    <h3>Request 1: GET /api/users?page=2</h3>
+    <h4>Payload / query</h4>
+         <pre>{
+  &quot;query&quot;: {
+    &quot;page&quot;: 2
+  },
+  &quot;body&quot;: null
+}</pre>
+    <h4>Response</h4>
+    <pre>{
+  &quot;status&quot;: 200,
+  &quot;durationMs&quot;: 819,
+  &quot;headers&quot;: {
+    &quot;access-control-allow-origin&quot;: &quot;*&quot;,
+    &quot;cache-control&quot;: &quot;public, max-age=14400, s-maxage=60&quot;,
+    &quot;cdn-cache-control&quot;: &quot;max-age=60&quot;,
+    &quot;cf-cache-status&quot;: &quot;MISS&quot;,
+    &quot;cf-ray&quot;: &quot;a10219692b85e289-MRS&quot;,
+    &quot;connection&quot;: &quot;keep-alive&quot;,
+    &quot;content-encoding&quot;: &quot;br&quot;,
+    &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+    &quot;cross-origin-opener-policy&quot;: &quot;same-origin&quot;,
+    &quot;cross-origin-resource-policy&quot;: &quot;same-origin&quot;,
+    &quot;date&quot;: &quot;Tue, 23 Jun 2026 08:24:56 GMT&quot;,
+    &quot;etag&quot;: &quot;W/\&quot;5f6-+6NJQG10Gk4CkQ8jUhrGczGADWk\&quot;&quot;,
+    &quot;nel&quot;: &quot;{\&quot;report_to\&quot;:\&quot;heroku-nel\&quot;,\&quot;response_headers\&quot;:[\&quot;Via\&quot;],\&quot;max_age\&quot;:3600,\&quot;success_fraction\&quot;:0.01,\&quot;failure_fraction\&quot;:0.1}&quot;,
+    &quot;origin-agent-cluster&quot;: &quot;?1&quot;,
+    &quot;ratelimit-limit&quot;: &quot;20&quot;,
+    &quot;ratelimit-policy&quot;: &quot;20;w=60&quot;,
+    &quot;ratelimit-remaining&quot;: &quot;19&quot;,
+    &quot;ratelimit-reset&quot;: &quot;60&quot;,
+    &quot;referrer-policy&quot;: &quot;strict-origin-when-cross-origin&quot;,
+    &quot;report-to&quot;: &quot;{\&quot;group\&quot;:\&quot;heroku-nel\&quot;,\&quot;endpoints\&quot;:[{\&quot;url\&quot;:\&quot;https://nel.heroku.com/reports?s=fritp51QjPKFDElhBQd4W%2Bh3lv9890bH337wI4EdvkQ%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203096\&quot;}],\&quot;max_age\&quot;:3600}&quot;,
+    &quot;reporting-endpoints&quot;: &quot;heroku-nel=\&quot;https://nel.heroku.com/reports?s=fritp51QjPKFDElhBQd4W%2Bh3lv9890bH337wI4EdvkQ%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1782203096\&quot;&quot;,
+    &quot;server&quot;: &quot;cloudflare&quot;,
+    &quot;strict-transport-security&quot;: &quot;max-age=31536000; includeSubDomains&quot;,
+    &quot;transfer-encoding&quot;: &quot;chunked&quot;,
+    &quot;via&quot;: &quot;1.1 heroku-router&quot;,
+    &quot;x-content-type-options&quot;: &quot;nosniff&quot;,
+    &quot;x-dns-prefetch-control&quot;: &quot;off&quot;,
+    &quot;x-download-options&quot;: &quot;noopen&quot;,
+    &quot;x-frame-options&quot;: &quot;DENY&quot;,
+    &quot;x-permitted-cross-domain-policies&quot;: &quot;none&quot;,
+    &quot;x-powered-by&quot;: &quot;ReqRes.in - Deploy backends in 30 seconds&quot;,
+    &quot;x-ratelimit-limit&quot;: &quot;250&quot;,
+    &quot;x-ratelimit-remaining&quot;: &quot;234&quot;,
+    &quot;x-ratelimit-reset&quot;: &quot;1782259200&quot;,
+    &quot;x-reqres-docs&quot;: &quot;https://reqres.in&quot;,
+    &quot;x-reqres-message&quot;: &quot;This API is powered by ReqRes. Deploy your own backend in 30 seconds!&quot;,
+    &quot;x-reqres-templates&quot;: &quot;https://app.reqres.in/templates&quot;,
+    &quot;x-reqres-tip&quot;: &quot;Need more than /api/users? Build custom collections - app.reqres.in/dashboard&quot;,
+    &quot;x-reqres-trial&quot;: &quot;true&quot;,
+    &quot;x-reqres-trial-days-remaining&quot;: &quot;0&quot;,
+    &quot;x-reqres-trial-expires&quot;: &quot;2026-03-06T08:00:16.984Z&quot;,
+    &quot;x-reqres-upgrade&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+    &quot;x-request-id&quot;: &quot;c899c061-ade4-be4a-91f1-70f19374b25b&quot;,
+    &quot;x-robots-tag&quot;: &quot;noindex, nofollow&quot;,
+    &quot;x-xss-protection&quot;: &quot;0&quot;
+  },
+  &quot;body&quot;: {
+    &quot;page&quot;: 2,
+    &quot;per_page&quot;: 6,
+    &quot;total&quot;: 12,
+    &quot;total_pages&quot;: 2,
+    &quot;data&quot;: [
+      {
+        &quot;id&quot;: 7,
+        &quot;email&quot;: &quot;michael.lawson@reqres.in&quot;,
+        &quot;first_name&quot;: &quot;Michael&quot;,
+        &quot;last_name&quot;: &quot;Lawson&quot;,
+        &quot;avatar&quot;: &quot;https://reqres.in/img/faces/7-image.jpg&quot;
+      },
+      {
+        &quot;id&quot;: 8,
+        &quot;email&quot;: &quot;lindsay.ferguson@reqres.in&quot;,
+        &quot;first_name&quot;: &quot;Lindsay&quot;,
+        &quot;last_name&quot;: &quot;Ferguson&quot;,
+        &quot;avatar&quot;: &quot;https://reqres.in/img/faces/8-image.jpg&quot;
+      },
+      {
+        &quot;id&quot;: 9,
+        &quot;email&quot;: &quot;tobias.funke@reqres.in&quot;,
+        &quot;first_name&quot;: &quot;Tobias&quot;,
+        &quot;last_name&quot;: &quot;Funke&quot;,
+        &quot;avatar&quot;: &quot;https://reqres.in/img/faces/9-image.jpg&quot;
+      },
+      {
+        &quot;id&quot;: 10,
+        &quot;email&quot;: &quot;byron.fields@reqres.in&quot;,
+        &quot;first_name&quot;: &quot;Byron&quot;,
+        &quot;last_name&quot;: &quot;Fields&quot;,
+        &quot;avatar&quot;: &quot;https://reqres.in/img/faces/10-image.jpg&quot;
+      },
+      {
+        &quot;id&quot;: 11,
+        &quot;email&quot;: &quot;george.edwards@reqres.in&quot;,
+        &quot;first_name&quot;: &quot;George&quot;,
+        &quot;last_name&quot;: &quot;Edwards&quot;,
+        &quot;avatar&quot;: &quot;https://reqres.in/img/faces/11-image.jpg&quot;
+      },
+      {
+        &quot;id&quot;: 12,
+        &quot;email&quot;: &quot;rachel.howell@reqres.in&quot;,
+        &quot;first_name&quot;: &quot;Rachel&quot;,
+        &quot;last_name&quot;: &quot;Howell&quot;,
+        &quot;avatar&quot;: &quot;https://reqres.in/img/faces/12-image.jpg&quot;
+      }
+    ],
+    &quot;support&quot;: {
+      &quot;url&quot;: &quot;https://benhowdle.im/first-cto-playbook?utm_source=reqres&amp;utm_medium=json&amp;utm_campaign=referral&quot;,
+      &quot;text&quot;: &quot;Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO.&quot;
+    },
+    &quot;_meta&quot;: {
+      &quot;powered_by&quot;: &quot;ReqRes&quot;,
+      &quot;docs_url&quot;: &quot;https://app.reqres.in/documentation&quot;,
+      &quot;upgrade_url&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+      &quot;example_url&quot;: &quot;https://app.reqres.in/examples/notes-app&quot;,
+      &quot;variant&quot;: &quot;v1_b&quot;,
+      &quot;message&quot;: &quot;This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.&quot;,
+      &quot;cta&quot;: {
+        &quot;label&quot;: &quot;Get started&quot;,
+        &quot;url&quot;: &quot;https://app.reqres.in/upgrade&quot;
+      },
+      &quot;context&quot;: &quot;legacy_success&quot;
+    }
+  }
+}</pre>
+  </section></section>
+    <section class="assertions-block"><h3>Assertions</h3><table class="assertions">
+    <thead>
+      <tr><th>Assertion</th><th>Expected</th><th>Actual</th><th>Detail</th><th>Status</th></tr>
+    </thead>
+    <tbody><tr class="pass">
+      <td>assertStatus</td>
+      <td><pre>200</pre></td>
+      <td><pre>200</pre></td>
+      <td>GET /api/users?page=2</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertResponseTime</td>
+      <td><pre>&lt;= 3000ms</pre></td>
+      <td><pre>819ms</pre></td>
+      <td>GET /api/users?page=2</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertJsonContentType</td>
+      <td><pre>application/json</pre></td>
+      <td><pre>application/json; charset=utf-8</pre></td>
+      <td>GET /api/users?page=2</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>validateSchema</td>
+      <td><pre>schema valid</pre></td>
+      <td><pre>schema valid</pre></td>
+      <td>JSON Schema contract</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asArray</td>
+      <td><pre>array</pre></td>
+      <td><pre>array</pre></td>
+      <td>value is array</td>
+      <td>PASS</td>
+    </tr></tbody>
+  </table></section>
+    
+  </article>
+<article class="test pass">
+    <header>
+      <h2>test-suites/reqres/users/users.test.js &gt; Reqres users API &gt; TC-REQRES-005 — GET /api/users/2 returns user with canonical schema</h2>
+      <p class="meta">Status: <strong>pass</strong> · Duration: 0ms</p>
+      <p class="meta">File: /Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js</p>
+    </header>
+    <section class="requests"><h3>HTTP exchanges</h3><section class="request">
+    <h3>Request 1: GET /api/users/2</h3>
+    <p><em>No request body (GET/DELETE or empty payload)</em></p>
+    <h4>Response</h4>
+    <pre>{
+  &quot;status&quot;: 200,
+  &quot;durationMs&quot;: 308,
+  &quot;headers&quot;: {
+    &quot;access-control-allow-origin&quot;: &quot;*&quot;,
+    &quot;cache-control&quot;: &quot;public, max-age=14400, s-maxage=60&quot;,
+    &quot;cdn-cache-control&quot;: &quot;max-age=60&quot;,
+    &quot;cf-cache-status&quot;: &quot;REVALIDATED&quot;,
+    &quot;cf-ray&quot;: &quot;a102196b5f7be289-MRS&quot;,
+    &quot;connection&quot;: &quot;keep-alive&quot;,
+    &quot;content-encoding&quot;: &quot;br&quot;,
+    &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+    &quot;cross-origin-opener-policy&quot;: &quot;same-origin&quot;,
+    &quot;cross-origin-resource-policy&quot;: &quot;same-origin&quot;,
+    &quot;date&quot;: &quot;Tue, 23 Jun 2026 08:24:56 GMT&quot;,
+    &quot;etag&quot;: &quot;W/\&quot;308-APPL9XGtuWpWVioqllBYhlwgDYY\&quot;&quot;,
+    &quot;nel&quot;: &quot;{\&quot;report_to\&quot;:\&quot;heroku-nel\&quot;,\&quot;response_headers\&quot;:[\&quot;Via\&quot;],\&quot;max_age\&quot;:3600,\&quot;success_fraction\&quot;:0.01,\&quot;failure_fraction\&quot;:0.1}&quot;,
+    &quot;origin-agent-cluster&quot;: &quot;?1&quot;,
+    &quot;ratelimit-limit&quot;: &quot;20&quot;,
+    &quot;ratelimit-policy&quot;: &quot;20;w=60&quot;,
+    &quot;ratelimit-remaining&quot;: &quot;19&quot;,
+    &quot;ratelimit-reset&quot;: &quot;60&quot;,
+    &quot;referrer-policy&quot;: &quot;strict-origin-when-cross-origin&quot;,
+    &quot;report-to&quot;: &quot;{\&quot;group\&quot;:\&quot;heroku-nel\&quot;,\&quot;endpoints\&quot;:[{\&quot;url\&quot;:\&quot;https://nel.heroku.com/reports?s=aquRdtb8uTYT9bUwR3nbh1z5wWbHlvKk09cie1iw%2B24%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782201829\&quot;}],\&quot;max_age\&quot;:3600}&quot;,
+    &quot;reporting-endpoints&quot;: &quot;heroku-nel=\&quot;https://nel.heroku.com/reports?s=aquRdtb8uTYT9bUwR3nbh1z5wWbHlvKk09cie1iw%2B24%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1782201829\&quot;&quot;,
+    &quot;server&quot;: &quot;cloudflare&quot;,
+    &quot;strict-transport-security&quot;: &quot;max-age=31536000; includeSubDomains&quot;,
+    &quot;transfer-encoding&quot;: &quot;chunked&quot;,
+    &quot;via&quot;: &quot;1.1 heroku-router&quot;,
+    &quot;x-content-type-options&quot;: &quot;nosniff&quot;,
+    &quot;x-dns-prefetch-control&quot;: &quot;off&quot;,
+    &quot;x-download-options&quot;: &quot;noopen&quot;,
+    &quot;x-frame-options&quot;: &quot;DENY&quot;,
+    &quot;x-permitted-cross-domain-policies&quot;: &quot;none&quot;,
+    &quot;x-powered-by&quot;: &quot;ReqRes.in - Deploy backends in 30 seconds&quot;,
+    &quot;x-ratelimit-limit&quot;: &quot;250&quot;,
+    &quot;x-ratelimit-remaining&quot;: &quot;247&quot;,
+    &quot;x-ratelimit-reset&quot;: &quot;1782259200&quot;,
+    &quot;x-reqres-docs&quot;: &quot;https://reqres.in&quot;,
+    &quot;x-reqres-message&quot;: &quot;This API is powered by ReqRes. Deploy your own backend in 30 seconds!&quot;,
+    &quot;x-reqres-templates&quot;: &quot;https://app.reqres.in/templates&quot;,
+    &quot;x-reqres-tip&quot;: &quot;Build with your own data, not fixtures - app.reqres.in/dashboard&quot;,
+    &quot;x-reqres-trial&quot;: &quot;true&quot;,
+    &quot;x-reqres-trial-days-remaining&quot;: &quot;0&quot;,
+    &quot;x-reqres-trial-expires&quot;: &quot;2026-03-06T08:00:16.984Z&quot;,
+    &quot;x-reqres-upgrade&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+    &quot;x-request-id&quot;: &quot;f53312c6-ab8c-07d0-af1c-8326379ea83a&quot;,
+    &quot;x-robots-tag&quot;: &quot;noindex, nofollow&quot;,
+    &quot;x-xss-protection&quot;: &quot;0&quot;
+  },
+  &quot;body&quot;: {
+    &quot;data&quot;: {
+      &quot;id&quot;: 2,
+      &quot;email&quot;: &quot;janet.weaver@reqres.in&quot;,
+      &quot;first_name&quot;: &quot;Janet&quot;,
+      &quot;last_name&quot;: &quot;Weaver&quot;,
+      &quot;avatar&quot;: &quot;https://reqres.in/img/faces/2-image.jpg&quot;
+    },
+    &quot;support&quot;: {
+      &quot;url&quot;: &quot;https://benhowdle.im/first-cto-playbook?utm_source=reqres&amp;utm_medium=json&amp;utm_campaign=referral&quot;,
+      &quot;text&quot;: &quot;Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO.&quot;
+    },
+    &quot;_meta&quot;: {
+      &quot;powered_by&quot;: &quot;ReqRes&quot;,
+      &quot;docs_url&quot;: &quot;https://app.reqres.in/documentation&quot;,
+      &quot;upgrade_url&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+      &quot;example_url&quot;: &quot;https://app.reqres.in/examples/notes-app&quot;,
+      &quot;variant&quot;: &quot;v1_b&quot;,
+      &quot;message&quot;: &quot;This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.&quot;,
+      &quot;cta&quot;: {
+        &quot;label&quot;: &quot;Get started&quot;,
+        &quot;url&quot;: &quot;https://app.reqres.in/upgrade&quot;
+      },
+      &quot;context&quot;: &quot;legacy_success&quot;
+    }
+  }
+}</pre>
+  </section></section>
+    <section class="assertions-block"><h3>Assertions</h3><table class="assertions">
+    <thead>
+      <tr><th>Assertion</th><th>Expected</th><th>Actual</th><th>Detail</th><th>Status</th></tr>
+    </thead>
+    <tbody><tr class="pass">
+      <td>assertStatus</td>
+      <td><pre>200</pre></td>
+      <td><pre>200</pre></td>
+      <td>GET /api/users/2</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertResponseTime</td>
+      <td><pre>&lt;= 3000ms</pre></td>
+      <td><pre>308ms</pre></td>
+      <td>GET /api/users/2</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertJsonContentType</td>
+      <td><pre>application/json</pre></td>
+      <td><pre>application/json; charset=utf-8</pre></td>
+      <td>GET /api/users/2</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>validateSchema</td>
+      <td><pre>schema valid</pre></td>
+      <td><pre>schema valid</pre></td>
+      <td>JSON Schema contract</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertUserBody.id</td>
+      <td><pre>2</pre></td>
+      <td><pre>2</pre></td>
+      <td>user id matches</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>asObject</td>
+      <td><pre>object (non-null, non-array)</pre></td>
+      <td><pre>object</pre></td>
+      <td>response body shape</td>
+      <td>PASS</td>
+    </tr></tbody>
+  </table></section>
+    
+  </article>
+<article class="test pass">
+    <header>
+      <h2>test-suites/reqres/users/users.test.js &gt; Reqres users API &gt; TC-REQRES-008 — GET /api/users/23 returns 404 for unknown user</h2>
+      <p class="meta">Status: <strong>pass</strong> · Duration: 0ms</p>
+      <p class="meta">File: /Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js</p>
+    </header>
+    <section class="requests"><h3>HTTP exchanges</h3><section class="request">
+    <h3>Request 1: GET /api/users/23</h3>
+    <p><em>No request body (GET/DELETE or empty payload)</em></p>
+    <h4>Response</h4>
+    <pre>{
+  &quot;status&quot;: 404,
+  &quot;durationMs&quot;: 305,
+  &quot;headers&quot;: {
+    &quot;access-control-allow-origin&quot;: &quot;*&quot;,
+    &quot;cache-control&quot;: &quot;no-store&quot;,
+    &quot;cf-cache-status&quot;: &quot;BYPASS&quot;,
+    &quot;cf-ray&quot;: &quot;a102196d4bb8e289-MRS&quot;,
+    &quot;connection&quot;: &quot;keep-alive&quot;,
+    &quot;content-length&quot;: &quot;2&quot;,
+    &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+    &quot;cross-origin-opener-policy&quot;: &quot;same-origin&quot;,
+    &quot;cross-origin-resource-policy&quot;: &quot;same-origin&quot;,
+    &quot;date&quot;: &quot;Tue, 23 Jun 2026 08:24:57 GMT&quot;,
+    &quot;etag&quot;: &quot;W/\&quot;2-vyGp6PvFo4RvsFtPoIWeCReyIC8\&quot;&quot;,
+    &quot;nel&quot;: &quot;{\&quot;report_to\&quot;:\&quot;heroku-nel\&quot;,\&quot;response_headers\&quot;:[\&quot;Via\&quot;],\&quot;max_age\&quot;:3600,\&quot;success_fraction\&quot;:0.01,\&quot;failure_fraction\&quot;:0.1}&quot;,
+    &quot;origin-agent-cluster&quot;: &quot;?1&quot;,
+    &quot;ratelimit-limit&quot;: &quot;20&quot;,
+    &quot;ratelimit-policy&quot;: &quot;20;w=60&quot;,
+    &quot;ratelimit-remaining&quot;: &quot;19&quot;,
+    &quot;ratelimit-reset&quot;: &quot;60&quot;,
+    &quot;referrer-policy&quot;: &quot;strict-origin-when-cross-origin&quot;,
+    &quot;report-to&quot;: &quot;{\&quot;group\&quot;:\&quot;heroku-nel\&quot;,\&quot;endpoints\&quot;:[{\&quot;url\&quot;:\&quot;https://nel.heroku.com/reports?s=CdB570UuoofrgVWMEq7exTnCzHVfdPdIazsY%2BL5ph1E%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203097\&quot;}],\&quot;max_age\&quot;:3600}&quot;,
+    &quot;reporting-endpoints&quot;: &quot;heroku-nel=\&quot;https://nel.heroku.com/reports?s=CdB570UuoofrgVWMEq7exTnCzHVfdPdIazsY%2BL5ph1E%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1782203097\&quot;&quot;,
+    &quot;server&quot;: &quot;cloudflare&quot;,
+    &quot;strict-transport-security&quot;: &quot;max-age=31536000; includeSubDomains&quot;,
+    &quot;via&quot;: &quot;1.1 heroku-router&quot;,
+    &quot;x-content-type-options&quot;: &quot;nosniff&quot;,
+    &quot;x-dns-prefetch-control&quot;: &quot;off&quot;,
+    &quot;x-download-options&quot;: &quot;noopen&quot;,
+    &quot;x-frame-options&quot;: &quot;DENY&quot;,
+    &quot;x-permitted-cross-domain-policies&quot;: &quot;none&quot;,
+    &quot;x-powered-by&quot;: &quot;ReqRes.in - Deploy backends in 30 seconds&quot;,
+    &quot;x-ratelimit-limit&quot;: &quot;250&quot;,
+    &quot;x-ratelimit-remaining&quot;: &quot;232&quot;,
+    &quot;x-ratelimit-reset&quot;: &quot;1782259200&quot;,
+    &quot;x-reqres-docs&quot;: &quot;https://reqres.in&quot;,
+    &quot;x-reqres-message&quot;: &quot;This API is powered by ReqRes. Deploy your own backend in 30 seconds!&quot;,
+    &quot;x-reqres-templates&quot;: &quot;https://app.reqres.in/templates&quot;,
+    &quot;x-reqres-tip&quot;: &quot;Build with your own data, not fixtures - app.reqres.in/dashboard&quot;,
+    &quot;x-reqres-trial&quot;: &quot;true&quot;,
+    &quot;x-reqres-trial-days-remaining&quot;: &quot;0&quot;,
+    &quot;x-reqres-trial-expires&quot;: &quot;2026-03-06T08:00:16.984Z&quot;,
+    &quot;x-reqres-upgrade&quot;: &quot;https://app.reqres.in/upgrade&quot;,
+    &quot;x-request-id&quot;: &quot;c4370f6a-24d0-8b80-c258-78f9f1a78afa&quot;,
+    &quot;x-robots-tag&quot;: &quot;noindex, nofollow&quot;,
+    &quot;x-xss-protection&quot;: &quot;0&quot;
+  },
+  &quot;body&quot;: {}
+}</pre>
+  </section></section>
+    <section class="assertions-block"><h3>Assertions</h3><table class="assertions">
+    <thead>
+      <tr><th>Assertion</th><th>Expected</th><th>Actual</th><th>Detail</th><th>Status</th></tr>
+    </thead>
+    <tbody><tr class="pass">
+      <td>assertStatus</td>
+      <td><pre>404</pre></td>
+      <td><pre>404</pre></td>
+      <td>GET /api/users/23</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertResponseTime</td>
+      <td><pre>&lt;= 3000ms</pre></td>
+      <td><pre>305ms</pre></td>
+      <td>GET /api/users/23</td>
+      <td>PASS</td>
+    </tr>
+<tr class="pass">
+      <td>assertJsonContentType</td>
+      <td><pre>application/json</pre></td>
+      <td><pre>application/json; charset=utf-8</pre></td>
+      <td>GET /api/users/23</td>
+      <td>PASS</td>
+    </tr></tbody>
+  </table></section>
+    
+  </article>
+  </main>
+</body>
+</html>

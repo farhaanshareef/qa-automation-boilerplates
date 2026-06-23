@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="0" errors="0" time="3.614659792">
+    <testsuite name="test-suites/reqres/auth/auth.test.js" timestamp="2026-06-23T08:24:56.711Z" hostname="192.168.1.14" tests="1" failures="0" errors="0" skipped="0" time="0.845882292">
+        <testcase classname="test-suites/reqres/auth/auth.test.js" name="Reqres auth API &gt; TC-REQRES-020 — POST /api/register with valid credentials succeeds" time="0.844855084">
+        </testcase>
+    </testsuite>
+    <testsuite name="test-suites/reqres/users/users.test.js" timestamp="2026-06-23T08:24:56.712Z" hostname="192.168.1.14" tests="6" failures="0" errors="0" skipped="0" time="2.7687775">
+        <testcase classname="test-suites/reqres/users/users.test.js" name="Reqres users API &gt; TC-REQRES-001 — GET /api/users?page=2 returns paginated user list" time="0.852753667">
+        </testcase>
+        <testcase classname="test-suites/reqres/users/users.test.js" name="Reqres users API &gt; TC-REQRES-005 — GET /api/users/2 returns user with canonical schema" time="0.312354125">
+        </testcase>
+        <testcase classname="test-suites/reqres/users/users.test.js" name="Reqres users API &gt; TC-REQRES-008 — GET /api/users/23 returns 404 for unknown user" time="0.307017167">
+        </testcase>
+        <testcase classname="test-suites/reqres/users/users.test.js" name="Reqres users API &gt; Reqres users write chain — create then update/delete by saved id &gt; TC-REQRES-009 — POST /api/users creates user and echoes payload" time="0.70098775">
+        </testcase>
+        <testcase classname="test-suites/reqres/users/users.test.js" name="Reqres users API &gt; Reqres users write chain — create then update/delete by saved id &gt; TC-REQRES-011 — PUT /api/users/{id} replaces created user" time="0.297717625">
+        </testcase>
+        <testcase classname="test-suites/reqres/users/users.test.js" name="Reqres users API &gt; Reqres users write chain — create then update/delete by saved id &gt; TC-REQRES-015 — DELETE /api/users/{id} returns 204" time="0.296066417">
+        </testcase>
+    </testsuite>
+</testsuites>

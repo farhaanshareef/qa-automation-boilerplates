@@ -1,0 +1,183 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/users?page=2",
+      "query": {
+        "page": 2
+      },
+      "payload": null,
+      "response": {
+        "status": 200,
+        "durationMs": 819,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "cache-control": "public, max-age=14400, s-maxage=60",
+          "cdn-cache-control": "max-age=60",
+          "cf-cache-status": "MISS",
+          "cf-ray": "a10219692b85e289-MRS",
+          "connection": "keep-alive",
+          "content-encoding": "br",
+          "content-type": "application/json; charset=utf-8",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "date": "Tue, 23 Jun 2026 08:24:56 GMT",
+          "etag": "W/\"5f6-+6NJQG10Gk4CkQ8jUhrGczGADWk\"",
+          "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+          "origin-agent-cluster": "?1",
+          "ratelimit-limit": "20",
+          "ratelimit-policy": "20;w=60",
+          "ratelimit-remaining": "19",
+          "ratelimit-reset": "60",
+          "referrer-policy": "strict-origin-when-cross-origin",
+          "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=fritp51QjPKFDElhBQd4W%2Bh3lv9890bH337wI4EdvkQ%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203096\"}],\"max_age\":3600}",
+          "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=fritp51QjPKFDElhBQd4W%2Bh3lv9890bH337wI4EdvkQ%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1782203096\"",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "transfer-encoding": "chunked",
+          "via": "1.1 heroku-router",
+          "x-content-type-options": "nosniff",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "DENY",
+          "x-permitted-cross-domain-policies": "none",
+          "x-powered-by": "ReqRes.in - Deploy backends in 30 seconds",
+          "x-ratelimit-limit": "250",
+          "x-ratelimit-remaining": "234",
+          "x-ratelimit-reset": "1782259200",
+          "x-reqres-docs": "https://reqres.in",
+          "x-reqres-message": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!",
+          "x-reqres-templates": "https://app.reqres.in/templates",
+          "x-reqres-tip": "Need more than /api/users? Build custom collections - app.reqres.in/dashboard",
+          "x-reqres-trial": "true",
+          "x-reqres-trial-days-remaining": "0",
+          "x-reqres-trial-expires": "2026-03-06T08:00:16.984Z",
+          "x-reqres-upgrade": "https://app.reqres.in/upgrade",
+          "x-request-id": "c899c061-ade4-be4a-91f1-70f19374b25b",
+          "x-robots-tag": "noindex, nofollow",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "page": 2,
+          "per_page": 6,
+          "total": 12,
+          "total_pages": 2,
+          "data": [
+            {
+              "id": 7,
+              "email": "michael.lawson@reqres.in",
+              "first_name": "Michael",
+              "last_name": "Lawson",
+              "avatar": "https://reqres.in/img/faces/7-image.jpg"
+            },
+            {
+              "id": 8,
+              "email": "lindsay.ferguson@reqres.in",
+              "first_name": "Lindsay",
+              "last_name": "Ferguson",
+              "avatar": "https://reqres.in/img/faces/8-image.jpg"
+            },
+            {
+              "id": 9,
+              "email": "tobias.funke@reqres.in",
+              "first_name": "Tobias",
+              "last_name": "Funke",
+              "avatar": "https://reqres.in/img/faces/9-image.jpg"
+            },
+            {
+              "id": 10,
+              "email": "byron.fields@reqres.in",
+              "first_name": "Byron",
+              "last_name": "Fields",
+              "avatar": "https://reqres.in/img/faces/10-image.jpg"
+            },
+            {
+              "id": 11,
+              "email": "george.edwards@reqres.in",
+              "first_name": "George",
+              "last_name": "Edwards",
+              "avatar": "https://reqres.in/img/faces/11-image.jpg"
+            },
+            {
+              "id": 12,
+              "email": "rachel.howell@reqres.in",
+              "first_name": "Rachel",
+              "last_name": "Howell",
+              "avatar": "https://reqres.in/img/faces/12-image.jpg"
+            }
+          ],
+          "support": {
+            "url": "https://benhowdle.im/first-cto-playbook?utm_source=reqres&utm_medium=json&utm_campaign=referral",
+            "text": "Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO."
+          },
+          "_meta": {
+            "powered_by": "ReqRes",
+            "docs_url": "https://app.reqres.in/documentation",
+            "upgrade_url": "https://app.reqres.in/upgrade",
+            "example_url": "https://app.reqres.in/examples/notes-app",
+            "variant": "v1_b",
+            "message": "This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.",
+            "cta": {
+              "label": "Get started",
+              "url": "https://app.reqres.in/upgrade"
+            },
+            "context": "legacy_success"
+          }
+        },
+        "text": "{\"page\":2,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":7,\"email\":\"michael.lawson@reqres.in\",\"first_name\":\"Michael\",\"last_name\":\"Lawson\",\"avatar\":\"https://reqres.in/img/faces/7-image.jpg\"},{\"id\":8,\"email\":\"lindsay.ferguson@reqres.in\",\"first_name\":\"Lindsay\",\"last_name\":\"Ferguson\",\"avatar\":\"https://reqres.in/img/faces/8-image.jpg\"},{\"id\":9,\"email\":\"tobias.funke@reqres.in\",\"first_name\":\"Tobias\",\"last_name\":\"Funke\",\"avatar\":\"https://reqres.in/img/faces/9-image.jpg\"},{\"id\":10,\"email\":\"byron.fields@reqres.in\",\"first_name\":\"Byron\",\"last_name\":\"Fields\",\"avatar\":\"https://reqres.in/img/faces/10-image.jpg\"},{\"id\":11,\"email\":\"george.edwards@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Edwards\",\"avatar\":\"https://reqres.in/img/faces/11-image.jpg\"},{\"id\":12,\"email\":\"rachel.howell@reqres.in\",\"first_name\":\"Rachel\",\"last_name\":\"Howell\",\"avatar\":\"https://reqres.in/img/faces/12-image.jpg\"}],\"support\":{\"url\":\"https://benhowdle.im/first-cto-playbook?utm_source=reqres&utm_medium=json&utm_campaign=referral\",\"text\":\"Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO.\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://app.reqres.in/documentation\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_url\":\"https://app.reqres.in/examples/notes-app\",\"variant\":\"v1_b\",\"message\":\"This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.\",\"cta\":{\"label\":\"Get started\",\"url\":\"https://app.reqres.in/upgrade\"},\"context\":\"legacy_success\"}}"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "assertStatus",
+      "expected": 200,
+      "actual": 200,
+      "message": "GET /api/users?page=2",
+      "passed": true
+    },
+    {
+      "name": "assertResponseTime",
+      "expected": "<= 3000ms",
+      "actual": "819ms",
+      "message": "GET /api/users?page=2",
+      "passed": true
+    },
+    {
+      "name": "assertJsonContentType",
+      "expected": "application/json",
+      "actual": "application/json; charset=utf-8",
+      "message": "GET /api/users?page=2",
+      "passed": true
+    },
+    {
+      "name": "validateSchema",
+      "expected": "schema valid",
+      "actual": "schema valid",
+      "message": "JSON Schema contract",
+      "passed": true
+    },
+    {
+      "name": "asObject",
+      "expected": "object (non-null, non-array)",
+      "actual": "object",
+      "message": "response body shape",
+      "passed": true
+    },
+    {
+      "name": "asArray",
+      "expected": "array",
+      "actual": "array",
+      "message": "value is array",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "testName": "TC-REQRES-001 — GET /api/users?page=2 returns paginated user list",
+    "fullName": "test-suites/reqres/users/users.test.js > Reqres users API > TC-REQRES-001 — GET /api/users?page=2 returns paginated user list",
+    "file": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js",
+    "status": "pass",
+    "durationMs": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/users",
+      "query": {},
+      "payload": {
+        "name": "Vettel",
+        "job": "leader"
+      },
+      "response": {
+        "status": 201,
+        "durationMs": 696,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "cache-control": "no-store",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1021971b89f8ca3-MRS",
+          "connection": "keep-alive",
+          "content-length": "489",
+          "content-type": "application/json; charset=utf-8",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "date": "Tue, 23 Jun 2026 08:24:57 GMT",
+          "etag": "W/\"1e9-Zo8dna1w5Bcs+sqvYzfP0A5Z4X0\"",
+          "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+          "origin-agent-cluster": "?1",
+          "ratelimit-limit": "20",
+          "ratelimit-policy": "20;w=60",
+          "ratelimit-remaining": "19",
+          "ratelimit-reset": "60",
+          "referrer-policy": "strict-origin-when-cross-origin",
+          "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=CdB570UuoofrgVWMEq7exTnCzHVfdPdIazsY%2BL5ph1E%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1782203097\"}],\"max_age\":3600}",
+          "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=CdB570UuoofrgVWMEq7exTnCzHVfdPdIazsY%2BL5ph1E%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1782203097\"",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "via": "1.1 heroku-router",
+          "x-content-type-options": "nosniff",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "DENY",
+          "x-permitted-cross-domain-policies": "none",
+          "x-powered-by": "ReqRes.in - Deploy backends in 30 seconds",
+          "x-ratelimit-limit": "250",
+          "x-ratelimit-remaining": "231",
+          "x-ratelimit-reset": "1782259200",
+          "x-reqres-docs": "https://reqres.in",
+          "x-reqres-message": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!",
+          "x-reqres-templates": "https://app.reqres.in/templates",
+          "x-reqres-tip": "Need more than /api/users? Build custom collections - app.reqres.in/dashboard",
+          "x-reqres-trial": "true",
+          "x-reqres-trial-days-remaining": "0",
+          "x-reqres-trial-expires": "2026-03-06T08:00:16.984Z",
+          "x-reqres-upgrade": "https://app.reqres.in/upgrade",
+          "x-request-id": "291ab5b5-f0dc-fa48-de12-19c4d50737a8",
+          "x-robots-tag": "noindex, nofollow",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "name": "Vettel",
+          "job": "leader",
+          "id": "164",
+          "createdAt": "2026-06-23T08:24:57.938Z",
+          "_meta": {
+            "powered_by": "ReqRes",
+            "docs_url": "https://app.reqres.in/documentation",
+            "upgrade_url": "https://app.reqres.in/upgrade",
+            "example_url": "https://app.reqres.in/examples/notes-app",
+            "variant": "v1_b",
+            "message": "This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.",
+            "cta": {
+              "label": "Get started",
+              "url": "https://app.reqres.in/upgrade"
+            },
+            "context": "legacy_success"
+          }
+        },
+        "text": "{\"name\":\"Vettel\",\"job\":\"leader\",\"id\":\"164\",\"createdAt\":\"2026-06-23T08:24:57.938Z\",\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://app.reqres.in/documentation\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_url\":\"https://app.reqres.in/examples/notes-app\",\"variant\":\"v1_b\",\"message\":\"This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.\",\"cta\":{\"label\":\"Get started\",\"url\":\"https://app.reqres.in/upgrade\"},\"context\":\"legacy_success\"}}"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "assertStatus",
+      "expected": 201,
+      "actual": 201,
+      "message": "POST /api/users",
+      "passed": true
+    },
+    {
+      "name": "assertResponseTime",
+      "expected": "<= 3000ms",
+      "actual": "696ms",
+      "message": "POST /api/users",
+      "passed": true
+    },
+    {
+      "name": "assertJsonContentType",
+      "expected": "application/json",
+      "actual": "application/json; charset=utf-8",
+      "message": "POST /api/users",
+      "passed": true
+    },
+    {
+      "name": "validateSchema",
+      "expected": "schema valid",
+      "actual": "schema valid",
+      "message": "JSON Schema contract",
+      "passed": true
+    },
+    {
+      "name": "asObject",
+      "expected": "object (non-null, non-array)",
+      "actual": "object",
+      "message": "response body shape",
+      "passed": true
+    },
+    {
+      "name": "assertRequestEchoedInResponse",
+      "expected": "Vettel",
+      "actual": "Vettel",
+      "message": "field 'name' echoed in response",
+      "passed": true
+    },
+    {
+      "name": "assertRequestEchoedInResponse",
+      "expected": "leader",
+      "actual": "leader",
+      "message": "field 'job' echoed in response",
+      "passed": true
+    },
+    {
+      "name": "asObject",
+      "expected": "object (non-null, non-array)",
+      "actual": "object",
+      "message": "response body shape",
+      "passed": true
+    },
+    {
+      "name": "expectIsoTimestamp",
+      "expected": "ISO-8601 timestamp string",
+      "actual": "2026-06-23T08:24:57.938Z",
+      "message": "parseable: true",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "testName": "TC-REQRES-009 — POST /api/users creates user and echoes payload",
+    "fullName": "test-suites/reqres/users/users.test.js > Reqres users API > Reqres users write chain — create then update/delete by saved id > TC-REQRES-009 — POST /api/users creates user and echoes payload",
+    "file": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/test-suites/reqres/users/users.test.js",
+    "status": "pass",
+    "durationMs": 0,
+    "errors": []
+  }
+}

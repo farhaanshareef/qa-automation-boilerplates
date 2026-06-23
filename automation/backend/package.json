@@ -12,7 +12,9 @@
     "testrail:prune": "node scripts/testrail-prune.cjs",
     "testrail:create-run": "node scripts/testrail-create-run.cjs",
     "testrail:execute": "node scripts/testrail-execute.cjs",
-    "traceability:generate": "node scripts/generate-backend-testing-traceability.cjs"
+    "traceability:generate": "node scripts/generate-backend-testing-traceability.cjs",
+    "sonar:scan": "node scripts/run-sonar.cjs",
+    "report:all": "node scripts/run-tests-and-sonar.cjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^4.1.5",

@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-06-23T08:24:52.693Z",
+  "finishedAt": "2026-06-23T08:25:28.718Z",
+  "reportDir": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/report",
+  "tests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "coverageDir": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/report/coverage",
+  "sonar": {
+    "hostUrl": "http://localhost:9000",
+    "projectKey": "backend-boilerplate",
+    "dashboardUrl": "http://localhost:9000/dashboard?id",
+    "ceTaskStatus": "FAILED",
+    "ceTaskError": "Unrecoverable indexing failures: 1 errors among 1 requests. Check Elasticsearch logs for further details.",
+    "measures": {}
+  },
+  "artifacts": {
+    "junit": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/report/backend-junit.xml",
+    "html": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/report/backend-report.html",
+    "coverage": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/report/coverage/lcov-report/index.html",
+    "sonarSummary": "/Users/admin/PycharmProjects/qa-automation-boilerplates/automation/backend/report/sonar-summary.md"
+  }
+}

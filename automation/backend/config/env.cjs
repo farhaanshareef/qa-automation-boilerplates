@@ -69,6 +69,10 @@ const env = {
     customAutomatedNo: optionalNaturalNumber('TESTRAIL_CUSTOM_AUTOMATED_NO') ?? 0,
     customAutomatedYes: optionalNaturalNumber('TESTRAIL_CUSTOM_AUTOMATED_YES') ?? 1
   },
+  sonar: {
+    hostUrl: trimmed('SONAR_HOST_URL') || 'http://localhost:9000',
+    token: trimmed('SONAR_TOKEN')
+  },
   cqm: {
     enabled: asBool(process.env.CQM_INTEGRATION)
   }
